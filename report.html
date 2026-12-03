@@ -1,0 +1,1499 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>液奶内容业务单元 · 采购与资产全景</title>
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#f4f6fb;--surface:#fff;--ink:#0d1730;--ink2:#3f4b60;--muted:#78859c;
+--line:#e8ecf4;--soft:#f7f9fd;--brand:#4a6cf7;--brand2:#7593ff;--brand3:#c2cffb;
+--cyan:#5fc4dd;--amber:#f0a95c;--rose:#e0808f;
+--sh:0 1px 2px rgba(13,23,48,.04),0 12px 28px -16px rgba(13,23,48,.18);
+--sh-lg:0 1px 2px rgba(13,23,48,.03),0 24px 48px -28px rgba(13,23,48,.28)}
+*{margin:0;padding:0;box-sizing:border-box}
+.wrap{max-width:1140px;margin:0 auto;padding:0 30px 84px}
+body{background:var(--bg);color:var(--ink);font-family:"Inter","PingFang SC","Helvetica Neue",Arial,sans-serif;
+-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.62;
+font-feature-settings:"tnum" 1,"cv02" 1;letter-spacing:-.005em}
+
+/* ============ 封面 ============ */
+.hero{position:relative;overflow:hidden;padding:66px 0 68px;
+background:
+  radial-gradient(560px 320px at 88% -6%,rgba(74,108,247,.16),transparent 70%),
+  radial-gradient(420px 280px at 12% 112%,rgba(95,196,221,.14),transparent 72%),
+  linear-gradient(180deg,#ffffff 0%,#fbfcff 100%)}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(74,108,247,.07) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(74,108,247,.07) 1px,transparent 1px);
+  background-size:56px 56px;
+  mask-image:radial-gradient(120% 88% at 62% 0%,#000 10%,transparent 76%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;
+  background:rgba(74,108,247,.07);border:1px solid rgba(74,108,247,.14);
+  font-size:11px;font-weight:500;letter-spacing:.13em;color:#3a55c9;text-transform:uppercase}
+.eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--brand);
+  box-shadow:0 0 0 3px rgba(74,108,247,.14)}
+h1{font-size:47px;line-height:1.16;letter-spacing:-.038em;font-weight:700;margin:22px 0 16px}
+h1 em{font-style:normal;display:block;
+  background:linear-gradient(96deg,#3c5be8 4%,#6d87ff 52%,#54bcd6 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-sub{max-width:690px;font-size:14px;line-height:1.85;color:var(--muted)}
+.hero-sub b{color:var(--ink2);font-weight:600}
+.hero-stats{display:grid;grid-template-columns:repeat(3,auto);gap:0;margin-top:38px}
+.hs{padding:0 34px;border-left:1px solid var(--line)}
+.hs:first-child{padding-left:0;border-left:0}
+.hs-v{font-size:38px;font-weight:700;line-height:1;letter-spacing:-.035em;color:var(--ink)}
+.hs-v em{font-style:normal;font-size:12px;font-weight:500;color:var(--muted);margin-left:6px;letter-spacing:0}
+.hs-l{font-size:11px;color:#93a0b4;margin-top:11px;letter-spacing:.1em;text-transform:uppercase}
+.hs-u{font-size:12px;color:var(--muted);margin-top:3px}
+.hero-meta{margin-top:34px;font-size:11px;color:#9aa6ba;letter-spacing:.04em}
+
+/* ============ KPI ============ */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:-38px 0 26px;position:relative;z-index:3}
+.kpi{background:#fff;border:1px solid #e9edf6;border-radius:16px;padding:18px 18px 16px;
+  box-shadow:0 1px 2px rgba(13,23,48,.03),0 14px 30px -20px rgba(74,108,247,.35)}
+.kpi-l{font-size:10.5px;color:#93a0b4;letter-spacing:.1em;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px}
+.kpi-l i{width:5px;height:5px;border-radius:50%;background:#c9d2e2}
+.kpi.brand .kpi-l i{background:var(--brand)} .kpi.amber .kpi-l i{background:var(--amber)}
+.kpi.red .kpi-l i{background:var(--rose)}
+.kpi-v{font-size:27px;font-weight:700;letter-spacing:-.03em;margin:10px 0 6px;line-height:1}
+.kpi-s{font-size:11px;color:#8b98ad;line-height:1.5}
+
+/* ============ 一期/二期 + 三件套余量 ============ */
+.phase-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 26px}
+.phase-card{background:#fff;border:1px solid #e9edf6;border-radius:16px;padding:18px 20px 16px;
+  box-shadow:0 1px 2px rgba(13,23,48,.03),0 14px 30px -22px rgba(13,23,48,.24)}
+.phase-card.active{border-color:rgba(74,108,247,.22);
+  background:linear-gradient(135deg,#fff 0%,#f7f9ff 100%)}
+.phase-k{font-size:10.5px;color:#93a0b4;letter-spacing:.1em}
+.phase-card.active .phase-k{color:#5570d9}
+.phase-v{font-size:29px;font-weight:700;letter-spacing:-.03em;line-height:1;margin:9px 0 8px}
+.phase-v em{font-style:normal;font-size:11px;font-weight:500;color:#93a0b4;margin-left:5px}
+.phase-s{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#3a55c9;font-weight:600}
+.phase-s i{width:5px;height:5px;border-radius:50%;background:var(--brand)}
+.phase-s.muted{color:#93a0b4;font-weight:500} .phase-s.muted i{background:#c3ccdc}
+.phase-t{font-size:11px;color:#8b98ad;line-height:1.6;margin-top:7px}
+.rem-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 8px}
+.rem-card{background:#fff;border:1px solid #e9edf6;border-radius:15px;padding:15px 16px 13px}
+.rem-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.rem-name{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--ink2)}
+.rem-name i{width:7px;height:7px;border-radius:3px;flex:none}
+.rem-pct{font-size:10px;color:#9aa6ba;white-space:nowrap}
+.rem-main{display:flex;align-items:baseline;gap:5px;margin:10px 0 9px}
+.rem-main span{font-size:10.5px;color:#93a0b4;letter-spacing:.04em}
+.rem-main b{font-size:27px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.rem-main em{font-style:normal;font-size:11px;color:#93a0b4}
+.rem-bar{height:7px;border-radius:999px;background:#f1f4fa;overflow:hidden}
+.rem-bar i{display:block;height:100%;border-radius:999px}
+.rem-meta{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;color:#8b98ad;margin-top:8px}
+.other-block{margin-top:18px;padding:18px 20px 16px;background:#fbfcff;border:1px solid var(--line);border-radius:14px}
+.other-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+  font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:12px}
+.other-head span{font-size:10.5px;font-weight:500;color:#9aa6ba}
+.other-groups{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.other-ghead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+  font-size:11.5px;font-weight:600;color:var(--ink2);padding-bottom:6px;border-bottom:1px solid #edf1f8}
+.other-ghead span{font-size:12px;color:#3a55c9}
+.other-gnote{font-size:10px;color:#9aa6ba;line-height:1.6;margin:5px 0 3px}
+.other-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  font-size:11.5px;color:var(--muted);padding:5px 0}
+.other-row b{font-size:11.5px;color:var(--ink2);font-weight:600;white-space:nowrap}
+.other-note{font-size:10.5px;color:#8b98ad;line-height:1.7;margin-top:12px;padding-top:10px;border-top:1px dashed #e4e9f3}
+
+/* ============ 卡片与章节 ============ */
+section{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  padding:30px 32px 32px;margin-bottom:18px;box-shadow:var(--sh)}
+.sec-head{display:flex;align-items:center;gap:13px;margin-bottom:4px}
+.no{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;
+  border-radius:9px;background:linear-gradient(140deg,#eef2ff,#e4ebff);
+  border:1px solid rgba(74,108,247,.16);color:#3c5be8;font-size:11.5px;font-weight:600;letter-spacing:.02em}
+h2{font-size:20px;font-weight:600;letter-spacing:-.025em}
+.rule{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.h-note{font-size:11px;color:#9aa6ba;white-space:nowrap;letter-spacing:.03em}
+.lead{font-size:12.5px;color:var(--muted);max-width:840px;margin:12px 0 26px;line-height:1.85}
+.lead b{color:var(--ink2);font-weight:600}
+
+/* ============ 环图 ============ */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.donut{position:relative;width:var(--size);height:var(--size);flex:none}
+.donut svg{display:block}
+.donut-hole{position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;pointer-events:none}
+.donut-top{font-size:26px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.donut-sub{font-size:10.5px;color:#93a0b4;margin-top:7px;letter-spacing:.02em}
+.lg{display:grid;grid-template-columns:9px 1fr auto 46px;gap:10px;align-items:center;
+  font-size:12.5px;padding:10px 0;border-bottom:1px solid #f1f4fa}
+.lg:last-child{border-bottom:0}
+.lg i{width:9px;height:9px;border-radius:3px}
+.lg-n{color:var(--ink2)} .lg-v{font-weight:600}
+.lg-p{text-align:right;color:#9aa6ba;font-size:11px;font-feature-settings:"tnum"}
+.lg.compact{grid-template-columns:9px 1fr 54px 42px;padding:6px 0;border-bottom:0;font-size:12px}
+.side-row{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0;
+  border-bottom:1px solid #f1f4fa;font-size:12.5px;color:var(--muted)}
+.side-row b{color:var(--ink);font-size:14px;font-weight:600}
+.side-row .muted{color:#9aa6ba;font-weight:500}
+.side-cap{font-size:11px;color:#9aa6ba;letter-spacing:.01em;margin-bottom:8px;line-height:1.7}
+.side-split{font-size:11.5px;color:#9aa6ba;margin-top:14px}
+.hx-note{margin-top:20px;padding:16px 20px 10px;background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.hx-head{font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:4px}
+.hx-note .side-row{padding:8px 0}
+
+/* ============ 批次 ============ */
+.brow{display:grid;grid-template-columns:196px 1fr 92px 42px 46px 54px;gap:16px;align-items:center;
+  padding:15px 0;border-bottom:1px solid #f1f4fa;font-size:12.5px}
+.brow:last-child{border-bottom:0}
+.bmeta b{display:block;font-weight:600;font-size:13px;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmeta span{font-size:10.5px;color:#9aa6ba;display:block;margin-top:3px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bbar{height:9px;background:#f1f4fa;border-radius:999px;overflow:hidden}
+.bfill{height:100%;border-radius:999px;min-width:6px;
+  background:linear-gradient(90deg,#4a6cf7,#9db2ff)}
+.bamt{font-size:11.5px;color:#5f6c82;white-space:nowrap;text-align:right}
+.bstat{display:flex;height:7px;border-radius:999px;overflow:hidden;background:#f1f4fa;min-width:64px}
+.bstat i{height:100%}
+.bnum{text-align:right}
+.bnum b{font-size:14px;font-weight:600} .bnum span{display:block;font-size:10px;color:#9aa6ba}
+
+/* ============ 条形 ============ */
+.hbar{margin-bottom:18px}
+.hbar-top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.hbar-l{font-size:12.5px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:78%}
+.hbar-v{font-size:11.5px;color:#93a0b4}
+.hbar-t{height:6px;background:#f1f4fa;border-radius:999px;overflow:hidden}
+.hbar-f{height:100%;border-radius:999px}
+.hbar-n{font-size:10.5px;color:#a3adbe;margin-top:6px}
+
+/* ============ 缺口 ============ */
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.gap{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  padding:20px 20px 18px;overflow:hidden}
+.gap:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+  background:linear-gradient(90deg,#dbe2ee,transparent)}
+.gap.high:before{background:linear-gradient(90deg,var(--rose),rgba(224,128,143,.15))}
+.gap.mid:before{background:linear-gradient(90deg,var(--amber),rgba(240,169,92,.15))}
+.gap-v{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.035em}
+.gap-v em{font-style:normal;font-size:11px;color:#93a0b4;margin-left:5px;font-weight:500}
+.gap-l{font-size:12.5px;margin:10px 0 5px;font-weight:600;color:var(--ink2)}
+.gap-n{font-size:11px;color:#8b98ad;line-height:1.6}
+
+/* ============ 任务看板 ============ */
+.node-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 16px}
+.nsum{position:relative;background:var(--soft);border:1px solid var(--line);border-radius:16px;
+  padding:18px 20px;overflow:hidden}
+.nsum:before{content:"";position:absolute;left:0;top:0;height:3px;width:100%;
+  background:linear-gradient(90deg,#c2cffb,transparent)}
+.nsum.wait:before{background:linear-gradient(90deg,#cdd7ea,transparent)}
+.nsum.doing:before{background:linear-gradient(90deg,var(--amber),rgba(240,169,92,.15))}
+.nsum.done:before{background:linear-gradient(90deg,var(--brand),rgba(74,108,247,.15))}
+.nsum-v{font-size:30px;font-weight:700;line-height:1;letter-spacing:-.035em}
+.nsum-v em{font-style:normal;font-size:11px;color:#93a0b4;margin-left:5px;font-weight:500}
+.nsum-l{font-size:12.5px;margin-top:9px;font-weight:600;color:var(--ink2)}
+.node-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.ncol{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.ncol-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ncol-head h3{font-size:13px;font-weight:700;letter-spacing:.01em;margin:0}
+.ncount{font-size:10.5px;color:#93a0b4;font-feature-settings:"tnum"}
+.nitem{padding:11px 0;border-bottom:1px dashed #e3e9f4}
+.nitem:last-child{border-bottom:0;padding-bottom:2px}
+.ntitle{font-size:12px;font-weight:600;color:var(--ink);line-height:1.55}
+.ndetail{font-size:10.5px;color:#8b98ad;line-height:1.65;margin-top:3px}
+.nmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.npill{font-size:9.5px;line-height:1;padding:4px 7px;border-radius:999px;border:1px solid transparent;white-space:nowrap}
+.npill.wait{background:#eef2fb;color:#6b7b95;border-color:#e0e7f5}
+.npill.doing{background:#fff3e8;color:#b8792f;border-color:#f7dfc8}
+.npill.done{background:#eef1ff;color:#4a6cf7;border-color:#dae2ff}
+.nempty{font-size:11px;color:#a3adbe;padding:10px 0}
+
+/* ============ 明细表 ============ */
+.toolbar{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:8px 0 16px}
+.toolbar input{border:1px solid var(--line);border-radius:10px;padding:9px 13px;
+  font-size:12px;background:#fff;color:var(--ink2);outline:none;font-family:inherit}
+.toolbar input{width:236px}
+/* 下拉：去原生箭头，自绘 chevron，右侧留 34px 让箭头不贴边 */
+.toolbar select{border:1px solid var(--line);border-radius:10px;
+  padding:9px 34px 9px 14px;font-size:12px;color:var(--ink2);outline:none;font-family:inherit;
+  background-color:#fff;cursor:pointer;line-height:1.5;
+  -webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml;charset=utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1.4 6 6.4 11 1.4' fill='none' stroke='%2379859c' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 13px center;background-size:12px 8px}
+.toolbar select:hover{border-color:var(--brand2);color:#3c5be8}
+.toolbar select::-ms-expand{display:none}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--brand2);box-shadow:0 0 0 3px rgba(74,108,247,.08)}
+.btn{border:1px solid var(--line);border-radius:10px;padding:9px 15px;font-size:12px;background:#fff;
+  cursor:pointer;color:var(--ink2);font-family:inherit}
+.btn:hover{border-color:var(--brand2);color:#3c5be8}
+.cnt{font-size:11px;color:#9aa6ba;margin-left:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}
+th{text-align:center;color:#93a0b4;font-weight:500;padding:12px 10px;background:rgba(255,255,255,.86);
+  backdrop-filter:blur(8px);border-bottom:1px solid var(--line);white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;font-size:11px;letter-spacing:.04em}
+td{text-align:center;padding:11px 10px;border-bottom:1px solid #f4f6fb;color:var(--ink2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+td:first-child{text-align:left;padding-left:14px}
+tbody tr:hover{background:#fafbff}
+td.num{text-align:center;letter-spacing:0;font-feature-settings:"tnum" 1}
+td.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;color:#75819a;letter-spacing:0}
+.sh{position:sticky;top:0;z-index:2}
+.tag{display:inline-block;border-radius:999px;padding:3px 10px;font-size:10.5px;white-space:nowrap}
+.s-ok{background:#eaefff;color:#3c5be8} .s-ar{background:#fdf2e3;color:#b47a34}
+.s-pd{background:#f2f5fa;color:#8592a6}
+
+footer{margin-top:34px;font-size:11px;color:#9aa6ba;line-height:2;text-align:center;letter-spacing:.02em}
+footer code{background:#edf1f9;border-radius:5px;padding:2px 6px;color:#66738a}
+@media(max-width:1080px){
+  .wrap{padding:0 22px 70px}
+  h1{font-size:38px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-top:-30px}
+  section{padding:26px 24px 28px}
+  .brow{grid-template-columns:150px 1fr 84px 38px 44px 48px;gap:10px}
+}
+@media(max-width:900px){
+  .wrap{padding:0 18px 64px}
+  h1{font-size:32px}
+  .two{grid-template-columns:1fr;gap:24px}
+  .gaps{grid-template-columns:repeat(2,1fr);gap:10px}
+  .node-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .hs{padding:0 14px}
+  .hs-v{font-size:28px}
+  .rem-grid{grid-template-columns:1fr 1fr}
+  .other-groups{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:720px){
+  html{-webkit-text-size-adjust:100%}
+  body{overflow-x:hidden}
+  .wrap{padding:0 14px 54px}
+  .hero{padding:38px 0 46px}
+  h1{font-size:26px;margin:16px 0 12px;letter-spacing:-.03em}
+  .hero-sub{font-size:13px;line-height:1.75}
+  .hero-stats{display:block;margin-top:20px}
+  .hs{display:flex;align-items:baseline;gap:8px;padding:9px 0;
+    border-left:0;border-top:1px solid var(--line)}
+  .hs:first-child{border-top:0;padding-top:0}
+  .hs-v{font-size:23px}
+  .hs-v em{font-size:10px;margin-left:3px}
+  .hs-l{font-size:10px;letter-spacing:.04em;margin-top:0;white-space:nowrap}
+  .hs-u{margin:0 0 0 auto;font-size:10px;text-align:right}
+  .hero-meta{font-size:10px;margin-top:22px;line-height:1.9}
+  .node-sum{gap:8px}
+  .nsum{padding:14px 12px}
+  .nsum-v{font-size:24px}
+  .nsum-l{font-size:11px}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:-22px 0 16px}
+  .phase-grid{grid-template-columns:1fr;gap:10px;margin-bottom:18px}
+  .phase-card{padding:15px 16px 13px}
+  .phase-v{font-size:25px}
+  .rem-grid{grid-template-columns:1fr;gap:10px;margin:14px 0 4px}
+  .rem-card{padding:14px 15px 12px}
+  .rem-main b{font-size:24px}
+  .other-block{padding:14px 15px 12px}
+  .other-head{flex-direction:column;gap:3px}
+  .other-note{font-size:10px}
+  .kpi{padding:14px 14px 12px;border-radius:14px}
+  .kpi-l{font-size:9.5px;letter-spacing:.04em}
+  .kpi-v{font-size:21px;margin:9px 0 4px;overflow-wrap:anywhere}
+  .kpi-s{font-size:10.5px}
+  section{padding:18px 15px 20px;border-radius:16px;margin-bottom:12px}
+  .sec-head{gap:9px;flex-wrap:wrap}
+  .no{min-width:24px;height:24px;font-size:10.5px;border-radius:7px}
+  h2{font-size:17px}
+  .h-note{font-size:10px}
+  .lead{font-size:12px;line-height:1.8;margin:10px 0 16px}
+  .two{gap:22px}
+  .two > div{flex-direction:column!important;align-items:stretch!important}
+  .two > div > div:last-child{width:100%}
+  .donut{margin:0 auto}
+  .donut-top{font-size:22px} .donut-sub{font-size:10px}
+  .lg,.lg.compact{grid-template-columns:9px minmax(0,1fr) auto auto;gap:8px;font-size:12px}
+  .lg-n{white-space:normal;line-height:1.45}
+  .lg-p{font-size:10.5px;width:auto}
+  .side-row b{font-size:13px}
+  .hx-note{padding:14px 14px 8px}
+  .hx-note .side-row{flex-direction:column;align-items:flex-start;gap:2px}
+  .hx-note .side-row b{font-size:13px;color:var(--ink)}
+  .side-split{font-size:11px}
+  /* 批次行：手机上改为卡片 */
+  .brow{display:grid;grid-template-columns:minmax(0,1fr) auto auto;
+    grid-template-areas:"meta amt amt" "bar bar bar" "stat stat stat" "num1 num1 num2";
+    gap:6px 10px;align-items:center;padding:11px 12px 10px;
+    border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff}
+  .brow:last-child{border-bottom:1px solid var(--line)}
+  .bmeta{grid-area:meta;min-width:0}
+  .bmeta b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12.5px}
+  .bmeta span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bamt{grid-area:amt;font-size:11px;text-align:right;white-space:nowrap}
+  .bbar{grid-area:bar;width:100%;margin:2px 0 0}
+  .bstat{grid-area:stat;width:100%;min-width:0}
+  .brow > :nth-child(5){grid-area:num1;justify-self:start;color:#8b98ad}
+  .brow > :nth-child(6){grid-area:num2;justify-self:end;color:#8b98ad}
+  .brow > :nth-child(5) b,.brow > :nth-child(6) b{color:var(--ink2);font-size:11.5px}
+  .bnum{text-align:right;white-space:nowrap}
+  .bnum b{font-size:12.5px} .bnum span{display:inline;margin-left:1px;font-size:9.5px}
+  .gaps{grid-template-columns:1fr;gap:10px}
+  .gap{padding:15px 15px 13px;border-radius:14px}
+  .gap-v{font-size:24px}
+  /* 工具栏 */
+  .toolbar{gap:8px;margin:6px 0 12px}
+  .toolbar input{width:100%;flex:1 1 100%}
+  .toolbar select{flex:1 1 calc(50% - 4px);min-width:0;padding:9px 32px 9px 12px;
+    background-position:right 11px center}
+  .btn{flex:0 0 auto}
+  .cnt{flex:1 1 auto;margin-left:auto;text-align:right;order:9}
+  /* 手机上不再内滚，整页滚动更顺手 */
+  .tbl-wrap{max-height:none!important;overflow:visible!important;
+    border:0!important;border-radius:0!important}
+  /* 明细表：手机上表格转卡片 */
+  thead{display:none} colgroup{display:none}
+  table,tbody{display:block;width:100%}
+  tbody tr{display:block;border:1px solid var(--line);border-radius:12px;
+    padding:10px 12px;margin-bottom:8px;background:#fff}
+  tbody tr:hover{background:#fff}
+  td{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    text-align:right;white-space:normal;padding:2px 0;border:0;font-size:11.5px;
+    overflow:visible;text-overflow:clip}
+  td::before{content:attr(data-l);flex:0 0 auto;color:#93a0b4;font-size:10px;letter-spacing:.04em}
+  td:first-child{display:block;text-align:left;font-weight:600;color:var(--ink);font-size:12.5px;
+    padding:0 0 7px;margin-bottom:7px;border-bottom:1px dashed var(--line);white-space:normal}
+  td:first-child::before{content:none}
+  td.mono{font-size:10px;word-break:break-all}
+  footer{font-size:10.5px;line-height:1.9;margin-top:24px;padding:0 2px}
+}
+
+/* ============ 动效 ============ */
+@keyframes heroIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drawArc{to{stroke-dashoffset:0}}
+.hero .wrap{animation:heroIn .7s cubic-bezier(.22,.61,.36,1) both}
+.hero .hs-v{animation:heroIn .8s .1s cubic-bezier(.22,.61,.36,1) both}
+
+.rs{opacity:0;transform:translateY(16px);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.22,.61,.36,1)}
+.rs.in{opacity:1;transform:none}
+.kpi{transition:transform .3s cubic-bezier(.22,.61,.36,1),box-shadow .3s,border-color .3s}
+.kpi:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:#dfe6ff}
+.kpi.rs.in:nth-child(1){transition-delay:.02s} .kpi.rs.in:nth-child(2){transition-delay:.08s}
+.kpi.rs.in:nth-child(3){transition-delay:.14s} .kpi.rs.in:nth-child(4){transition-delay:.20s}
+.kpi.rs.in:nth-child(5){transition-delay:.26s} .kpi.rs.in:nth-child(6){transition-delay:.32s}
+
+section{transition:box-shadow .3s,border-color .3s}
+section:hover{box-shadow:var(--sh-lg)}
+
+.brow{border-radius:12px;transition:background .25s}
+.brow:hover{background:#fbfcff}
+.bfill{transform-origin:left center;transform:scaleX(0);
+  transition:transform 1s cubic-bezier(.22,.61,.36,1)}
+.brow.in .bfill{transform:scaleX(1)}
+.brow:nth-child(2).in .bfill{transition-delay:.06s}
+.brow:nth-child(3).in .bfill{transition-delay:.12s}
+.brow:nth-child(4).in .bfill{transition-delay:.18s}
+.brow:nth-child(5).in .bfill{transition-delay:.24s}
+
+.donut svg{opacity:0;transform:scale(.94) rotate(-4deg);
+  transition:opacity .5s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+.donut.in svg{opacity:1;transform:none}
+.donut path,.donut circle{stroke-dasharray:2000;stroke-dashoffset:2000}
+.donut.in path,.donut.in circle{animation:drawArc 1.1s cubic-bezier(.4,0,.2,1) forwards}
+.donut.in path:nth-of-type(2),.donut.in circle:nth-of-type(2){animation-delay:.10s}
+.donut.in path:nth-of-type(3){animation-delay:.18s}
+
+.hbar-f{transform-origin:left center;transform:scaleX(0);
+  transition:transform .9s cubic-bezier(.22,.61,.36,1)}
+.hbar.in .hbar-f{transform:scaleX(1)}
+.hbar:nth-of-type(2).in .hbar-f{transition-delay:.08s} .hbar:nth-of-type(3).in .hbar-f{transition-delay:.16s} .hbar:nth-of-type(4).in .hbar-f{transition-delay:.24s}
+
+table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faff}
+
+@media(prefers-reduced-motion:reduce){
+  .rs{opacity:1;transform:none} .bfill,.hbar-f{transform:none!important}
+  .donut svg{opacity:1;transform:none} .donut path,.donut circle{stroke-dashoffset:0;animation:none}
+}
+@media print{
+  .rs{opacity:1!important;transform:none!important}
+  .bfill,.hbar-f{transform:none!important} .donut svg{opacity:1!important;transform:none!important}
+  .donut path,.donut circle{stroke-dashoffset:0!important;animation:none!important}
+}
+
+@media print{
+  body{background:#fff} .kpi{box-shadow:none} section{break-inside:avoid;box-shadow:none}
+  .toolbar{display:none} .kpis{margin-top:-20px} .hero{padding-top:40px}
+}
+</style></head><body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><i></i>HZ-2026-ZB　一期 · 2026</span>
+    <h1>液奶内容业务单元<em>采购与资产全景</em></h1>
+    <p class="hero-sub">从 <b>立项批复 147.76 万</b> 到 <b>131 行设备在册</b>：
+    钱走到哪一步、设备在哪、单据缺什么。</p>
+    <div class="hero-stats"><div class="hs"><div class="hs-v">147.76<em>万元</em></div>
+        <div class="hs-l">一期 · 立项批复</div><div class="hs-u">资本化 65.8 万 / 费用化 81.9 万</div></div>
+<div class="hs"><div class="hs-v">86.7<em>万元</em></div>
+        <div class="hs-l">已采购 + 待采</div><div class="hs-u">固资 62.2 / 低易 19.5 / 消耗 5.0</div></div>
+<div class="hs"><div class="hs-v">75<em>行</em></div>
+        <div class="hs-l">结算完成</div><div class="hs-u">共 131 行 · 结算率 57.3%</div></div></div>
+    <div class="hero-meta">数据截至 2026-12-01　·　金额口径：含税　·　台账 131 行 / 7 笔采购</div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="kpis"><div class="kpi "><div class="kpi-l">在册明细</div><div class="kpi-v">131</div>
+        <div class="kpi-s">517 件实物</div></div>
+<div class="kpi brand"><div class="kpi-l">设备三件套执行</div><div class="kpi-v">93.5%</div>
+        <div class="kpi-s">¥867,398.76 / 92.76 万</div></div>
+<div class="kpi amber"><div class="kpi-l">结算中 / 待结算</div><div class="kpi-v">18 / 38</div>
+        <div class="kpi-s">行 · 已到货、待开票或待走流程</div></div>
+<div class="kpi red"><div class="kpi-l">报账缺口</div><div class="kpi-v">24</div>
+        <div class="kpi-s">行缺发票号，报账前必补</div></div>
+<div class="kpi amber"><div class="kpi-l">台账待补</div><div class="kpi-v">4 类</div>
+        <div class="kpi-s">使用人 / 地点 / 标签</div></div></div>
+  <div class="phase-grid">
+  <div class="phase-card active">
+    <div class="phase-k">一期 · 2026</div>
+    <div class="phase-v">147.76<em>万元</em></div>
+    <div class="phase-s"><i></i>已在执行 · 本报告口径</div>
+    <div class="phase-t">设备三件套 92.76 万 · 项目内他部门 55.00 万</div>
+  </div>
+  <div class="phase-card">
+    <div class="phase-k">二期 · 2027</div>
+    <div class="phase-v">272.20<em>万元</em></div>
+    <div class="phase-s muted"><i></i>待立项 · 不并入本期执行</div>
+    <div class="phase-t">设备清单已编 113.52 万 · 余 158.68 万待分解</div>
+  </div>
+</div>
+
+  <section>
+    <div class="sec-head"><span class="no">01</span><h2>钱花到哪了</h2><div class="rule"></div>
+      <span class="h-note">一期预算 · 设备三件套余量</span></div>
+    <p class="lead">一期立项 <b>147.76 万</b>。设备三件套预算 <b>92.76 万</b>（固资 65.82 + 低易 21.90 + 消耗 5.04），
+    已用 <b>¥867,398.76</b>，剩余 <b>¥60,201.24</b>，执行 93.5%。
+    已用里含人力行政代采 <b>¥34,658.83</b>（前台电视与工区四件），预算由本单元承担。
+    使用范围 117.76 万另含房屋维修 25 万；房屋维修 40 万中只有 25 万在本单元范围，且未进采购台账。</p>
+    <div class="two">
+      <div style="display:flex;gap:30px;align-items:center">
+        <div class="donut" style="--size:176px">
+  <svg viewBox="0 0 176 176" width="176" height="176" role="img"><path d="M 89.66 8.52 A 79.50 79.50 0 1 1 54.95 15.69" stroke="#4a6cf7" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M 58.01 14.37 A 79.50 79.50 0 0 1 86.34 8.52" stroke="#dfe6f5" stroke-width="17" fill="none" stroke-linecap="round"/></svg>
+  <div class="donut-hole"><div class="donut-top">93.5</div><div class="donut-sub">三件套执行</div></div>
+</div>
+        <div style="flex:1"><div class="side">
+      <div class="side-cap">设备三件套预算 92.76 万</div>
+      <div class="side-row"><span>已用（含已下单未开票）</span><b>¥867,398.76</b></div>
+      <div class="side-row"><span>剩余</span><b>¥60,201.24</b></div>
+      <div class="side-row"><span>其中人力行政代采</span><b class="muted">¥34,658.83</b></div>
+      <div class="side-split">使用范围 117.76 万 · 另含房屋维修 25 万</div>
+    </div></div>
+      </div>
+      <div style="display:flex;gap:30px;align-items:center">
+        <div class="donut" style="--size:176px">
+  <svg viewBox="0 0 176 176" width="176" height="176" role="img"><path d="M 89.66 8.52 A 79.50 79.50 0 1 1 10.49 105.69" stroke="#4a6cf7" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M 9.82 102.43 A 79.50 79.50 0 0 1 58.11 14.33" stroke="#8fa8ff" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M 61.22 13.15 A 79.50 79.50 0 0 1 86.34 8.52" stroke="#f0a95c" stroke-width="17" fill="none" stroke-linecap="round"/></svg>
+  <div class="donut-hole"><div class="donut-top">86.7</div><div class="donut-sub">万元含税</div></div>
+</div>
+        <div style="flex:1"><div class="lg"><i style="background:#4a6cf7"></i>
+      <span class="lg-n">固定资产（32 行）</span>
+      <span class="lg-v">¥622,469.03</span>
+      <span class="lg-p">71.8%</span></div>
+<div class="lg"><i style="background:#8fa8ff"></i>
+      <span class="lg-n">低值易耗品（44 行）</span>
+      <span class="lg-v">¥194,610.14</span>
+      <span class="lg-p">22.4%</span></div>
+<div class="lg"><i style="background:#f0a95c"></i>
+      <span class="lg-n">消耗品（55 行）</span>
+      <span class="lg-v">¥50,319.59</span>
+      <span class="lg-p">5.8%</span></div></div>
+      </div>
+    </div>
+    <div class="rem-grid"><div class="rem-card">
+  <div class="rem-head"><span class="rem-name"><i style="background:#4a6cf7"></i>固定资产</span>
+    <span class="rem-pct">94.6% 已用</span></div>
+  <div class="rem-main"><span>剩余</span><b>3.57</b><em>万</em></div>
+  <div class="rem-bar"><i style="width:94.6%;background:#4a6cf7"></i></div>
+  <div class="rem-meta"><span>预算 65.82 万</span><span>已用 62.25 万</span></div>
+</div>
+<div class="rem-card">
+  <div class="rem-head"><span class="rem-name"><i style="background:#8fa8ff"></i>低值易耗品</span>
+    <span class="rem-pct">88.9% 已用</span></div>
+  <div class="rem-main"><span>剩余</span><b>2.44</b><em>万</em></div>
+  <div class="rem-bar"><i style="width:88.9%;background:#8fa8ff"></i></div>
+  <div class="rem-meta"><span>预算 21.90 万</span><span>已用 19.46 万</span></div>
+</div>
+<div class="rem-card">
+  <div class="rem-head"><span class="rem-name"><i style="background:#f0a95c"></i>消耗品</span>
+    <span class="rem-pct">99.8% 已用</span></div>
+  <div class="rem-main"><span>剩余</span><b>0.01</b><em>万</em></div>
+  <div class="rem-bar"><i style="width:99.8%;background:#f0a95c"></i></div>
+  <div class="rem-meta"><span>预算 5.04 万</span><span>已用 5.03 万</span></div>
+</div></div>
+    <div class="hx-note">
+      <div class="hx-head">其中 · 人力行政代采（预算由本单元承担）</div>
+      <div class="side-row"><span>人力行政（固定资产）· 前台电视 1 台</span><b>¥25,228.00</b></div>
+      <div class="side-row"><span>人力行政（低易品）· 饮水机 / 沙发 / 咖啡机 / 冰箱 4 项</span><b>¥9,430.83</b></div>
+      <div class="side-row"><span>代采小计</span><b>¥34,658.83</b></div>
+      <div class="side-row"><span>汇总：本单元自采 ¥832,739.93 ＋ 人力行政代采 ¥34,658.83</span><b>¥867,398.76</b></div>
+    </div>
+    <div class="other-block">
+  <div class="other-head">他部门归口 / 代管费用 <span>不占设备三件套余量</span></div>
+  <div class="other-groups"><div class="other-group">
+  <div class="other-ghead"><b>人力行政归口</b><span>¥60.57 万</span></div>
+  <div class="other-gnote">房租 / 物业 / 水电 / 保洁 / 网络</div>
+  <div class="other-row"><span>房租（季付）</span><b>¥44.62 万</b></div>
+<div class="other-row"><span>物业费（年付）</span><b>¥9.17 万</b></div>
+<div class="other-row"><span>水电费</span><b>¥4.00 万</b></div>
+<div class="other-row"><span>保洁费</span><b>¥1.50 万</b></div>
+<div class="other-row"><span>网络费</span><b>¥1.29 万</b></div>
+</div><div class="other-group">
+  <div class="other-ghead"><b>项目内 · 非设备执行</b><span>¥55.00 万</span></div>
+  <div class="other-gnote">软件咨询 / 装修</div>
+  <div class="other-row"><span>软件 / 咨询费</span><b>¥15.00 万</b></div>
+<div class="other-row"><span>装修费</span><b>¥40.00 万</b></div>
+</div></div>
+  <div class="other-note">费用调整表合计 ¥142.42 万（不含固定资产）；其中低易 21.90 万、物耗 4.95 万已纳入设备三件套，其余 ¥115.57 万归他部门执行。立项时统一挂在本项目，执行与结算不由设备侧重复承担。</div>
+</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">02</span><h2>7 笔采购</h2><div class="rule"></div>
+      <span class="h-note">条形＝含税金额　彩段＝状态构成</span></div>
+    <p class="lead">金额最大的一笔是 <b>第一批</b>。台账里有 5 个批次，另按金额插入两条邮件下单、尚未入台账的行为管理与防火墙（金额取自固资预算对账表）。蓝＝已结算，琥珀＝结算中，浅灰＝待结算。<br/>批次条合计 ¥834,106.03＝已开票落版 ¥758,681.03 ＋ 邮件下单 ¥75,425；预算核算余下 ¥33,292.73（前台电视待采、待采低易等）尚未落版。</p>
+    <div class="brow">
+  <div class="bmeta"><b>第一批</b><span>京东慧采 · 2026-10-20</span></div>
+  <div class="bbar"><div class="bfill" style="width:100.0%"></div></div>
+  <div class="bamt">¥404,641.74</div>
+  <div class="bstat"><i style="flex:75;background:#4a6cf7" title="已结算 75 行"></i></div>
+  <div class="bnum"><b>75</b><span>行</span></div>
+  <div class="bnum"><b>100%</b><span>结算</span></div>
+</div>
+<div class="brow">
+  <div class="bmeta"><b>电子商城</b><span>电子采购商城 · 2026-10-27</span></div>
+  <div class="bbar"><div class="bfill" style="width:34.9%"></div></div>
+  <div class="bamt">¥141,377.32</div>
+  <div class="bstat"><i style="flex:24;background:#dbe2ee" title="待结算 24 行"></i></div>
+  <div class="bnum"><b>24</b><span>行</span></div>
+  <div class="bnum"><b>0%</b><span>结算</span></div>
+</div>
+<div class="brow">
+  <div class="bmeta"><b>第二批</b><span>京东慧采 · 2026-10-29</span></div>
+  <div class="bbar"><div class="bfill" style="width:27.5%"></div></div>
+  <div class="bamt">¥111,146.96</div>
+  <div class="bstat"><i style="flex:18;background:#f0a95c" title="结算中 18 行"></i></div>
+  <div class="bnum"><b>18</b><span>行</span></div>
+  <div class="bnum"><b>0%</b><span>结算</span></div>
+</div>
+<div class="brow">
+  <div class="bmeta"><b>第三批</b><span>京东慧采 · 2026-11-06</span></div>
+  <div class="bbar"><div class="bfill" style="width:21.4%"></div></div>
+  <div class="bamt">¥86,776.01</div>
+  <div class="bstat"><i style="flex:13;background:#dbe2ee" title="待结算 13 行"></i></div>
+  <div class="bnum"><b>13</b><span>行</span></div>
+  <div class="bnum"><b>0%</b><span>结算</span></div>
+</div>
+<div class="brow">
+  <div class="bmeta"><b>邮件下单·行为管理</b><span>邮件下单 · 杭州机房 · 2026-11</span></div>
+  <div class="bbar"><div class="bfill" style="width:12.4%"></div></div>
+  <div class="bamt">¥50,000.00</div>
+  <div class="bstat"><i style="flex:1;background:#f0a95c" title="结算中 1 行"></i></div>
+  <div class="bnum"><b>1</b><span>项</span></div>
+  <div class="bnum"><b>—</b><span>待入账</span></div>
+</div>
+<div class="brow">
+  <div class="bmeta"><b>邮件下单·防火墙</b><span>邮件下单 · 杭州机房 · 2026-11</span></div>
+  <div class="bbar"><div class="bfill" style="width:6.3%"></div></div>
+  <div class="bamt">¥25,425.00</div>
+  <div class="bstat"><i style="flex:1;background:#dbe2ee" title="待结算 1 行"></i></div>
+  <div class="bnum"><b>1</b><span>项</span></div>
+  <div class="bnum"><b>—</b><span>待入账</span></div>
+</div>
+<div class="brow">
+  <div class="bmeta"><b>NAS</b><span>京东慧采 · 2026-11-12</span></div>
+  <div class="bbar"><div class="bfill" style="width:3.6%"></div></div>
+  <div class="bamt">¥14,739.00</div>
+  <div class="bstat"><i style="flex:1;background:#dbe2ee" title="待结算 1 行"></i></div>
+  <div class="bnum"><b>1</b><span>行</span></div>
+  <div class="bnum"><b>0%</b><span>结算</span></div>
+</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">03</span><h2>结算与台账完整度</h2><div class="rule"></div>
+      <span class="h-note">状态分布 · 关键字段填充率</span></div>
+    <p class="lead">台账四项——使用人、地点、发票号、资产标签——填得越满，后续盘点和报账越省事。</p>
+    <div class="two">
+      <div style="display:flex;gap:30px;align-items:center">
+        <div class="donut" style="--size:176px">
+  <svg viewBox="0 0 176 176" width="176" height="176" role="img"><path d="M 89.66 8.52 A 79.50 79.50 0 1 1 54.52 160.11" stroke="#4a6cf7" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M 51.53 158.64 A 79.50 79.50 0 0 1 26.51 37.61" stroke="#dbe2ee" stroke-width="17" fill="none" stroke-linecap="round"/><path d="M 28.67 35.08 A 79.50 79.50 0 0 1 86.34 8.52" stroke="#f0a95c" stroke-width="17" fill="none" stroke-linecap="round"/></svg>
+  <div class="donut-hole"><div class="donut-top">75</div><div class="donut-sub">已结算 / 131 行</div></div>
+</div>
+        <div style="flex:1"><div class="lg"><i style="background:#4a6cf7"></i>
+      <span class="lg-n">已结算</span>
+      <span class="lg-v">75 行</span>
+      <span class="lg-p">57.3%</span></div>
+<div class="lg"><i style="background:#f0a95c"></i>
+      <span class="lg-n">结算中</span>
+      <span class="lg-v">18 行</span>
+      <span class="lg-p">13.7%</span></div>
+<div class="lg"><i style="background:#dbe2ee"></i>
+      <span class="lg-n">待结算</span>
+      <span class="lg-v">38 行</span>
+      <span class="lg-p">29.0%</span></div></div>
+      </div>
+      <div><div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">使用人已分配</span><span class="hbar-v">38 / 131</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:29.0%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  <div class="hbar-n">71% 还空着</div>
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">存放地点已确认</span><span class="hbar-v">76 / 131</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:58.0%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  <div class="hbar-n">42% 还空着</div>
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">发票号已回填</span><span class="hbar-v">107 / 131</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:81.7%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  <div class="hbar-n">18% 还空着</div>
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">资产标签已申请</span><span class="hbar-v">0 / 131</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:1.5%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  <div class="hbar-n">100% 还空着</div>
+</div></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">04</span><h2>数据缺口</h2><div class="rule"></div>
+      <span class="h-note">报账前清发票号，盘点前清人跟地点</span></div>
+    <div class="gaps"><div class="gap high"><div class="gap-v">24<em>行</em></div>
+        <div class="gap-l">发票号缺失</div><div class="gap-n">107 行已回填（其余批次均已回填）</div></div>
+<div class="gap mid"><div class="gap-v">93<em>行</em></div>
+        <div class="gap-l">使用人未分配</div><div class="gap-n">固资需尽快落到人头上</div></div>
+<div class="gap mid"><div class="gap-v">55<em>行</em></div>
+        <div class="gap-l">存放地点待确认</div><div class="gap-n">实物盘点后回填</div></div>
+<div class="gap low"><div class="gap-v">76<em>行</em></div>
+        <div class="gap-l">资产标签待申请</div><div class="gap-n">第一批固资/低易贴标中 · 数科已完成</div></div></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">05</span><h2>设备都在哪</h2><div class="rule"></div>
+      <span class="h-note">按项目分区 · 行数</span></div>
+    <p class="lead">先按项目分：北京（直播间 / 短视频）、杭州（直播间 / 短视频 / 机房）。电子采购商城设备归杭州机房（行为管理与防火墙在预算核算里，暂未进台账）；
+    第三批设备归杭州直播间。琥珀色是尚未确认地点的消耗品，入账后再细化到具体直播间名称。</p>
+    <div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">待确认</span><span class="hbar-v">55 行</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:100.0%;background:linear-gradient(90deg,#f0a95c,#f7c893)"></div></div>
+  
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">杭州直播间</span><span class="hbar-v">35 行</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:63.6%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">杭州机房</span><span class="hbar-v">25 行</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:45.5%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">北京直播间</span><span class="hbar-v">8 行</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:14.5%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">杭州短视频</span><span class="hbar-v">6 行</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:10.9%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  
+</div>
+<div class="hbar">
+  <div class="hbar-top"><span class="hbar-l">北京短视频</span><span class="hbar-v">2 行</span></div>
+  <div class="hbar-t"><div class="hbar-f" style="width:3.6%;background:linear-gradient(90deg,#4a6cf7,#9db2ff)"></div></div>
+  
+</div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="no">06</span><h2>任务看板</h2><div class="rule"></div>
+      <span class="h-note">待开始 · 进行中 · 已完成</span></div>
+    <p class="lead">当前 <b>7</b> 项待开始、<b>3</b> 项推进、<b>11</b> 项收口。按状态分三列：先看「待开始」排期，再看「进行中」推进，已完成的只做结果留档。</p>
+    <div class="node-sum"><div class="nsum wait"><div class="nsum-v">7<em>项</em></div>
+        <div class="nsum-l">待开始</div></div><div class="nsum doing"><div class="nsum-v">3<em>项</em></div>
+        <div class="nsum-l">进行中</div></div><div class="nsum done"><div class="nsum-v">11<em>项</em></div>
+        <div class="nsum-l">已完成</div></div></div><div class="node-grid"><div class="ncol"><div class="ncol-head"><h3>待开始</h3>
+        <span class="ncount">7 项</span></div><div class="nitem"><div class="ntitle">第二批、第三批设备盘点贴签</div>
+            <div class="ndetail">按房间逐台核对，贴资产标签并回填使用人与存放地点</div>
+            <div class="nmeta"><span class="npill wait">#盘点 #资产标签</span><span class="npill wait">李响</span></div></div>
+<div class="nitem"><div class="ntitle">销售部营销活动特殊业务场景报审</div>
+            <div class="ndetail">走销售部营销活动特殊业务场景报审流程，按 OA 要求备齐材料并提交</div>
+            <div class="nmeta"><span class="npill wait">#报审</span><span class="npill wait">李响</span></div></div>
+<div class="nitem"><div class="ntitle">电子采购商城 24 行发票催开</div>
+            <div class="ndetail">发票到位后逐行回填票号</div>
+            <div class="nmeta"><span class="npill wait">#电子商城</span><span class="npill wait">李响</span></div></div>
+<div class="nitem"><div class="ntitle">电子商城 / NAS 验收草稿提交</div>
+            <div class="ndetail">38378126 / 38378143 / 38378601，附件待挂</div>
+            <div class="nmeta"><span class="npill wait">#验收</span><span class="npill wait">李响</span></div></div>
+<div class="nitem"><div class="ntitle">行为管理 50,000 采购结算</div>
+            <div class="ndetail">已开票未审批，挂在固资预算对账内</div>
+            <div class="nmeta"><span class="npill wait">#邮件下单</span><span class="npill wait">李响</span></div></div>
+<div class="nitem"><div class="ntitle">防火墙合同、发票、供应商补齐</div>
+            <div class="ndetail">25,425 元，尚未进设备台账</div>
+            <div class="nmeta"><span class="npill wait">#邮件下单</span><span class="npill wait">李响</span></div></div>
+<div class="nitem"><div class="ntitle">数科划拨设备明细合并</div>
+            <div class="ndetail">等财务后台资产系统导出，按编码并入</div>
+            <div class="nmeta"><span class="npill wait">#数科</span><span class="npill wait">李响</span></div></div></div>
+<div class="ncol"><div class="ncol-head"><h3>进行中</h3>
+        <span class="ncount">3 项</span></div><div class="nitem"><div class="ntitle">第二批 18 行结算付款</div>
+            <div class="ndetail">已验收，结算中；等财务流程走完</div>
+            <div class="nmeta"><span class="npill doing">#第二批</span><span class="npill doing">李响</span></div></div>
+<div class="nitem"><div class="ntitle">杭州二期立项与预算推进</div>
+            <div class="ndetail">设备清单 v3 含税 112.52 万，待立项确认</div>
+            <div class="nmeta"><span class="npill doing">#杭州二期</span><span class="npill doing">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第三批三张 FSSC 报账单提交</div>
+            <div class="ndetail">固资 / 低易 / 物料草稿，等盘点后统一核对</div>
+            <div class="nmeta"><span class="npill doing">#第三批</span><span class="npill doing">李响</span></div></div></div>
+<div class="ncol"><div class="ncol-head"><h3>已完成</h3>
+        <span class="ncount">11 项</span></div><div class="nitem"><div class="ntitle">杭州直播间与财务现场盘点</div>
+            <div class="ndetail">盘点后把「杭州直播间」细分到具体房间</div>
+            <div class="nmeta"><span class="npill done">盘点</span><span class="npill done">李响 / 财务老师</span></div></div>
+<div class="nitem"><div class="ntitle">第一批固定资产 / 低易品资产标签贴标及盘点</div>
+            <div class="ndetail">第一批贴标中；数科划拨设备标签已完成</div>
+            <div class="nmeta"><span class="npill done">资产标签</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第一批固定资产验收（13 行）</div>
+            <div class="ndetail">补固资验收单，走 OA 验收转固</div>
+            <div class="nmeta"><span class="npill done">第一批</span><span class="npill done">李响 / 张瀚文</span></div></div>
+<div class="nitem"><div class="ntitle">NAS 1 张发票回填</div>
+            <div class="ndetail">票号 `26117000001767650764`，含税 14,739.00</div>
+            <div class="nmeta"><span class="npill done">2026-11-27</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第二批 18 张发票逐行回填</div>
+            <div class="ndetail">18/18 行零差异，缺口先降到 25；NAS 回填后到 24</div>
+            <div class="nmeta"><span class="npill done">2026-11-27</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">液奶目录巡检与报告刷新</div>
+            <div class="ndetail">新增 117 / 修改 0 / 删除 57，报告已重生成</div>
+            <div class="nmeta"><span class="npill done">2026-11-27</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第三批 13 张普票换开专票</div>
+            <div class="ndetail">新票号 `…18763…`，金额不变</div>
+            <div class="nmeta"><span class="npill done">2026-11-26</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第三批 8 行验收、PDF 归档</div>
+            <div class="ndetail">固资 38299910 / 低易 38299888</div>
+            <div class="nmeta"><span class="npill done">2026-11-25</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第三批台账换挂新票号</div>
+            <div class="ndetail">13 行全部回填，旧票清零</div>
+            <div class="nmeta"><span class="npill done">2026-11-27</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">杭州一期目录重组与索引同步</div>
+            <div class="ndetail">四个子目录，路径全量替换</div>
+            <div class="nmeta"><span class="npill done">2026-11-27</span><span class="npill done">李响</span></div></div>
+<div class="nitem"><div class="ntitle">第二批验收金额口径修正</div>
+            <div class="ndetail">固资含税 86,745 → 76,434</div>
+            <div class="nmeta"><span class="npill done">2026-11-27</span><span class="npill done">李响</span></div></div></div></div>
+  </section>
+
+  <section id="detail">
+    <div class="sec-head"><span class="no">07</span><h2>设备明细</h2><div class="rule"></div>
+      <span class="h-note">131 行 · 可筛选</span></div>
+    <div class="toolbar">
+      <input id="q" placeholder="搜名称、地点、使用人">
+      <select id="fb"><option value="">全部批次</option><option value="第一批">第一批</option>
+<option value="电子商城">电子商城</option>
+<option value="第二批">第二批</option>
+<option value="第三批">第三批</option>
+<option value="NAS">NAS</option></select>
+      <select id="fc"><option value="">全部类别</option><option value="固定资产">固定资产</option>
+<option value="低值易耗品">低值易耗品</option>
+<option value="消耗品">消耗品</option></select>
+      <select id="fs"><option value="">全部状态</option><option>已结算</option><option>结算中</option><option>待结算</option></select>
+      <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
+      <span class="cnt" id="cnt"></span>
+    </div>
+    <div class="tbl-wrap" style="max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:14px">
+      <table id="tb"><colgroup>
+        <col style="width:19%"><col style="width:8%"><col style="width:9%"><col style="width:5%">
+        <col style="width:13.5%"><col style="width:11%"><col style="width:8%"><col style="width:8.5%"><col style="width:18%">
+      </colgroup><thead class="sh"><tr>
+        <th>名称</th><th>批次</th><th>类别</th><th>数量</th><th>含税金额</th><th>存放地点</th><th>使用人</th><th>状态</th><th>发票号</th>
+      </tr></thead><tbody><tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="索尼微单相机套机">索尼微单相机套机</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">56,576.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187651</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="索尼微单相机">索尼微单相机</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">27,076.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189405</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="联想拯救者主机">联想拯救者主机</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">25,998.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627204448</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="索尼微单相机套机">索尼微单相机套机</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">24,850.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188290</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="索尼G大师镜头">索尼G大师镜头</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">24,748.02</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189024</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="爱图仕补光灯套装">爱图仕补光灯套装</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">17,368.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188135</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="爱图仕补光灯套装">爱图仕补光灯套装</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">17,368.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188950</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="佳能微单相机套机">佳能微单相机套机</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">14,388.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188606</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">6</td><td class="num" data-l="含税金额">12,882.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188730</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="索尼微单相机">索尼微单相机</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">12,599.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188549</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="索尼G大师镜头">索尼G大师镜头</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">12,388.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187963</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="iPhone 17 Pro Max">iPhone 17 Pro Max</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">11,099.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188372</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆口袋云台相机">大疆口袋云台相机</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">9,100.00</td>
+  <td data-l="存放地点">杭州鼎创7F短视频</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188411</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">8,588.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188429</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆手持云台">大疆手持云台</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">7,798.00</td>
+  <td data-l="存放地点">北京东旭3F短视频</td><td data-l="使用人">胡玥</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188647</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">7,398.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188912</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">7,120.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627177241</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="美乐威视频采集卡">美乐威视频采集卡</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">6,900.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187935</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="爱图仕补光灯套装">爱图仕补光灯套装</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">6,850.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627176496</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="固定资产">
+  <td title="爱图仕补光灯套装">爱图仕补光灯套装</td><td data-l="批次">第一批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">6,850.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188423</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="海康威视门禁考勤机">海康威视门禁考勤机</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">5,799.00</td>
+  <td data-l="存放地点">杭州鼎创7F</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188919</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆口袋云台相机">大疆口袋云台相机</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">4,588.00</td>
+  <td data-l="存放地点">杭州鼎创7F短视频</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188594</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆手持云台">大疆手持云台</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,880.00</td>
+  <td data-l="存放地点">北京东旭3F短视频</td><td data-l="使用人">胡玥</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188144</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">3,776.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189109</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="嘉视影绿幕布">嘉视影绿幕布</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">3,660.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188129</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,550.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627176486</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,550.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189227</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="爱图仕（Aputure）艾蒙拉T2C补光手持灯摄影户外T2c便携柔光拍摄棒灯外景夜景全彩氛围打光灯（单灯标配）">爱图仕（Aputure）艾蒙拉T2C补光手持灯摄影户外T2c便携柔光拍摄棒灯外景夜景全彩氛围打光灯（单灯标配）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">3,436.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188744</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="索尼存储卡">索尼存储卡</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">3,376.00</td>
+  <td data-l="存放地点">杭州鼎创7F短视频</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187762</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,150.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187532</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,941.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189119</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,714.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187528</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,664.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188598</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,614.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188444</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆无线麦克风">大疆无线麦克风</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">2,398.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188715</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆无线麦克风">大疆无线麦克风</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">2,398.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188734</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="miliboo米泊铁塔MTT602II-AL铝合金摄MTT602II-AL像机三脚架摄影三角架含动态液压云台+L快装板">miliboo米泊铁塔MTT602II-AL铝合金摄MTT602II-AL像机三脚架摄影三角架含动态液压云台+L快装板</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,976.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187427</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="miliboo米泊铁塔MTT602II-AL铝合金摄MTT602II-AL像机三脚架摄影三角架含动态液压云台+L快装板">miliboo米泊铁塔MTT602II-AL铝合金摄MTT602II-AL像机三脚架摄影三角架含动态液压云台+L快装板</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,976.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187899</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="索尼（SONY）NP-FZ100可重复NP-FZ100充电电池（a9系列,a7r4,a7r3,a7m3,a6600）">索尼（SONY）NP-FZ100可重复NP-FZ100充电电池（a9系列,a7r4,a7r3,a7m3,a6600）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">1,952.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187419</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="爱图仕（Aputure）艾蒙拉T2C补光手持灯摄影户外T2c便携柔光拍摄棒灯外景夜景全彩氛围打光灯（单灯标配）">爱图仕（Aputure）艾蒙拉T2C补光手持灯摄影户外T2c便携柔光拍摄棒灯外景夜景全彩氛围打光灯（单灯标配）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,718.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188556</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="海康威视门禁考勤机">海康威视门禁考勤机</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,627.00</td>
+  <td data-l="存放地点">杭州鼎创7F</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627176597</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="索尼存储卡">索尼存储卡</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,580.00</td>
+  <td data-l="存放地点">杭州鼎创7F短视频</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188615</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="索尼BC-ZD1双槽充电器NP-FZ100双充适用BC-ZD1A1/A93/A7R5/A7M4/A7C2/A7S3/FX3/A6700/E10II（不含电池）">索尼BC-ZD1双槽充电器NP-FZ100双充适用BC-ZD1A1/A93/A7R5/A7M4/A7C2/A7S3/FX3/A6700/E10II（不含电池）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,478.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188305</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,350.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627190485</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆无线麦克风">大疆无线麦克风</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,190.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188643</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="低值易耗品">
+  <td title="大疆无线麦克风">大疆无线麦克风</td><td data-l="批次">第一批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,190.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188945</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="金贝（JINBEI）JB-280摄影灯架摄影棚影室灯支架JB-280补光灯LED摄影脚架直播摄影灯支架+背景横臂杆+鱼嘴夹×2">金贝（JINBEI）JB-280摄影灯架摄影棚影室灯支架JB-280补光灯LED摄影脚架直播摄影灯支架+背景横臂杆+鱼嘴夹×2</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">1,120.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188359</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="小米（MI）Redmi27英寸显示器A27IPS技术P27FBA-RA100Hz高刷新率三微边设计低蓝光爱眼电脑办公显示器显示屏">小米（MI）Redmi27英寸显示器A27IPS技术P27FBA-RA100Hz高刷新率三微边设计低蓝光爱眼电脑办公显示器显示屏</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,032.14</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188538</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="小米智能摄像机C700800万像素4K超清家用监控MJSXJ21CM摄像头360度全景婴儿监控AI人形侦测宠物母婴老人银发">小米智能摄像机C700800万像素4K超清家用监控MJSXJ21CM摄像头360度全景婴儿监控AI人形侦测宠物母婴老人银发</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">996.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187931</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="索尼（SONY）NP-FZ100可重复NP-FZ100充电电池（a9系列,a7r4,a7r3,a7m3,a6600）">索尼（SONY）NP-FZ100可重复NP-FZ100充电电池（a9系列,a7r4,a7r3,a7m3,a6600）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">976.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187927</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="耐司（NiSi）磁吸可调nd滤镜82mm真彩VND1-5档魔术真彩VND1-5档魔术快快装磁吸滤镜超薄uv镜cpl偏振镜nd64nd1000减光镜1/4黑柔滤镜装磁吸滤镜">耐司（NiSi）磁吸可调nd滤镜82mm真彩VND1-5档魔术真彩VND1-5档魔术快快装磁吸滤镜超薄uv镜cpl偏振镜nd64nd1000减光镜1/4黑柔滤镜装磁吸滤镜</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">974.70</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188906</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="miliboo米泊铁塔MTT602II-AL铝合金摄MTT602II-AL像机三脚架摄影三角架含动态液压云台+L快装板">miliboo米泊铁塔MTT602II-AL铝合金摄MTT602II-AL像机三脚架摄影三角架含动态液压云台+L快装板</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">950.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189167</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="林雷nfc芯片贴音乐墙音乐芯片标nfc签贴快捷指令读卡器超薄苹果自动连接1卷1000个">林雷nfc芯片贴音乐墙音乐芯片标nfc签贴快捷指令读卡器超薄苹果自动连接1卷1000个</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">940.50</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187984</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="林雷nfc芯片贴音乐墙音乐芯片标nfc签贴快捷指令读卡器超薄苹果自动连接1卷1000个">林雷nfc芯片贴音乐墙音乐芯片标nfc签贴快捷指令读卡器超薄苹果自动连接1卷1000个</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">940.50</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188169</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="oton棚拍照摄影泡沫反光板米菠萝高密泡沫反光板度泡沫板EPS白色保温隔热柔光板定含白色泡沫底座">oton棚拍照摄影泡沫反光板米菠萝高密泡沫反光板度泡沫板EPS白色保温隔热柔光板定含白色泡沫底座</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">872.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189117</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="oton绿联HDMI线2.1线8K60Hz2K480Hz高清视50562频连接线兼容2.0笔记本电脑接电视显示器投影仪5米50562">oton绿联HDMI线2.1线8K60Hz2K480Hz高清视50562频连接线兼容2.0笔记本电脑接电视显示器投影仪5米50562</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">796.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188310</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="索尼BC-ZD1双槽充电器NP-FZ100双充适用BC-ZD1A1/A93/A7R5/A7M4/A7C2/A7S3/FX3/A6700/E10II（不含电池）">索尼BC-ZD1双槽充电器NP-FZ100双充适用BC-ZD1A1/A93/A7R5/A7M4/A7C2/A7S3/FX3/A6700/E10II（不含电池）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">739.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188410</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="绿联HDMI2.1光纤线满血8K60Hz2K480Hz兼容656072.0高清视频线装修电脑机顶盒接电视显示器投影仪3米65607">绿联HDMI2.1光纤线满血8K60Hz2K480Hz兼容656072.0高清视频线装修电脑机顶盒接电视显示器投影仪3米65607</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">676.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188353</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="精臣M2热转印智能线缆标签打印机多功能手持NIIMBOTM2_H便携蓝牙通信机房线缆电信光纤尾纤网线标签(6卷纸套餐)">精臣M2热转印智能线缆标签打印机多功能手持NIIMBOTM2_H便携蓝牙通信机房线缆电信光纤尾纤网线标签(6卷纸套餐)</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">580.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188616</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="金贝（JINBEI）JB-280摄影灯架摄影棚影室灯支架JB-280补光灯LED摄影脚架直播摄影灯支架+背景横臂杆+鱼嘴夹×2">金贝（JINBEI）JB-280摄影灯架摄影棚影室灯支架JB-280补光灯LED摄影脚架直播摄影灯支架+背景横臂杆+鱼嘴夹×2</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">560.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188576</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="索尼（SONY）MRW-S1读卡器高速卡内存卡MRW-S1相机存储卡原装卡SD卡/读卡器（兼容SD卡+UHS-II卡）">索尼（SONY）MRW-S1读卡器高速卡内存卡MRW-S1相机存储卡原装卡SD卡/读卡器（兼容SD卡+UHS-II卡）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">490.00</td>
+  <td data-l="存放地点">杭州鼎创7F短视频</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188179</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="oton棚拍照摄影泡沫反光板米菠萝高密泡沫反光板度泡沫板EPS白色保温隔热柔光板定含白色泡沫底座">oton棚拍照摄影泡沫反光板米菠萝高密泡沫反光板度泡沫板EPS白色保温隔热柔光板定含白色泡沫底座</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">436.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627176389</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="公牛（BULL）新国标过载超功率保护插座/插线板GN-B2080/插排/排插/宿舍家用桌面拖线板3C认证8位总控全长5米">公牛（BULL）新国标过载超功率保护插座/插线板GN-B2080/插排/排插/宿舍家用桌面拖线板3C认证8位总控全长5米</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">6</td><td class="num" data-l="含税金额">373.92</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187731</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="绿联HDMI线2.1线满血8K60Hz2K480Hz高清视频50562连接线兼容2.0笔记本电脑接电视显示器投影仪5米50562">绿联HDMI线2.1线满血8K60Hz2K480Hz高清视频50562连接线兼容2.0笔记本电脑接电视显示器投影仪5米50562</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">358.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188396</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="绿联fz100假电池适用索尼a7m4/5/a7c2假电池FZ100相机模拟电池zv-e10二代/a6600/a6700/a7m3/a7r4/5直播电源">绿联fz100假电池适用索尼a7m4/5/a7c2假电池FZ100相机模拟电池zv-e10二代/a6600/a6700/a7m3/a7r4/5直播电源</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">324.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188712</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="AMBITFUL五合一反光板100*150cm柔光板摄影挡光板WHY100150CM可折叠外景人像拍照补光板器材折叠便携摄像摄影补光板">AMBITFUL五合一反光板100*150cm柔光板摄影挡光板WHY100150CM可折叠外景人像拍照补光板器材折叠便携摄像摄影补光板</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">294.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188301</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="绿联HDMI线2.1线满血8K60Hz2K480Hz高清视频80602连接线兼容2.0笔记本电脑接电视显示器投影仪3米80602">绿联HDMI线2.1线满血8K60Hz2K480Hz高清视频80602连接线兼容2.0笔记本电脑接电视显示器投影仪3米80602</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">258.00</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188138</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="金贝（JINBEI）柔光纸摄影硫酸纸拍摄牛油纸影棚柔光纸拍照拍摄道具整卷可裁切整卷柔光纸（1.2Mx18.4M）">金贝（JINBEI）柔光纸摄影硫酸纸拍摄牛油纸影棚柔光纸拍照拍摄道具整卷可裁切整卷柔光纸（1.2Mx18.4M）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">250.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187699</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="金贝（JINBEI）柔光纸摄影硫酸纸拍摄牛油纸影棚柔光纸拍照拍摄道具整卷可裁切整卷柔光纸（1.2Mx18.4M）">金贝（JINBEI）柔光纸摄影硫酸纸拍摄牛油纸影棚柔光纸拍照拍摄道具整卷可裁切整卷柔光纸（1.2Mx18.4M）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">250.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187919</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="索尼（SONY）MRW-S1读卡器高速卡内存卡MRW-S1相机存储卡原装卡SD卡/读卡器（兼容SD卡+UHS-II卡）">索尼（SONY）MRW-S1读卡器高速卡内存卡MRW-S1相机存储卡原装卡SD卡/读卡器（兼容SD卡+UHS-II卡）</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">245.00</td>
+  <td data-l="存放地点">杭州鼎创7F短视频</td><td data-l="使用人">赵明</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188707</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="公牛（BULL）新国标过载超功率保护插座/插线板GN-B2080/插排/排插/宿舍家用桌面拖线板3C认证8位总控全长5米">公牛（BULL）新国标过载超功率保护插座/插线板GN-B2080/插排/排插/宿舍家用桌面拖线板3C认证8位总控全长5米</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">186.96</td>
+  <td data-l="存放地点">北京东旭3F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189187</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="AMBITFUL柔光板摄影器材100*150cm二合ZJ2IN1100150CM一金银反光板摄影道具补光板折叠挡光板控光板">AMBITFUL柔光板摄影器材100*150cm二合ZJ2IN1100150CM一金银反光板摄影道具补光板折叠挡光板控光板</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">174.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188934</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="神牛（Godox）BD-04蜂巢罩四叶BD-04挡摄影棚光效附件四叶蜂巢+标准罩+柔光片">神牛（Godox）BD-04蜂巢罩四叶BD-04挡摄影棚光效附件四叶蜂巢+标准罩+柔光片</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">139.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627189000</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="神牛BD-04大蜂巢四页挡光板蜂巢BD-04网格色片影室闪光灯聚光附件摄影棚光效附件">神牛BD-04大蜂巢四页挡光板蜂巢BD-04网格色片影室闪光灯聚光附件摄影棚光效附件</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">130.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627188587</td></tr>
+<tr data-b="第一批" data-s="已结算" data-c="消耗品">
+  <td title="AMBITFUL志捷金银反光板80cm摄影道具补ZJ60CMW2光板折叠挡光板控光板二合一柔光板摄影器材">AMBITFUL志捷金银反光板80cm摄影道具补ZJ60CMW2光板折叠挡光板控光板二合一柔光板摄影器材</td><td data-l="批次">第一批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">105.00</td>
+  <td data-l="存放地点">待确认</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ok">已结算</span></td><td class="mono" data-l="发票号">26117000001627187649</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为无线AP">华为无线AP</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">15</td><td class="num" data-l="含税金额">34,545.60</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="希捷监控硬盘">希捷监控硬盘</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">8</td><td class="num" data-l="含税金额">24,792.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为接入交换机">华为接入交换机</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">4</td><td class="num" data-l="含税金额">10,796.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为POE交换机">华为POE交换机</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">9,878.40</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="海康威视监控摄像头400万高清星光夜视高清拾音室内室外防暴摄像机DS-2CD3146FWD-I4mm 安防监控">海康威视监控摄像头400万高清星光夜视高清拾音室内室外防暴摄像机DS-2CD3146FWD-I4mm 安防监控</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">24</td><td class="num" data-l="含税金额">9,384.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="低值易耗品">
+  <td title="音视频一体机">音视频一体机</td><td data-l="批次">电子商城</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">9,287.98</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">电子商城</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">7,457.92</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为核心交换机">华为核心交换机</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">6,566.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为AC无线控制器">华为AC无线控制器</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">6,443.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">电子商城</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">5,568.36</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="海康威视硬盘录像机">海康威视硬盘录像机</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,602.59</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为AC控制器">华为AC控制器</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,311.82</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="华为无线AP">华为无线AP</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,679.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="中悦博华服务器机柜">中悦博华服务器机柜</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,641.60</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="固定资产">
+  <td title="ProPre移动电视落地支架60-120英寸视频会议移动推车液晶显示屏适配多媒体一体机支架75/85/100/120">ProPre移动电视落地支架60-120英寸视频会议移动推车液晶显示屏适配多媒体一体机支架75/85/100/120</td><td data-l="批次">电子商城</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,366.10</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="山泽六类配线架24口 CAT6类千兆网络配线架 工程级镀金1U19英寸机架式机柜网线理线架 WAN-16">山泽六类配线架24口 CAT6类千兆网络配线架 工程级镀金1U19英寸机架式机柜网线理线架 WAN-16</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">8</td><td class="num" data-l="含税金额">1,352.00</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="威迅IBE(TY)系列六类非屏蔽网线 CAT6千兆高速双绞网络跳线电脑笔记本彩色网线 TYIBEVH 紫色2米">威迅IBE(TY)系列六类非屏蔽网线 CAT6千兆高速双绞网络跳线电脑笔记本彩色网线 TYIBEVH 紫色2米</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">80</td><td class="num" data-l="含税金额">932.80</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="威迅IBE(TY)系列六类非屏蔽网线 CAT6千兆高速双绞网络跳线电脑笔记本彩色网线 TYIBEOH 橙色2米">威迅IBE(TY)系列六类非屏蔽网线 CAT6千兆高速双绞网络跳线电脑笔记本彩色网线 TYIBEOH 橙色2米</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">80</td><td class="num" data-l="含税金额">932.80</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="大唐卫士 DT8186-1pdu服务器机柜插排插座">大唐卫士 DT8186-1pdu服务器机柜插排插座</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">758.10</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="安普康（AMPCOM）理线架12档24口 加厚机柜网线理线架 工程级网络理线器 19英寸金属机架式线缆管理器 AM1912241U">安普康（AMPCOM）理线架12档24口 加厚机柜网线理线架 工程级网络理线器 19英寸金属机架式线缆管理器 AM1912241U</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">17</td><td class="num" data-l="含税金额">744.60</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="威迅IBE(TY)系列六类非屏蔽网线 CAT6千兆高速双绞网络跳线电脑笔记本彩色网线 TYIBEGH 绿色2米">威迅IBE(TY)系列六类非屏蔽网线 CAT6千兆高速双绞网络跳线电脑笔记本彩色网线 TYIBEGH 绿色2米</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">60</td><td class="num" data-l="含税金额">699.60</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="公牛（BULL）PDU插排工业机房机柜插座插板电脑专用电竞插线板超功率保护拖线板排插6插孔1.8米E-P106E黑色">公牛（BULL）PDU插排工业机房机柜插座插板电脑专用电竞插线板超功率保护拖线板排插6插孔1.8米E-P106E黑色</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">6</td><td class="num" data-l="含税金额">463.14</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="DONGCHENG/东成 4V电动螺丝刀 DCPL04-5E 1把">DONGCHENG/东成 4V电动螺丝刀 DCPL04-5E 1把</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">107.79</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="电子商城" data-s="待结算" data-c="消耗品">
+  <td title="展源设备自锁式尼龙扎带扎线固定捆扎带束线带打包带【白色5*200mm尼龙扎带1包*500根】100003652683">展源设备自锁式尼龙扎带扎线固定捆扎带束线带打包带【白色5*200mm尼龙扎带1包*500根】100003652683</td><td data-l="批次">电子商城</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">66.12</td>
+  <td data-l="存放地点">杭州鼎创A1-7F</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">—</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="固定资产">
+  <td title="索尼微单相机">索尼微单相机</td><td data-l="批次">第二批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">28,288.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767650983</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="固定资产">
+  <td title="索尼微单相机">索尼微单相机</td><td data-l="批次">第二批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">27,588.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767694448</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="固定资产">
+  <td title="联想游戏主机">联想游戏主机</td><td data-l="批次">第二批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">12,969.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767633082</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">7,894.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767670108</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="固定资产">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第二批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">7,589.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767637595</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">4,048.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767694528</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,947.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767673088</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="美乐威视频采集卡">美乐威视频采集卡</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,450.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767629840</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,350.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767665126</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,664.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767628334</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="Blackmagic切换台">Blackmagic切换台</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,650.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767664011</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="消耗品">
+  <td title="米泊摄像机三脚架">米泊摄像机三脚架</td><td data-l="批次">第二批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,976.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767668749</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="大疆无线麦克风">大疆无线麦克风</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,899.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767664968</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="低值易耗品">
+  <td title="嘉视影蓝幕布">嘉视影蓝幕布</td><td data-l="批次">第二批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,830.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767634978</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="消耗品">
+  <td title="绿联HDMI线">绿联HDMI线</td><td data-l="批次">第二批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">398.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767649778</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="消耗品">
+  <td title="绿联HDMI线">绿联HDMI线</td><td data-l="批次">第二批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">258.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767649817</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="消耗品">
+  <td title="公牛插线板">公牛插线板</td><td data-l="批次">第二批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">186.96</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767627576</td></tr>
+<tr data-b="第二批" data-s="结算中" data-c="消耗品">
+  <td title="绿联假电池">绿联假电池</td><td data-l="批次">第二批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">162.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-pd">结算中</span></td><td class="mono" data-l="发票号">26117000001767665963</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="固定资产">
+  <td title="索尼微单相机">索尼微单相机</td><td data-l="批次">第三批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">48,776.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文、赵明</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876391483</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="固定资产">
+  <td title="联想游戏主机">联想游戏主机</td><td data-l="批次">第三批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">12,969.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876331971</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="固定资产">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第三批</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">8,484.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876330652</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="低值易耗品">
+  <td title="爱图仕补光灯">爱图仕补光灯</td><td data-l="批次">第三批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">4,094.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876323152</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="低值易耗品">
+  <td title="美乐威视频采集卡">美乐威视频采集卡</td><td data-l="批次">第三批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">3,450.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876321620</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="低值易耗品">
+  <td title="小米电视">小米电视</td><td data-l="批次">第三批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">2,264.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876371773</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="消耗品">
+  <td title="米泊摄像机三脚架">米泊摄像机三脚架</td><td data-l="批次">第三批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">1,976.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876355859</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="低值易耗品">
+  <td title="大疆无线麦克风">大疆无线麦克风</td><td data-l="批次">第三批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,804.05</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876333245</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="低值易耗品">
+  <td title="嘉视影蓝幕布">嘉视影蓝幕布</td><td data-l="批次">第三批</td><td data-l="类别">低值易耗品</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">1,740.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876358248</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="消耗品">
+  <td title="绿联HDMI线">绿联HDMI线</td><td data-l="批次">第三批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">398.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876330127</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="消耗品">
+  <td title="绿联假电池">绿联假电池</td><td data-l="批次">第三批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">376.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876371586</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="消耗品">
+  <td title="绿联HDMI线">绿联HDMI线</td><td data-l="批次">第三批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">2</td><td class="num" data-l="含税金额">258.00</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876321754</td></tr>
+<tr data-b="第三批" data-s="待结算" data-c="消耗品">
+  <td title="公牛插线板">公牛插线板</td><td data-l="批次">第三批</td><td data-l="类别">消耗品</td>
+  <td class="num" data-l="数量">3</td><td class="num" data-l="含税金额">186.96</td>
+  <td data-l="存放地点">杭州直播间</td><td data-l="使用人">张瀚文</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001876355961</td></tr>
+<tr data-b="NAS" data-s="待结算" data-c="固定资产">
+  <td title="NAS网络存储服务器">NAS网络存储服务器</td><td data-l="批次">NAS</td><td data-l="类别">固定资产</td>
+  <td class="num" data-l="数量">1</td><td class="num" data-l="含税金额">14,739.00</td>
+  <td data-l="存放地点">杭州鼎创7F机房</td><td data-l="使用人">待分配</td>
+  <td data-l="状态"><span class="tag s-ar">待结算</span></td><td class="mono" data-l="发票号">26117000001767650764</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <footer>
+    数据截至 2026-12-01　·　金额口径：含税　·　设备台账 131 行　·　采购批次 7 笔<br>
+    一期预算 147.76 万　·　二期 272.20 万待立项，不并入本期执行
+  </footer>
+</div>
+
+<script>
+(function(){
+  var targets=document.querySelectorAll('section,.kpi,.hs,.brow,.donut,.hbar,.lg');
+  if(!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+  targets.forEach(function(el){ el.classList.add('rs'); io.observe(el); });
+  // 兜底：3 秒后无论是否滚动到，都确保内容可见（避免个别环境 IO 不触发）
+  setTimeout(function(){ targets.forEach(function(el){ el.classList.add('in'); }); }, 3000);
+})();
+</script>
+<script>
+const q=document.getElementById('q'),fb=document.getElementById('fb'),fc=document.getElementById('fc'),fs=document.getElementById('fs'),cnt=document.getElementById('cnt');
+const rows=[...document.querySelectorAll('#tb tbody tr')];
+function apply(){
+  const kw=q.value.trim().toLowerCase(),b=fb.value,c=fc.value,s=fs.value;let n=0;
+  rows.forEach(r=>{
+    const ok=(!kw||r.textContent.toLowerCase().includes(kw))&&(!b||r.dataset.b===b)
+      &&(!c||r.dataset.c===c)&&(!s||r.dataset.s===s);
+    r.style.display=ok?'':'none';if(ok)n++;
+  });
+  cnt.textContent='显示 '+n+' / '+rows.length+' 行';
+}
+[q,fb,fc,fs].forEach(el=>{el.addEventListener('input',apply);el.addEventListener('change',apply);});apply();
+</script>
+</body></html>
