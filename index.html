@@ -43,6 +43,14 @@
 
   .wrap{position:relative;z-index:1;width:100%;max-width:1000px}
 
+
+  .brandline{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:14px;font-weight:700;
+    color:var(--ink);letter-spacing:.02em}
+  .brandline .mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+    font-size:9.5px;font-weight:800;color:#fff;letter-spacing:.02em;flex:none;
+    background:linear-gradient(135deg,#4a6cf7,#7593ff);
+    box-shadow:0 6px 16px -6px rgba(74,108,247,.55)}
+
   .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
   .kicker{
     display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;
@@ -112,6 +120,7 @@
     <header class="head">
       <div>
         <p class="kicker">Process Knowledge Base</p>
+        <div class="brandline"><span class="mark">液奶</span><span>液奶内容业务单元</span></div>
         <h1>采购与资产管理</h1>
         <p class="sub">流程全景、操作规范与工作量评估 · 三份核心资料</p>
       </div>
