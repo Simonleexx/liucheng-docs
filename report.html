@@ -434,12 +434,12 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
   backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,236,244,.9)}
 .topbar-inner{max-width:1140px;margin:0 auto;padding:0 30px;height:62px;
   display:flex;align-items:center;gap:24px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0}
-.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+.tb-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.tb-brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
   background:linear-gradient(135deg,#4a6cf7,#7593ff);color:#fff;font-size:10px;font-weight:800;
   letter-spacing:.08em;box-shadow:0 8px 18px -10px rgba(74,108,247,.7)}
-.brand strong{display:block;font-size:13px;line-height:1.25;color:var(--ink)}
-.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.05em}
+.tb-brand strong{display:block;font-size:13px;line-height:1.25;color:var(--ink)}
+.tb-brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.05em}
 .grow{flex:1}
 .print-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);
   border-radius:10px;padding:8px 13px;font-size:12px;cursor:pointer;transition:.2s;font-family:inherit}
@@ -462,8 +462,8 @@ section[id]{scroll-margin-top:78px}
 <div class="topbar">
   <div class="topbar-inner">
     <a class="home-link" href="./index.html" aria-label="返回首页">← 返回首页</a>
-    <div class="brand">
-      <div class="brand-mark">全景</div>
+    <div class="tb-brand">
+      <div class="tb-brand-mark">全景</div>
       <div><strong>采购与资产全景</strong><small>液奶内容业务单元 · 一期 2026</small></div>
     </div>
     <nav class="nav" id="nav">
