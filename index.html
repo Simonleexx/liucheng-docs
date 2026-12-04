@@ -52,8 +52,11 @@
   }
   .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
   h1{
-    font-size:clamp(30px,4.4vw,44px);line-height:1.16;margin:0 0 12px;font-weight:800;
-    letter-spacing:-.6px;
+    font-size:clamp(28px,4vw,42px);line-height:1.2;margin:0 0 14px;font-weight:800;
+    letter-spacing:-.5px;display:flex;flex-direction:column;gap:2px;
+  }
+  h1 .u{color:var(--ink)}
+  h1 .t{
     background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .sub{margin:0;color:var(--ink2);font-size:15px}
@@ -113,8 +116,8 @@
   <main class="wrap">
     <header class="head">
       <div>
-        <p class="kicker">液奶内容业务单元 · Process Knowledge Base</p>
-        <h1>采购与资产管理</h1>
+        <p class="kicker">Process Knowledge Base · 2026</p>
+        <h1><span class="u">液奶内容业务单元</span><span class="t">采购与资产管理</span></h1>
         <p class="sub">流程全景、操作规范与工作量评估 · 三份核心资料</p>
       </div>
       <span class="pill"><span class="dot"></span>3 份文档 · 持续更新</span>
