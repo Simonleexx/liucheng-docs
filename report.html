@@ -433,20 +433,50 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
 .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
   backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,236,244,.9)}
 .topbar-inner{max-width:1140px;margin:0 auto;padding:0 30px;height:62px;
-  display:flex;align-items:center;gap:18px}
-.tb-title{display:flex;align-items:baseline;gap:10px;min-width:0}
-.tb-title b{font-size:14px;font-weight:700;color:#0d1730;letter-spacing:.01em;white-space:nowrap}
-.tb-title span{font-size:11.5px;color:#78859c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  display:flex;align-items:center;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:linear-gradient(135deg,#4a6cf7,#7593ff);color:#fff;font-size:10px;font-weight:800;
+  letter-spacing:.08em;box-shadow:0 8px 18px -10px rgba(74,108,247,.7)}
+.brand strong{display:block;font-size:13px;line-height:1.25;color:var(--ink)}
+.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.05em}
+.grow{flex:1}
+.print-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);
+  border-radius:10px;padding:8px 13px;font-size:12px;cursor:pointer;transition:.2s;font-family:inherit}
+.print-btn:hover{border-color:var(--brand3);color:var(--brand)}
 @media (max-width:640px){
   .topbar-inner{padding:0 16px;gap:10px}
   .tb-title span{display:none}
 }
 @media print{.topbar{display:none!important}}
+
+.nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:8px 10px;border-radius:8px;color:var(--muted);
+  font-size:12px;transition:.2s;text-decoration:none}
+.nav a:hover{color:var(--brand);background:var(--soft)}
+.nav a.active{color:var(--brand);background:#f1f4ff;font-weight:600}
+section[id]{scroll-margin-top:78px}
+@media (max-width:900px){.nav{display:none}}
 </style></head><body>
 <div class="topbar">
   <div class="topbar-inner">
     <a class="home-link" href="./index.html" aria-label="返回首页">← 返回首页</a>
-    <div class="tb-title"><b>一期 · 2026</b><span>HZ-2026-ZB · 采购与资产全景</span></div>
+    <div class="brand">
+      <div class="brand-mark">全景</div>
+      <div><strong>采购与资产全景</strong><small>液奶内容业务单元 · 一期 2026</small></div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#money" class="active">钱花到哪</a>
+      <a href="#buy">7 笔采购</a>
+      <a href="#settle">结算台账</a>
+      <a href="#gaps">数据缺口</a>
+      <a href="#assets">设备在哪</a>
+      <a href="#board">任务看板</a>
+      <a href="#detail">设备明细</a>
+    </nav>
+    <span class="grow"></span>
+    <button class="print-btn" onclick="window.print()">打印 / 存 PDF</button>
   </div>
 </div>
 
@@ -493,7 +523,7 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
   </div>
 </div>
 
-  <section>
+  <section id="money">
     <div class="sec-head"><span class="no">01</span><h2>钱花到哪了</h2><div class="rule"></div>
       <span class="h-note">一期预算 · 设备三件套余量</span></div>
     <p class="lead">一期立项 <b>147.76 万</b>。设备三件套预算 <b>92.76 万</b>（固资 65.82 + 低易 21.90 + 消耗 5.04），
@@ -581,7 +611,7 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
 </div>
   </section>
 
-  <section>
+  <section id="buy">
     <div class="sec-head"><span class="no">02</span><h2>7 笔采购</h2><div class="rule"></div>
       <span class="h-note">条形＝含税金额　彩段＝状态构成</span></div>
     <p class="lead">金额最大的一笔是 <b>第一批</b>。台账里有 5 个批次，另按金额插入两条邮件下单、尚未入台账的行为管理与防火墙（金额取自固资预算对账表）。蓝＝已结算，琥珀＝结算中，浅灰＝待结算。<br/>批次条合计 ¥834,106.03＝已开票落版 ¥758,681.03 ＋ 邮件下单 ¥75,425；预算核算余下 ¥33,292.73（前台电视待采、待采低易等）尚未落版。</p>
@@ -643,7 +673,7 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
 </div>
   </section>
 
-  <section>
+  <section id="settle">
     <div class="sec-head"><span class="no">03</span><h2>结算与台账完整度</h2><div class="rule"></div>
       <span class="h-note">状态分布 · 关键字段填充率</span></div>
     <p class="lead">台账四项——使用人、地点、发票号、资产标签——填得越满，后续盘点和报账越省事。</p>
@@ -689,7 +719,7 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
     </div>
   </section>
 
-  <section>
+  <section id="gaps">
     <div class="sec-head"><span class="no">04</span><h2>数据缺口</h2><div class="rule"></div>
       <span class="h-note">报账前清发票号，盘点前清人跟地点</span></div>
     <div class="gaps"><div class="gap high"><div class="gap-v">24<em>行</em></div>
@@ -702,7 +732,7 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
         <div class="gap-l">资产标签待申请</div><div class="gap-n">第一批固资/低易贴标中 · 数科已完成</div></div></div>
   </section>
 
-  <section>
+  <section id="assets">
     <div class="sec-head"><span class="no">05</span><h2>设备都在哪</h2><div class="rule"></div>
       <span class="h-note">按项目分区 · 行数</span></div>
     <p class="lead">先按项目分：北京（直播间 / 短视频）、杭州（直播间 / 短视频 / 机房）。电子采购商城设备归杭州机房（行为管理与防火墙在预算核算里，暂未进台账）；
@@ -739,7 +769,7 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
 </div>
   </section>
 
-  <section>
+  <section id="board">
     <div class="sec-head"><span class="no">06</span><h2>任务看板</h2><div class="rule"></div>
       <span class="h-note">待开始 · 进行中 · 已完成</span></div>
     <p class="lead">当前 <b>7</b> 项待开始、<b>3</b> 项推进、<b>11</b> 项收口。按状态分三列：先看「待开始」排期，再看「进行中」推进，已完成的只做结果留档。</p>
@@ -828,7 +858,6 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
 <option value="低值易耗品">低值易耗品</option>
 <option value="消耗品">消耗品</option></select>
       <select id="fs"><option value="">全部状态</option><option>已结算</option><option>结算中</option><option>待结算</option></select>
-      <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
       <span class="cnt" id="cnt"></span>
     </div>
     <div class="tbl-wrap" style="max-height:540px;overflow:auto;border:1px solid var(--line);border-radius:14px">
@@ -1616,4 +1645,17 @@ function apply(){
 })();
 </script>
 
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function upd(){
+    var y=window.scrollY+120, cur=secs[0];
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+(cur&&cur.id)); });
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
 </body></html>
