@@ -3,60 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>流程知识库</title>
+<title>流程知识库 · 采购与资产管理</title>
 <style>
-  :root{color-scheme:light dark}
+  :root{
+    --bg:#f4f6fb; --surface:#fff; --ink:#0d1730; --ink2:#3f4b60; --muted:#78859c;
+    --line:#e8ecf4; --soft:#f7f9fd;
+    --brand:#4a6cf7; --brand2:#7593ff; --brand3:#c2cffb;
+    --cyan:#5fc4dd; --amber:#f0a95c; --rose:#e0808f;
+    --grad:linear-gradient(120deg,#3c5be8,#6d87ff 52%,#54bcd6);
+    --sh:0 1px 2px rgba(13,23,48,.04),0 12px 28px -16px rgba(13,23,48,.18);
+    --sh-lg:0 2px 4px rgba(13,23,48,.04),0 28px 56px -28px rgba(74,108,247,.30);
+    --r:20px;
+  }
   *{box-sizing:border-box}
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-       background:#f6f7f9;color:#1f2328;padding:24px}
-  @media (prefers-color-scheme:dark){body{background:#16181c;color:#e6e8eb}}
-  .wrap{width:100%;max-width:680px}
-  h1{font-size:26px;margin:0 0 6px;letter-spacing:.5px}
-  p.sub{margin:0 0 28px;color:#6b7280;font-size:14px}
-  a.card{display:flex;align-items:center;gap:14px;text-decoration:none;color:inherit;
-         background:#fff;border:1px solid #e5e7eb;border-radius:14px;padding:18px 20px;
-         margin-bottom:14px;transition:transform .15s ease,box-shadow .15s ease}
-  a.card:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
-  @media (prefers-color-scheme:dark){a.card{background:#1e2128;border-color:#2b2f38}}
-  .icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;
-        font-size:19px;background:#eef2ff;color:#4f46e5;flex:none}
-  @media (prefers-color-scheme:dark){.icon{background:#272b3a;color:#a5b4fc}}
-  .t{font-weight:600;font-size:15px}
-  .d{font-size:13px;color:#6b7280;margin-top:2px}
-  footer{margin-top:26px;font-size:12px;color:#9ca3af;text-align:center}
+  html,body{height:100%}
+  body{
+    margin:0;padding:48px 24px;min-height:100%;
+    background:var(--bg);color:var(--ink);
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+    display:flex;align-items:center;justify-content:center;position:relative;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 背景：极淡品牌光晕 + 细网格，和内页同一套语言 */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+    background:
+      radial-gradient(46% 40% at 12% 8%, rgba(74,108,247,.13), transparent 62%),
+      radial-gradient(42% 38% at 88% 4%, rgba(95,196,221,.14), transparent 64%),
+      radial-gradient(50% 44% at 70% 96%, rgba(122,147,255,.12), transparent 66%);
+  }
+  body::after{
+    content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.55;
+    background-image:linear-gradient(rgba(74,108,247,.05) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(74,108,247,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(circle at 50% 34%,#000 26%,transparent 76%);
+    -webkit-mask-image:radial-gradient(circle at 50% 34%,#000 26%,transparent 76%);
+  }
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:1000px}
+
+  .head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:34px;flex-wrap:wrap}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--brand);font-weight:700;margin:0 0 12px;
+  }
+  .kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--grad)}
+  h1{
+    font-size:clamp(30px,4.4vw,44px);line-height:1.16;margin:0 0 12px;font-weight:800;
+    letter-spacing:-.6px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .sub{margin:0;color:var(--ink2);font-size:15px}
+  .pill{
+    display:inline-flex;align-items:center;gap:9px;padding:9px 16px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.85);color:var(--ink2);
+    font-size:13px;white-space:nowrap;box-shadow:var(--sh);
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(74,108,247,.14)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:16px;
+    padding:26px 24px 22px;border-radius:var(--r);
+    border:1px solid var(--line);background:var(--surface);
+    text-decoration:none;color:inherit;overflow:hidden;box-shadow:var(--sh);
+    transition:transform .28s cubic-bezier(.2,.7,.3,1),box-shadow .28s,border-color .28s;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .3s;pointer-events:none;
+    background:radial-gradient(120% 100% at 18% 0%,var(--tint),transparent 60%);
+  }
+  .card::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;transform:scaleX(0);transform-origin:left;
+    background:var(--grad);transition:transform .35s cubic-bezier(.2,.7,.3,1);
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--sh-lg);border-color:var(--brand3)}
+  .card:hover::before{opacity:1}
+  .card:hover::after{transform:scaleX(1)}
+  .card:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+  .top{display:flex;align-items:center;justify-content:space-between}
+  .icon{
+    width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:21px;
+    background:var(--tile);border:1px solid var(--tile-border);
+  }
+  .no{font-size:12px;color:var(--muted);letter-spacing:.16em;font-weight:700;font-variant-numeric:tabular-nums}
+  h2{font-size:18px;margin:0;font-weight:700;letter-spacing:.2px}
+  .desc{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.75;min-height:46px}
+  .foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:4px}
+  .tag{
+    font-size:11.5px;color:var(--ink2);background:var(--soft);
+    border:1px solid var(--line);border-radius:999px;padding:3px 10px;
+  }
+  .go{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--acc);font-weight:700}
+  .go svg{transition:transform .3s}
+  .card:hover .go svg{transform:translateX(4px)}
+
+  footer{
+    margin-top:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+    font-size:12px;color:var(--muted);
+  }
+  footer .line{height:1px;flex:1;min-width:120px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
 </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>流程知识库</h1>
-    <p class="sub">采购与资产管理 · 可视化资料</p>
-
-    <a class="card" href="./report.html">
-      <div class="icon">📊</div>
+  <main class="wrap">
+    <header class="head">
       <div>
-        <div class="t">可视化报告</div>
-        <div class="d">流程全景、关键节点与资金视角</div>
+        <p class="kicker">Process Knowledge Base</p>
+        <h1>采购与资产管理</h1>
+        <p class="sub">流程全景、操作规范与工作量评估 · 三份核心资料</p>
       </div>
-    </a>
+      <span class="pill"><span class="dot"></span>3 份文档 · 持续更新</span>
+    </header>
 
-    <a class="card" href="./SOP.html">
-      <div class="icon">📘</div>
-      <div>
-        <div class="t">采购与资产管理 SOP</div>
-        <div class="d">端到端操作规范与单据要求</div>
-      </div>
-    </a>
+    <section class="grid">
+      <a class="card" href="./report.html"
+         style="--tint:rgba(74,108,247,.07);--tile:#eef2ff;--tile-border:#dbe3ff;--acc:#4a6cf7">
+        <div class="top"><span class="icon">📊</span><span class="no">01</span></div>
+        <h2>可视化报告</h2>
+        <p class="desc">端到端流程全景：关键节点、审批闸门与资金视角，一页看懂采购链路。</p>
+        <div class="foot">
+          <span class="tag">流程全景</span>
+          <span class="go">查看
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
 
-    <a class="card" href="./assessment.html">
-      <div class="icon">📈</div>
-      <div>
-        <div class="t">采购与资产工作量评估</div>
-        <div class="d">环节耗时、人力投入与优化空间</div>
-      </div>
-    </a>
+      <a class="card" href="./SOP.html"
+         style="--tint:rgba(95,196,221,.09);--tile:#e8f7fb;--tile-border:#cdeef6;--acc:#2f9fb8">
+        <div class="top"><span class="icon">📘</span><span class="no">02</span></div>
+        <h2>采购与资产管理 SOP</h2>
+        <p class="desc">从立项、预算、采购到验收转固与付款，每一步的操作规范与单据要求。</p>
+        <div class="foot">
+          <span class="tag">操作规范</span>
+          <span class="go">查看
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
 
-    <footer>内部资料 · 请勿外传</footer>
-  </div>
+      <a class="card" href="./assessment.html"
+         style="--tint:rgba(240,169,92,.11);--tile:#fdf3e6;--tile-border:#f7e3c8;--acc:#c9822f">
+        <div class="top"><span class="icon">📈</span><span class="no">03</span></div>
+        <h2>工作量评估</h2>
+        <p class="desc">各环节耗时、人力投入与优化空间，用量化数据支撑改进优先级。</p>
+        <div class="foot">
+          <span class="tag">量化分析</span>
+          <span class="go">查看
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+    </section>
+
+    <footer>
+      <span>内部资料 · 请勿外传</span>
+      <span class="line"></span>
+      <span>更新于 2026-12</span>
+    </footer>
+  </main>
 </body>
 </html>
