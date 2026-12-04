@@ -25,7 +25,7 @@ body{
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:1160px;margin:0 auto;padding:18px 22px 60px}
-.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0 14px;background:rgba(244,246,251,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(232,236,244,.8)}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:12px 0 14px;background:rgba(244,246,251,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(232,236,244,.8)}
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#4a6cf7,#7593ff);color:#fff;display:grid;place-items:center;font-size:9px;font-weight:800;letter-spacing:.04em;box-shadow:0 8px 18px rgba(74,108,247,.28);flex:0 0 auto}
 .brand b{display:block;font-size:13px;line-height:1.2}
@@ -196,12 +196,25 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
   .work-row,.rest-row{break-inside:avoid}
   table{font-size:8.5px}
 }
+
+/* 返回首页（统一注入） */
+.home-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
+  border:1px solid #e8ecf4;background:rgba(255,255,255,.92);color:#3f4b60;font-size:12.5px;font-weight:600;
+  text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(13,23,48,.05);
+  transition:color .2s,border-color .2s,box-shadow .2s,transform .2s;}
+.home-link:hover{color:#4a6cf7;border-color:#c2cffb;transform:translateY(-1px);
+  box-shadow:0 8px 20px -10px rgba(74,108,247,.55);}
+.home-link.fixed{position:fixed;top:18px;left:20px;z-index:99;backdrop-filter:blur(10px);}
+@media (max-width:720px){.home-link.fixed{top:12px;left:12px;}}
+
+.top-actions{margin-left:auto}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <div class="topbar">
+    <a class="home-link" href="./index.html" aria-label="返回首页">← 返回首页</a>
     <div class="brand">
       <div class="logo">液奶</div>
       <div><b>液奶内容业务单元 · 采购与资产工作量评估</b><span>杭州一期收尾 · 二期立项准备 · 2026.12.01</span></div>
@@ -444,5 +457,94 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     <span>数据来源：杭州一期立项与预算资料、7 批采购单据、设备台账 131 行、FSSC 草稿、二期设备清单、工作记录</span>
   </div>
 </div>
+<script>window.__countSel=['.big'];window.__revealSel=['.kpi'];</script>
+
+<style>/* ===== 动效增强（统一注入） ===== */
+.js .rv{opacity:0;transform:translateY(10px);
+  transition:opacity .55s cubic-bezier(.2,.7,.3,1),transform .55s cubic-bezier(.2,.7,.3,1)}
+.js .rv.in{opacity:1;transform:none}
+@media print{.js .rv{opacity:1!important;transform:none!important}}
+
+#readbar{position:fixed;top:0;left:0;right:0;height:4px;z-index:9999;background:rgba(74,108,247,.10);pointer-events:none}
+#readbar i{display:block;height:100%;width:100%;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,#4a6cf7,#7593ff 58%,#54bcd6);transition:transform .12s linear;box-shadow:0 0 10px rgba(74,108,247,.45)}
+
+#toTop{position:fixed;right:22px;bottom:26px;z-index:999;width:42px;height:42px;border-radius:50%;
+  border:1px solid #e8ecf4;background:rgba(255,255,255,.95);color:#3f4b60;font-size:16px;line-height:1;
+  cursor:pointer;box-shadow:0 10px 26px -12px rgba(13,23,48,.40);backdrop-filter:blur(8px);
+  opacity:0;transform:translateY(10px);pointer-events:none;
+  transition:opacity .25s,transform .25s,color .2s,border-color .2s}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{color:#4a6cf7;border-color:#c2cffb}
+@media print{#readbar,#toTop{display:none!important}}
+
+.js tbody tr{transition:background .18s ease}
+.js tbody tr:hover{background:#f5f8ff}
+
+</style>
+<div id="readbar" aria-hidden="true"><i></i></div>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  document.documentElement.classList.add('js');
+  var bar=document.querySelector('#readbar i'), top=document.querySelector('#toTop');
+  function onScroll(){
+    var el=document.documentElement, max=el.scrollHeight-el.clientHeight;
+    var p=max>0?Math.min(1,Math.max(0,el.scrollTop/max)):0;
+    if(bar) bar.style.transform='scaleX('+p+')';
+    if(top) top.classList.toggle('show', el.scrollTop>420);
+  }
+  addEventListener('scroll',onScroll,{passive:true});
+  addEventListener('resize',onScroll);
+  onScroll();
+  if(top) top.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countUp(el,dur){
+    var node=null,raw=null,i,n,m;
+    for(i=0;i<el.childNodes.length;i++){
+      n=el.childNodes[i];
+      if(n.nodeType===3){ m=n.nodeValue.match(/\d[\d,]*(?:\.\d+)?/); if(m){node=n;raw=m[0];break;} }
+    }
+    if(!node||reduce) return;
+    var target=parseFloat(raw.replace(/,/g,''));
+    var dec=(raw.split('.')[1]||'').length;
+    var base=node.nodeValue,t0=null,hasComma=raw.indexOf(',')>-1;
+    function step(ts){
+      if(!t0)t0=ts;
+      var k=Math.min(1,(ts-t0)/dur),e=1-Math.pow(1-k,3),v=(target*e).toFixed(dec);
+      if(hasComma) v=Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+      node.nodeValue=base.replace(raw,v);
+      if(k<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.__count) countUp(e.target,1300);
+      io.unobserve(e.target);
+    });
+  },{threshold:0.2}):null;
+
+  function watch(el,i){
+    el.classList.add('rv');
+    if(io){ el.style.transitionDelay=(i%12)*65+'ms'; io.observe(el); }
+    else el.classList.add('in');
+  }
+
+  (window.__countSel||[]).forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el){ el.__count=true; watch(el,0); });
+  });
+  (window.__revealSel||[]).forEach(function(sel){
+    document.querySelectorAll(sel).forEach(function(el,i){ watch(el,i); });
+  });
+})();
+</script>
+
 </body>
 </html>
