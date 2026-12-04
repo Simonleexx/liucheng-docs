@@ -208,6 +208,15 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
 @media (max-width:720px){.home-link.fixed{top:12px;left:12px;}}
 
 .top-actions{margin-left:auto}
+
+.nav{display:flex;align-items:center;gap:2px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;padding:8px 10px;border-radius:8px;color:var(--muted);
+  font-size:12px;transition:.2s;text-decoration:none}
+.nav a:hover{color:var(--brand);background:var(--soft)}
+.nav a.active{color:var(--brand);background:#f1f4ff;font-weight:600}
+section[id]{scroll-margin-top:78px}
+@media (max-width:1000px){.nav{display:none}}
 </style>
 </head>
 <body>
@@ -216,9 +225,19 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
   <div class="topbar">
     <a class="home-link" href="./index.html" aria-label="返回首页">← 返回首页</a>
     <div class="brand">
-      <div class="logo">液奶</div>
-      <div><b>液奶内容业务单元 · 采购与资产工作量评估</b><span>杭州一期收尾 · 二期立项准备 · 2026.12.01</span></div>
+      <div class="logo">评估</div>
+      <div><b>采购与资产工作量评估</b><span>液奶内容业务单元 · 杭州一期 · 2026.12</span></div>
     </div>
+    <nav class="nav" id="nav">
+      <a href="#s1" class="active">做了什么</a>
+      <a href="#s2">已完成</a>
+      <a href="#s3">进行中</a>
+      <a href="#s4">未完成</a>
+      <a href="#s5">二期启动</a>
+      <a href="#s6">工作量合计</a>
+      <a href="#s7">时间分布</a>
+      <a href="#s8">12 月排期</a>
+    </nav>
     <div class="top-actions">
       <button class="btn" onclick="window.print()">打印 / 存 PDF</button>
     </div>
@@ -252,7 +271,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     <div class="kpi dark"><small>接下来合计</small><b>113<em>天</em></b><p>41 + 72</p></div>
   </div>
 
-  <section class="panel">
+  <section class="panel" id="s1">
     <div class="sec-head"><span class="no">01</span><h2>我在杭州一期做了什么</h2><div class="rule"></div><span class="sec-note">从立项到第一批结算，整条链路</span></div>
     <p class="sec-lead">采购与资产管理 SOP 里的步骤，不是写在纸上，是我一单一单在填、在跑、在对。下面这 7 段，基本就是我这几个月的时间去向。</p>
     <div class="chain">
@@ -270,7 +289,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s2">
     <div class="sec-head"><span class="no">02</span><h2>已经完成的工作</h2><div class="rule"></div><span class="sec-note">可以直接作为阶段成果</span></div>
     <p class="sec-lead">不是“做了点事”，是把原本散在 Excel、OA、FSSC、发票和微信里的盘子，做成了能对账、能追溯、能交接的状态。</p>
     <div class="cards4">
@@ -288,7 +307,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s3">
     <div class="sec-head"><span class="no">03</span><h2>现在正在进行的工作</h2><div class="rule"></div><span class="sec-note">15 项，还要 21 天</span></div>
     <p class="sec-lead">一期正在收尾，二期前置已经插进来。两件事同时在跑，不是先后排队。</p>
     <div class="tablewrap">
@@ -320,7 +339,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     <div class="note">一期 11 项 13 天；二期前置 4 项 8 天；合计 15 项 21 天。二期前置单独拆出来，不和一期混在一起。</div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s4">
     <div class="sec-head"><span class="no">04</span><h2>一期还没做完的工作</h2><div class="rule"></div><span class="sec-note">5 条线，29 项，28 天</span></div>
     <p class="sec-lead">这里只列一期收尾，不再混入二期。12 月必须做的标蓝，可以放到 1 月的标灰。</p>
     <div class="tablewrap">
@@ -372,7 +391,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     <div class="note">一期 29 项合计 28 天；其中 12 月必须 26.5 天，1 月 1.5 天。二期从第 05 节起单独拆，不混在这一页。</div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s5">
     <div class="sec-head"><span class="no">05</span><h2>二期启动：从立项再走一遍</h2><div class="rule"></div><span class="sec-note">72 天，含前置 8 天</span></div>
     <p class="sec-lead">二期不是“再写一份立项书”就结束。2027-01-01 提交立项后，采购、比价、合同、到货、验收、报账、结算、台账、盘点，一期走过的链路还要原样再走一遍，而且跨杭州、北京、呼市三地。</p>
     <div class="callout">
@@ -407,7 +426,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     <div class="note">第 03 节已有二期前置 4 项 8 天，这里不重复列。二期合计：前置 8 + 立项准备 12 + 立项后 52 = 72 天。</div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s6">
     <div class="sec-head"><span class="no">06</span><h2>工作量合计</h2><div class="rule"></div><span class="sec-note">一期 + 二期，不重复</span></div>
     <div class="eq">
       <div class="eqbox"><div class="n">41<span>天</span></div><h4>一期收尾</h4><p>进行中 11 项 13 天 + 待开始 29 项 28 天。</p></div>
@@ -419,7 +438,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     <div class="note">113 天里，12 月必须做 56 天，1 月及以后 57 天。按 12 月约 23 个工作日算，一个人装不下；这不是“排一排就能做完”的量。</div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s7">
     <div class="sec-head"><span class="no">07</span><h2>时间到底花在哪</h2><div class="rule"></div><span class="sec-note">不是单一环节慢，是链条长</span></div>
     <div class="reasons">
       <div class="reason"><h4>采购不是下单就完</h4><p>需求、比价、定价、合同、订单、到货、验收、发票、报账、结算，10 个动作；缺一张单就卡住。</p></div>
@@ -429,7 +448,7 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
     </div>
   </section>
 
-  <section class="panel">
+  <section class="panel" id="s8">
     <div class="sec-head"><span class="no">08</span><h2>12 月工作排期</h2><div class="rule"></div><span class="sec-note">按周看，一期收尾和二期前置同时在跑</span></div>
     <div class="tl-wrap">
       <div class="tl-head">
@@ -546,5 +565,18 @@ tbody td.when{white-space:nowrap;font-size:9.5px}
 })();
 </script>
 
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}).filter(Boolean);
+  function upd(){
+    var y=window.scrollY+130, cur=secs[0];
+    secs.forEach(function(s){ if(s.offsetTop<=y) cur=s; });
+    links.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+(cur&&cur.id)); });
+  }
+  addEventListener('scroll',upd,{passive:true}); upd();
+})();
+</script>
 </body>
 </html>
