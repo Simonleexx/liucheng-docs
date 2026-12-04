@@ -1552,5 +1552,29 @@
 })();
 </script>
 
+<style id="mfix">
+@media (max-width:820px){
+  html,body{overflow-x:hidden;max-width:100%}
+  img,svg,video{max-width:100%}
+  .wrap{padding-left:16px!important;padding-right:16px!important}
+  .topbar-inner{padding-left:14px!important;padding-right:14px!important;gap:10px!important}
+  .nav{display:none!important}
+  .tb-brand small,.brand small{display:none}
+  .tb-brand strong,.brand strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .home-link{height:30px;padding:0 10px;font-size:12px}
+  .print-btn,.top-actions .btn{padding:6px 10px!important;font-size:11px!important}
+}
+
+@media (max-width:820px){
+  .hero{padding:30px 0 34px!important}
+  .hero h1{font-size:30px!important;line-height:1.25}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important;gap:10px!important}
+  .route-cards,.step-grid,.sys-grid,.money-grid,.priority,.docs,.gates,.gaps,.roles,.discipline{grid-template-columns:1fr!important}
+  .map{grid-template-columns:1fr!important}
+  .step{padding:16px!important}
+  .table-wrap{overflow-x:auto!important;-webkit-overflow-scrolling:touch}
+  table{min-width:560px}
+}
+</style>
 </body>
 </html>
