@@ -428,8 +428,28 @@ table tbody tr{transition:background .2s} table tbody tr:hover{background:#f8faf
   box-shadow:0 8px 20px -10px rgba(74,108,247,.55);}
 .home-link.fixed{position:fixed;top:18px;left:20px;z-index:99;backdrop-filter:blur(10px);}
 @media (max-width:720px){.home-link.fixed{top:12px;left:12px;}}
+
+/* 顶栏（与 SOP 页一致） */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+  backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,236,244,.9)}
+.topbar-inner{max-width:1140px;margin:0 auto;padding:0 30px;height:62px;
+  display:flex;align-items:center;gap:18px}
+.tb-title{display:flex;align-items:baseline;gap:10px;min-width:0}
+.tb-title b{font-size:14px;font-weight:700;color:#0d1730;letter-spacing:.01em;white-space:nowrap}
+.tb-title span{font-size:11.5px;color:#78859c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){
+  .topbar-inner{padding:0 16px;gap:10px}
+  .tb-title span{display:none}
+}
+@media print{.topbar{display:none!important}}
 </style></head><body>
-<a class="home-link fixed" href="./index.html" aria-label="返回首页">← 返回首页</a>
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="home-link" href="./index.html" aria-label="返回首页">← 返回首页</a>
+    <div class="tb-title"><b>一期 · 2026</b><span>HZ-2026-ZB · 采购与资产全景</span></div>
+  </div>
+</div>
+
 
 <div class="hero">
   <div class="wrap">
