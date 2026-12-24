@@ -67,7 +67,7 @@
   }
   .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(74,108,247,.14)}
 
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
   .card{
     position:relative;display:flex;flex-direction:column;gap:16px;
     padding:26px 24px 22px;border-radius:var(--r);
@@ -118,16 +118,16 @@
       <div>
         <p class="kicker">Process Knowledge Base · 2026</p>
         <h1><span class="u">液奶内容业务单元</span><span class="t">采购与资产管理</span></h1>
-        <p class="sub">流程全景、操作规范与设备台账 · 三份核心资料</p>
+        <p class="sub">流程全景、建设标准、操作规范与设备台账 · 四份核心资料</p>
       </div>
-      <span class="pill"><span class="dot"></span>3 份资料 · 持续更新</span>
+      <span class="pill"><span class="dot"></span>4 份资料 · 持续更新</span>
     </header>
 
     <section class="grid">
       <a class="card" href="./report.html"
          style="--tint:rgba(74,108,247,.07);--tile:#eef2ff;--tile-border:#dbe3ff;--acc:#4a6cf7">
         <div class="top"><span class="icon">📊</span><span class="no">01</span></div>
-        <h2>可视化报告</h2>
+        <h2>可视化报告（一期）</h2>
         <p class="desc">端到端流程全景：关键节点、审批闸门与资金视角，一页看懂采购链路。</p>
         <div class="foot">
           <span class="tag">流程全景</span>
@@ -137,9 +137,22 @@
         </div>
       </a>
 
+      <a class="card" href="./standard.html"
+         style="--tint:rgba(240,169,92,.10);--tile:#fef4e8;--tile-border:#fbe4c8;--acc:#d98a2b">
+        <div class="top"><span class="icon">🎬</span><span class="no">02</span></div>
+        <h2>直播间建设标准</h2>
+        <p class="desc">从毛坯房到可开播标准间：空间、装修、点位、网络、设备与验收的可复制标准。</p>
+        <div class="foot">
+          <span class="tag">建设规范</span>
+          <span class="go">查看
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </span>
+        </div>
+      </a>
+
       <a class="card" href="./SOP.html"
          style="--tint:rgba(95,196,221,.09);--tile:#e8f7fb;--tile-border:#cdeef6;--acc:#2f9fb8">
-        <div class="top"><span class="icon">📘</span><span class="no">02</span></div>
+        <div class="top"><span class="icon">📘</span><span class="no">03</span></div>
         <h2>采购与资产管理 SOP</h2>
         <p class="desc">从立项、预算、采购到验收转固与付款，每一步的操作规范与单据要求。</p>
         <div class="foot">
@@ -152,7 +165,7 @@
 
       <a class="card" href="https://device-ledger-team.app.workbuddy.host/?sharecode=X6BBIQIENC" target="_blank" rel="noopener"
          style="--tint:rgba(122,147,255,.09);--tile:#f1f3ff;--tile-border:#dfe4ff;--acc:#4a6cf7">
-        <div class="top"><span class="icon">🗂️</span><span class="no">03</span></div>
+        <div class="top"><span class="icon">🗂️</span><span class="no">04</span></div>
         <h2>设备台账 · 在线协作</h2>
         <p class="desc">设备台账在线版：微信扫码登录后，由管理员审批开通权限方可查看与筛选；需要修改时可申请编辑权限。</p>
         <div class="foot">
