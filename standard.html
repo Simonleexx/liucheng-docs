@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>直播间建设标准 · 液奶内容业务单元</title>
+<style>
+  :root{
+    --ink:#0d1730; --ink2:#3f4b60; --ink3:#78859c; --line:#e8ecf4; --soft:#f7f9fd;
+    --bg:#f4f6fb; --card:#ffffff; --blue:#4a6cf7; --blue-d:#2438a8; --blue-l:#eef2ff;
+    --cyan:#5fc4dd; --cyan-l:#e8f7fb; --amber:#f0a95c; --amber-l:#fdf3e2;
+    --green:#1a8f62; --green-l:#e6f6ef; --red:#c2413a; --red-l:#fdeceb;
+    --grad:linear-gradient(120deg,#3c5be8,#6d87ff 52%,#54bcd6);
+    --radius:20px; --shadow:0 1px 2px rgba(13,23,48,.04),0 12px 28px -16px rgba(13,23,48,.18);
+    --sh-lg:0 1px 2px rgba(13,23,48,.03),0 24px 48px -28px rgba(74,108,247,.28);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Inter","PingFang SC","Helvetica Neue","Microsoft YaHei",Arial,sans-serif;
+    font-size:14px;line-height:1.62;font-feature-settings:"tnum" 1,"cv02" 1;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 30px}
+
+  /* ---------- topbar（与首页 / 报告 / SOP 一致） ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);backdrop-filter:blur(18px);border-bottom:1px solid rgba(232,236,244,.9)}
+  .topbar-inner{max-width:1140px;margin:0 auto;padding:0 30px;height:62px;display:flex;align-items:center;gap:20px}
+  .home-link{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;
+    border:1px solid #e8ecf4;background:rgba(255,255,255,.92);color:#3f4b60;font-size:12.5px;font-weight:600;
+    text-decoration:none;white-space:nowrap;box-shadow:0 1px 2px rgba(13,23,48,.05);transition:color .2s,border-color .2s,box-shadow .2s,transform .2s}
+  .home-link:hover{color:#4a6cf7;border-color:#c2cffb;transform:translateY(-1px);box-shadow:0 8px 20px -10px rgba(74,108,247,.55)}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand-mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;flex:none;
+    background:linear-gradient(135deg,#4a6cf7,#7593ff);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;
+    box-shadow:0 8px 18px -10px rgba(74,108,247,.7)}
+  .brand strong{display:block;font-size:13px;line-height:1.25;color:var(--ink);font-weight:700}
+  .brand small{display:block;color:var(--ink3);font-size:10px;letter-spacing:.05em}
+  .nav{display:flex;align-items:center;gap:2px;overflow-x:auto;scrollbar-width:none;flex:0 1 auto;margin-left:8px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{white-space:nowrap;padding:8px 10px;border-radius:8px;color:var(--ink3);font-size:12px;transition:.2s;font-weight:500}
+  .nav a:hover{color:var(--blue);background:var(--soft)}
+  .nav a.on{color:var(--blue);background:#f1f4ff;font-weight:600}
+  .grow{flex:1}
+  .print-btn{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:10px;
+    padding:8px 13px;font-size:12px;cursor:pointer;transition:.2s;font-family:inherit}
+  .print-btn:hover{border-color:#c2cffb;color:var(--blue)}
+  section[id]{scroll-margin-top:78px}
+  @media(max-width:900px){.nav{display:none}}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;overflow:hidden;background:
+      radial-gradient(560px 320px at 88% -6%,rgba(74,108,247,.16),transparent 70%),
+      radial-gradient(420px 280px at 12% 112%,rgba(95,196,221,.14),transparent 72%),
+      linear-gradient(180deg,#ffffff 0%,#fbfcff 100%);
+    border-bottom:1px solid var(--line);padding:66px 0 60px}
+  .hero::before{content:"";position:absolute;inset:0;
+    background-image:linear-gradient(rgba(74,108,247,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(74,108,247,.07) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(120% 88% at 62% 0%,#000 10%,transparent 76%);
+    -webkit-mask-image:radial-gradient(120% 88% at 62% 0%,#000 10%,transparent 76%)}
+  .hero .wrap{position:relative;z-index:2}
+  .kicker{display:inline-flex;align-items:center;gap:8px;height:28px;padding:0 12px;border-radius:999px;
+    background:rgba(74,108,247,.07);border:1px solid rgba(74,108,247,.14);
+    font-size:11px;font-weight:500;letter-spacing:.13em;color:#3a55c9;text-transform:uppercase}
+  .kicker b{width:5px;height:5px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(74,108,247,.14)}
+  h1{font-size:47px;line-height:1.16;margin:22px 0 16px;letter-spacing:-.038em;font-weight:750}
+  h1 em{font-style:normal;background:linear-gradient(96deg,#3c5be8 4%,#6d87ff 52%,#54bcd6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p.sub{font-size:14px;line-height:1.85;color:var(--ink3);max-width:760px;margin:0 0 30px}
+  .hero p.sub b{color:var(--ink2);font-weight:600}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .hs{background:rgba(255,255,255,.86);border:1px solid var(--line);border-radius:16px;padding:18px 20px;box-shadow:var(--shadow)}
+  .hs b{display:block;font-size:32px;line-height:1.1;font-weight:750;letter-spacing:-.03em;color:var(--ink)}
+  .hs b small{font-size:13px;font-weight:600;color:var(--ink3);margin-left:3px;letter-spacing:0}
+  .hs u{display:block;text-decoration:none;font-size:12px;color:var(--ink3);margin-top:8px;font-weight:600;letter-spacing:.04em}
+  .hs s{display:block;text-decoration:none;font-size:12px;color:var(--ink3);margin-top:3px}
+  @media(max-width:900px){h1{font-size:36px}.hero-stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){h1{font-size:30px}.wrap{padding:0 18px}}
+
+  /* ---------- sections ---------- */
+  section{padding:52px 0 10px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:22px}
+  .sec-no{margin-top:5px}
+  .sec-no{font-size:13px;font-weight:800;color:var(--blue);letter-spacing:.12em;border:1px solid #cfdbfb;background:#fff;border-radius:8px;padding:3px 9px;line-height:1.5}
+  .sec-head h2{font-size:27px;margin:0;line-height:1.3;font-weight:800;letter-spacing:-.01em}
+  .sec-head p{margin:4px 0 0;color:var(--ink3);font-size:13.5px}
+  .lead{font-size:15px;color:var(--ink2);max-width:880px;margin:0 0 20px}
+
+  .card{background:var(--card);border:1px solid #e9edf6;border-radius:16px;padding:22px 24px;box-shadow:var(--shadow)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .grid2>*,.grid3>*,.grid4>*{min-width:0}
+  .card,.qcard,.fig{min-width:0}
+  .card .tbl-wrap td:first-child{white-space:nowrap}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  @media(max-width:900px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+  .mt{margin-top:16px}
+
+  /* Q cards */
+  .qcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .qcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--blue),var(--cyan))}
+  .qcard .q{font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.06em;margin-bottom:6px}
+  .qcard h3{font-size:20px;margin:0 0 10px;font-weight:800}
+  .qcard p{margin:0;color:var(--ink2);font-size:14px}
+  .qcard p b{color:var(--ink)}
+
+  /* tables */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{background:#f7f9fd;text-align:left;font-weight:700;color:var(--ink3);font-size:12px;letter-spacing:.04em;padding:11px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:11px 14px;border-bottom:1px solid #f0f3f9;vertical-align:top;color:var(--ink2)}
+  tr:last-child td{border-bottom:none}
+  td b,td strong{color:var(--ink)}
+  .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .r{text-align:right}
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:6px;white-space:nowrap}
+  .t-blue{background:var(--blue-l);color:var(--blue-d)}
+  .t-cyan{background:var(--cyan-l);color:#2c8ea3}
+  .t-amber{background:var(--amber-l);color:#a8620c}
+  .t-green{background:var(--green-l);color:var(--green)}
+  .t-red{background:var(--red-l);color:var(--red)}
+  .t-gray{background:#eef1f7;color:var(--ink3)}
+
+  /* diagram frame */
+  .fig{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 18px 12px;box-shadow:var(--shadow)}
+  .fig svg{display:block;width:100%;height:auto}
+  .fig figcaption{font-size:12px;color:var(--ink3);margin-top:8px;text-align:center}
+
+  /* rules list */
+  .rules{counter-reset:r;display:grid;gap:10px}
+  .rule{display:grid;grid-template-columns:30px 1fr;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .rule::before{counter-increment:r;content:counter(r);width:26px;height:26px;border-radius:8px;background:var(--blue-l);color:var(--blue-d);
+    font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .rule b{display:block;font-size:14.5px;color:var(--ink)}
+  .rule span{font-size:13.5px;color:var(--ink2)}
+
+  .callout{border-radius:14px;padding:14px 18px;font-size:13.5px;display:flex;gap:10px;align-items:flex-start}
+  .callout b{white-space:nowrap}
+  .c-amber{background:var(--amber-l);color:#7a4a0c;border:1px solid #f5ddb8}
+  .c-blue{background:var(--blue-l);color:#1d3a8a;border:1px solid #d3defb}
+  .c-cyan{background:var(--cyan-l);color:#0b5a6c;border:1px solid #c5eaf2}
+
+  /* checklist */
+  .check{display:grid;gap:9px}
+  .check label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+  .check i{flex:none;width:16px;height:16px;border:1.6px solid #b9c6e0;border-radius:4px;margin-top:3px;display:inline-block}
+  .check b{color:var(--ink)}
+  .chk-title{font-size:13px;font-weight:800;color:var(--blue-d);letter-spacing:.04em;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+  .chk-title::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--cyan)}
+
+  footer{margin-top:56px;padding:30px 0 6px;border-top:1px solid var(--line);color:var(--ink3);font-size:11.5px;line-height:1.75}
+  footer b{color:var(--ink2)}
+  footer p{margin:0 0 6px}
+
+  @media(max-width:640px){
+    .topbar-inner{padding:0 14px;gap:8px;height:56px}
+    .brand-mark{width:30px;height:30px;border-radius:9px;font-size:9px}
+    .brand>div{display:none}
+    .home-link{height:30px;padding:0 10px;font-size:12px}
+    .print-btn{padding:6px 10px;font-size:11px}
+    .hero{padding:42px 0 38px}
+    .kicker{height:auto;padding:5px 10px;font-size:10px;letter-spacing:.04em;text-transform:none;line-height:1.5;border-radius:12px}
+    .hs{padding:14px 14px}
+    .hs b{font-size:24px;white-space:nowrap}
+    .hs b small{font-size:11px}
+    .sec-head h2{font-size:22px}
+    .card{padding:18px 16px}
+  }
+
+  /* print */
+  @media print{
+    body{background:#fff;font-size:12px}
+    .topbar{display:none}
+    .hero{padding:24px 0 16px}
+    section{padding:22px 0 6px;break-inside:avoid}
+    .card,.fig,.qcard,.tbl-wrap{box-shadow:none}
+    .card,.fig,.qcard{break-inside:avoid}
+    .wrap{max-width:none;padding:0 6mm}
+    h1{font-size:34px}
+    .hero-stats{grid-template-columns:repeat(4,1fr)}
+    footer{background:#fff;color:#333;border-top:1px solid #ccc}
+    footer b,footer h4{color:#000}
+  }
+  @page{size:A4;margin:12mm}
+</style>
+</head>
+<body>
+
+<!-- ===================== TOPBAR ===================== -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="home-link" href="./index.html" aria-label="返回首页">← 返回首页</a>
+    <div class="brand">
+      <div class="brand-mark">标准</div>
+      <div>
+        <strong>直播间建设标准</strong>
+        <small>液奶内容业务单元 · 2026</small>
+      </div>
+    </div>
+    <nav class="nav" id="nav">
+      <a href="#quick" class="on">速览</a>
+      <a href="#why">为什么</a>
+      <a href="#space">空间</a>
+      <a href="#deco">装修</a>
+      <a href="#power">强弱电</a>
+      <a href="#net">网络</a>
+      <a href="#device">设备</a>
+      <a href="#check">验收</a>
+    </nav>
+    <span class="grow"></span>
+    <button class="print-btn" onclick="window.print()">打印 / 存 PDF</button>
+  </div>
+</header>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="top">
+  <div class="wrap">
+    <span class="kicker"><b></b>伊利集团 · 液态奶事业部电子商务分公司 · 内容业务单元</span>
+    <h1>直播间<em>建设标准</em></h1>
+    <p class="sub">从一间毛坯房到一间可开播的标准间 —— 把已经落地的建设经验，写成「空间 · 装修 · 点位 · 网络 · 设备 · 验收」六件事的可复制标准。回答三个最常被问到的问题：<b>预留多大面积、线怎么走、留多少插孔。</b></p>
+    <div class="hero-stats">
+      <div class="hs"><b>20–30<small>㎡</small></b><u>小直播间标准面积</u><s>单机位 · 绿幕抠像 · 日常店播</s></div>
+      <div class="hs"><b>≈50<small>㎡</small></b><u>大直播间标准面积</u><s>双机位 · 大场直播 · LED 大屏</s></div>
+      <div class="hs"><b>2.8<small>m</small></b><u>吊顶完成面净高</u><s>吊顶 + 灯架 + 天花路轨的平衡点</s></div>
+      <div class="hs"><b>≥10–12<small>Mbps</small></b><u>单间稳定上行</u><s>1080p30 · 上行 ≥ 推流码率 × 1.5</s></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUICK ===================== -->
+<section id="quick">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">00</span>
+      <div><h2>一页速览：领导问的三件事，先给答案</h2>
+      <p>细节在后面各章，这一页可以直接截给领导。</p></div>
+    </div>
+    <div class="grid3">
+      <div class="qcard">
+        <div class="q">Q1 · 预留多大面积？</div>
+        <h3>小间 20–30㎡，大间 50㎡</h3>
+        <p>小直播间建议 <b>20–30㎡</b>（开间 ≥3.7m、进深 ≥4.0m），大直播间建议 <b>50㎡ 左右</b>（约 8×6m）；吊顶完成面 <b>2.8m</b>。主播距镜头 <b>2m</b>、距背景 <b>≥1.5m</b>（绿幕 ≥2m），再加两侧灯位与机位后退空间，这是面积下限的由来。</p>
+      </div>
+      <div class="qcard">
+        <div class="q">Q2 · 线怎么走？</div>
+        <h3>强弱电分开，每间独立回路</h3>
+        <p>强弱电分槽敷设、平行间距 <b>≥30cm</b>，所有设备<b>同一接地</b>；每间直播间<b>单独空开</b>，强电箱另预留 <b>32A 空开</b>给 UPS；网线、AP、监控全部<b>两根一用一备</b>；顶面/墙面暗敷到点位，主播台与机位下方留<b>地插</b>。</p>
+      </div>
+      <div class="qcard">
+        <div class="q">Q3 · 留多少插孔？</div>
+        <h3>小间：五孔 6 组 + 地插 2 组</h3>
+        <p>小直播间建议：五孔插座 <b>6 组</b>（背景墙 2、灯位 2、机位/推流 2）、地插 <b>2 组</b>、双口网口 <b>2 组</b>（共 4 口）、背景墙灯带电源 <b>1 路</b>、独立空开 <b>1 路</b>、UPS 预留 <b>1 路</b>。大直播间按 <b>1.6 倍</b>配置。</p>
+      </div>
+    </div>
+
+    <div class="mt tbl-wrap">
+      <table>
+        <thead><tr><th style="width:120px">项目</th><th>标准结论</th></tr></thead>
+        <tbody>
+          <tr><td><b>面积</b></td><td>小直播间 <b>20–30㎡</b>；大直播间 <b>≈50㎡</b>；吊顶完成面净高 <b>≥2.8m</b>；门洞 ≥1.0×2.1m</td></tr>
+          <tr><td><b>隔音</b></td><td>直播间之间用<b>双面双层石膏板 + 隔音岩棉</b>到顶；玻璃隔断选<b>双层</b>；门加密封条；地面铺块毯</td></tr>
+          <tr><td><b>强电</b></td><td>每间独立空开；强电箱单独预留 <b>32A</b> 空开为 UPS 留线路和空间；五孔 H=300mm；地插；背景墙预留灯带电源</td></tr>
+          <tr><td><b>弱电</b></td><td>每间双口网口一用一备；AP、监控线路均预留两根网线；弱电箱集中，机柜放机房/设备间</td></tr>
+          <tr><td><b>网络</b></td><td>稳定上行 <b>≥ 推流码率 × 1.5</b>；1080p30 单间上行 ≥10–12Mbps；有线优先、独立 VLAN、直播专网</td></tr>
+          <tr><td><b>灯光</b></td><td>三灯起步（主光 + 辅光 + 轮廓光），CRI≥95、TLCI≥90、≥3000lm、2700–6500K，<b>全场同色温</b>、无频闪</td></tr>
+          <tr><td><b>设备</b></td><td>一套标准配置：相机、三灯、绿幕、采集卡、监看、领夹麦，约 <b>6.4 万元/间</b>；大直播间增加第二机位与大屏，详见第 06 章</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 01 WHY ===================== -->
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <div><h2>为什么先立标准，再建直播间</h2>
+      <p>直播间不是「买设备」，是把空间、声光电、网络与服务串成一条稳定的技术链路。</p></div>
+    </div>
+    <p class="lead">行业数据显示：画面清晰度每提升 1 个等级，观众平均停留时长提升 <b>32%</b>；无杂音的高保真音频让留存率提升 <b>47%</b>；专业直播间的品牌信任分比普通直播间高 58%，转化效率提升 <b>21%</b>。换句话说，<b>装修和点位是一次性投入，却决定了后面每一场直播的上限</b>。先有标准，才能做到「一间配好、其余照抄」，而不是每间都返工。</p>
+
+    <figure class="fig">
+      <svg viewBox="0 0 1040 250" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0 L10 5 L0 10 z" fill="#8aa2d8"/>
+          </marker>
+          <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f5bea"/><stop offset="1" stop-color="#0ea5c6"/></linearGradient>
+        </defs>
+        <!-- row 1: chain -->
+        <g font-size="13" fill="#33415f">
+          <rect x="14" y="42" width="140" height="58" rx="12" fill="#eaf0ff" stroke="#cfdbfb"/>
+          <text x="84" y="66" text-anchor="middle" font-weight="700" fill="#1b3a8f">主播 / 场景</text>
+          <text x="84" y="85" text-anchor="middle" font-size="11.5">背景 · 绿幕 · 灯光</text>
+
+          <rect x="186" y="42" width="140" height="58" rx="12" fill="#fff" stroke="#d7e1fb"/>
+          <text x="256" y="66" text-anchor="middle" font-weight="700">相机</text>
+          <text x="256" y="85" text-anchor="middle" font-size="11.5">M 档 · 1/60s · F4</text>
+
+          <rect x="358" y="42" width="140" height="58" rx="12" fill="#fff" stroke="#d7e1fb"/>
+          <text x="428" y="66" text-anchor="middle" font-weight="700">HDMI / 采集卡</text>
+          <text x="428" y="85" text-anchor="middle" font-size="11.5">≤5m · 超 5m 用光纤</text>
+
+          <rect x="530" y="42" width="150" height="58" rx="12" fill="#fff" stroke="#d7e1fb"/>
+          <text x="605" y="66" text-anchor="middle" font-weight="700">推流电脑</text>
+          <text x="605" y="85" text-anchor="middle" font-size="11.5">OBS / 直播伴侣</text>
+
+          <rect x="712" y="42" width="150" height="58" rx="12" fill="#fff" stroke="#d7e1fb"/>
+          <text x="787" y="66" text-anchor="middle" font-weight="700">上行网络</text>
+          <text x="787" y="85" text-anchor="middle" font-size="11.5">≥ 码率 × 1.5</text>
+
+          <rect x="894" y="42" width="132" height="58" rx="12" fill="url(#g1)"/>
+          <text x="960" y="66" text-anchor="middle" font-weight="700" fill="#fff">直播平台</text>
+          <text x="960" y="85" text-anchor="middle" font-size="11.5" fill="#dbe8ff">抖音 / 快手 / 小红书</text>
+
+          <path d="M154 71 H180" stroke="#8aa2d8" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M326 71 H352" stroke="#8aa2d8" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M498 71 H524" stroke="#8aa2d8" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M680 71 H706" stroke="#8aa2d8" stroke-width="2" marker-end="url(#ar)"/>
+          <path d="M862 71 H888" stroke="#8aa2d8" stroke-width="2" marker-end="url(#ar)"/>
+
+          <!-- support layer -->
+          <rect x="14" y="140" width="1012" height="80" rx="14" fill="#f7f9fe" stroke="#e3e9f5" stroke-dasharray="5 5"/>
+          <text x="34" y="168" font-size="12" font-weight="700" fill="#1b3a8f">支撑层（装修阶段一次做到位）</text>
+          <text x="34" y="192" font-size="12.5">灯光：三灯布光 · CRI≥95 · 同色温　｜　音频：领夹麦 + 声卡，电平峰值 −12～−6dB　｜　网络：有线专网 + 备用链路　｜　电力：独立空开 + UPS 预留</text>
+          <path d="M84 140 V104" stroke="#8aa2d8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+          <path d="M605 140 V104" stroke="#8aa2d8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+          <path d="M787 140 V104" stroke="#8aa2d8" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+        </g>
+      </svg>
+      <figcaption>图 1 · 直播完整技术链路：画面、声音、网络、电力任何一环短板，都会在观众端被放大</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== 02 SPACE ===================== -->
+<section id="space">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <div><h2>空间：建几间、每间留多大</h2>
+      <p>先定房型，再出装修图。小直播间 20–30㎡、大直播间 50㎡ 左右，是一个可复制的起点。</p></div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>房型</th><th>面积 / 尺寸建议</th><th>用途</th><th class="r">参考设备造价（含税）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>S · 小绿幕直播间</b><br><span class="tag t-blue">标准复制单元</span></td>
+            <td class="num"><b>20–30㎡</b><br>开间 3.8–5.0m × 进深 4.2–6.0m</td>
+            <td>日常店播、绿幕抠像换景、单机位 + 单主播</td>
+            <td class="r num"><b>约 6.4 万</b></td>
+          </tr>
+          <tr>
+            <td><b>L · 大直播间</b><br><span class="tag t-cyan">主力场</span></td>
+            <td class="num"><b>≈ 50㎡</b><br>约 8.0 × 6.2m</td>
+            <td>大场直播、双机位（全景 + 特写）、LED 大屏</td>
+            <td class="r num"><b>约 10.7 万</b><br>含 LED 大屏与第二台电脑约 21.8 万</td>
+          </tr>
+          <tr>
+            <td><b>M · 短视频拍摄间</b></td>
+            <td class="num">20–30㎡ / 场景<br>可多个实景场景</td>
+            <td>短视频素材、实景拍摄；天花路轨 12 灯位</td>
+            <td class="r num">路轨约 1.7 万 / 间<br>实景场景装修另计</td>
+          </tr>
+          <tr>
+            <td><b>T · 移动外带套件</b></td>
+            <td class="num">移动式，不占房间</td>
+            <td>双机位外带 / 溯源直播，即搭即用</td>
+            <td class="r num"><b>约 10.2 万 / 套</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2 mt">
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:17px">不同面积档怎么用</h3>
+        <p style="margin:0 0 10px;font-size:13.5px;color:var(--ink2)">面积不是越大越好，关键是把「主播—镜头—背景」三段距离和三灯灯位放得开。建议按下面的档位选，低于 20㎡ 会挤占灯位与走线空间，超过 30㎡ 再拆成两间更划算。</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>面积档</th><th>典型尺寸</th><th>适配</th></tr></thead>
+            <tbody>
+              <tr><td class="num"><b>20㎡</b></td><td class="num">4.0 × 5.0 m</td><td><span class="tag t-amber">下限</span> 单机位、单人、标准三灯</td></tr>
+              <tr><td class="num"><b>24–25㎡</b></td><td class="num">4.5 × 5.4 m</td><td><span class="tag t-blue">推荐</span> 标准单机位，可加产品台</td></tr>
+              <tr><td class="num"><b>28–30㎡</b></td><td class="num">5.0 × 6.0 m</td><td>双机位 / 带样品陈列 / 小型助播位</td></tr>
+              <tr><td class="num"><b>≈50㎡（大）</b></td><td class="num">8.0 × 6.2 m</td><td>大场 · 双机位 · LED 大屏 · 观众区</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:17px">一间小直播间的平面布置（4.0 × 5.0m 示意）</h3>
+        <svg viewBox="0 0 520 438" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#6b7896"/></marker>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#cfe0ff" stroke-width="2"/></pattern>
+          </defs>
+          <!-- room 4.0 x 5.0 => px 300 x 382, origin 90,20 -->
+          <rect x="90" y="20" width="300" height="382" fill="#fbfcff" stroke="#2438a8" stroke-width="3"/>
+          <!-- green screen / background wall at top -->
+          <rect x="96" y="26" width="288" height="34" fill="url(#hatch)" stroke="#9db8f5"/>
+          <text x="240" y="48" text-anchor="middle" font-size="12" font-weight="700" fill="#2438a8">背景墙 / 绿幕（宽 3.2–4.0m）</text>
+          <!-- distances -->
+          <line x1="240" y1="60" x2="240" y2="190" stroke="#6b7896" stroke-width="1.4" stroke-dasharray="4 4" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+          <text x="248" y="128" font-size="11.5" fill="#33415f">主播 ↔ 绿幕 ≥ 2m</text>
+          <line x1="240" y1="190" x2="240" y2="322" stroke="#6b7896" stroke-width="1.4" stroke-dasharray="4 4" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
+          <text x="248" y="258" font-size="11.5" fill="#33415f">主播 ↔ 镜头 2m</text>
+          <!-- host -->
+          <circle cx="240" cy="190" r="18" fill="#4a6cf7"/>
+          <text x="240" y="195" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">主播</text>
+          <!-- camera -->
+          <rect x="222" y="318" width="36" height="26" rx="5" fill="#5fc4dd"/>
+          <circle cx="240" cy="331" r="7" fill="#fff"/>
+          <text x="240" y="360" text-anchor="middle" font-size="11" fill="#2c8ea3" font-weight="700">相机 + 三脚架</text>
+          <!-- lights -->
+          <rect x="112" y="120" width="34" height="46" rx="6" fill="#fdf3e2" stroke="#e0a04a"/>
+          <text x="129" y="140" text-anchor="middle" font-size="10" fill="#a8620c">主光</text>
+          <text x="129" y="154" text-anchor="middle" font-size="9" fill="#a8620c">45°</text>
+          <rect x="334" y="130" width="34" height="46" rx="6" fill="#fdf3e2" stroke="#e0a04a"/>
+          <text x="351" y="150" text-anchor="middle" font-size="10" fill="#a8620c">辅光</text>
+          <text x="351" y="164" text-anchor="middle" font-size="9" fill="#a8620c">30–50%</text>
+          <rect x="286" y="64" width="34" height="24" rx="5" fill="#fdf3e2" stroke="#e0a04a"/>
+          <text x="303" y="80" text-anchor="middle" font-size="9.5" fill="#a8620c">轮廓光</text>
+          <!-- door bottom-left -->
+          <path d="M90 382 H150" stroke="#fff" stroke-width="5"/>
+          <path d="M90 382 A60 60 0 0 1 150 322" fill="none" stroke="#2438a8" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <text x="96" y="422" font-size="11" fill="#78859c">门（避开镜头轴线）</text>
+          <!-- floor boxes -->
+          <rect x="204" y="300" width="14" height="14" fill="#fdeceb" stroke="#c2413a"/>
+          <rect x="262" y="300" width="14" height="14" fill="#fdeceb" stroke="#c2413a"/>
+          <text x="282" y="296" font-size="10" fill="#c2413a">地插 ×2</text>
+          <!-- wall sockets -->
+          <rect x="86" y="230" width="8" height="16" fill="#fdeceb" stroke="#c2413a"/>
+          <rect x="386" y="230" width="8" height="16" fill="#fdeceb" stroke="#c2413a"/>
+          <text x="70" y="242" text-anchor="end" font-size="10" fill="#c2413a">五孔 H300</text>
+          <text x="404" y="242" font-size="10" fill="#c2413a">五孔 H300</text>
+          <!-- network -->
+          <rect x="386" y="280" width="8" height="16" fill="#e8f7fb" stroke="#5fc4dd"/>
+          <text x="404" y="293" font-size="10" fill="#2c8ea3">双口网口</text>
+          <text x="404" y="306" font-size="9.5" fill="#2c8ea3">一用一备</text>
+          <!-- ceiling lights -->
+          <circle cx="180" cy="110" r="5" fill="none" stroke="#8aa2d8" stroke-dasharray="2 2"/>
+          <circle cx="300" cy="110" r="5" fill="none" stroke="#8aa2d8" stroke-dasharray="2 2"/>
+          <circle cx="180" cy="280" r="5" fill="none" stroke="#8aa2d8" stroke-dasharray="2 2"/>
+          <circle cx="300" cy="280" r="5" fill="none" stroke="#8aa2d8" stroke-dasharray="2 2"/>
+          <text x="90" y="14" font-size="11" fill="#78859c">4.0m</text>
+          <text x="410" y="36" font-size="11" fill="#78859c">5.0m</text>
+        </svg>
+        <figcaption style="font-size:12px;color:var(--ink3);text-align:center;margin-top:6px">图 2 · 俯视示意：背景墙—主播—相机三点一线，门与空调出风避开镜头轴线</figcaption>
+      </div>
+    </div>
+
+    <div class="rules mt">
+      <div class="rule"><div><b>先定房型，再定装修图</b><span>房型（S/L/M）决定灯位、机位、点位和空调风口，房型没定就出装修图，后面一定改。</span></div></div>
+      <div class="rule"><div><b>直播间集中成组，设备间 / 机房贴邻</b><span>把设备间、机房、大直播间、小直播间放在同一侧，弱电走线短、机柜集中；小直播间成排、大直播间靠端头。</span></div></div>
+      <div class="rule"><div><b>面积下限是「主播—镜头—背景」三段距离</b><span>主播距镜头 2m、距背景 ≥1.5m（绿幕 ≥2m），再加机位后方 0.8m 与两侧灯位 0.6m，进深至少 4.0m；开间小于 3.7m 时三灯摆不开。</span></div></div>
+      <div class="rule"><div><b>门不直对镜头，窗要能遮光</b><span>门开在镜头轴线侧面；有窗的房间挂厚遮光窗帘，既遮光又吸声。</span></div></div>
+      <div class="rule"><div><b>层高 2.8m 是「吊顶 + 灯架」的平衡点</b><span>顶面做 2.8m 石膏板吊顶或裸顶刷白；装天花路轨时，轨道标高要与吊顶完成面一起排。</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 03 DECO ===================== -->
+<section id="deco">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <div><h2>装修：开工前必须定的 8 件事</h2>
+      <p>每一项做法，都对应一个直播时才暴露的问题。</p></div>
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:120px">项目</th><th>标准做法</th><th style="width:200px">不这么做的后果</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>① 隔墙与隔音</b></td>
+            <td>直播间之间用<b>双面双层石膏板 + 隔音岩棉</b>，砌到结构顶；靠走廊一侧可加一层隔音板；玻璃隔断用<b>双层</b>（成品双层玻璃隔断，高 2.8m）</td>
+            <td>隔壁主播声音串进来，录音报废、混响失控</td>
+          </tr>
+          <tr>
+            <td><b>② 地面</b></td>
+            <td>直播间与办公区铺<b>块毯（B1 阻燃）</b>；机房铺<b>防静电地板</b>；需要过线的位置在地毯下预埋线槽或直接落<b>地插</b></td>
+            <td>走路声、椅子声被麦克风收进去；明线绊人</td>
+          </tr>
+          <tr>
+            <td><b>③ 顶面与灯具</b></td>
+            <td>石膏板吊顶完成面 <b>2.8m</b>（或裸顶刷白）；筒灯 / 明装筒灯 / 长条灯，全部<b>无频闪</b>；主播上方<b>严禁顶光直射</b>；预留天花路轨或灯位吊点</td>
+            <td>画面频闪、眼袋法令纹重；灯架没地方挂</td>
+          </tr>
+          <tr>
+            <td><b>④ 空调与新风</b></td>
+            <td>多联机空调，风口<b>避开主播头顶与话筒</b>；优先低噪机型，出风不直吹</td>
+            <td>风噪盖过人声；直吹导致主播状态和画面受影响</td>
+          </tr>
+          <tr>
+            <td><b>⑤ 背景墙</b></td>
+            <td>实景墙做<b>纯色乳胶漆 + 金属收边条</b>（建议白 / 浅灰 / 品牌色），预留<b>灯带电源线</b>；绿幕间用<b>阻燃弹力无纺布 / 专业绿幕布</b>，平整、无褶皱、无反光</td>
+            <td>背景死板没层次；绿幕反光溢色，抠像边缘发虚</td>
+          </tr>
+          <tr>
+            <td><b>⑥ 消防与材料</b></td>
+            <td>地毯、软包等用 <b>B1 级阻燃</b>；不遮挡喷淋、烟感、排烟口；疏散通道和消防门不被灯架、道具占用</td>
+            <td>消防验收过不了，物业勒令整改</td>
+          </tr>
+          <tr>
+            <td><b>⑦ 门与门禁</b></td>
+            <td>直播间用<b>隔音门</b>，门缝加密封条；设<b>门禁</b>（刷卡 / 密码），门洞 ≥1.0×2.1m</td>
+            <td>开关门声被收进直播；设备间无人管理</td>
+          </tr>
+          <tr>
+            <td><b>⑧ 强弱电箱</b></td>
+            <td>新增强弱电箱；直播间<b>单独空开</b>；强电箱除其余空开外<b>单独预留 32A 空开</b>，为每间直播间后续加装 UPS 预留线路与安装空间</td>
+            <td>后期加 UPS 要砸墙重新布线；跳闸一片黑</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout c-amber mt">
+      <b>⚠ 装修顺序不能反：</b>
+      <span>房型定稿 → 设备点位图（灯位 / 机位 / 网口 / 地插 / 空调）会签 → 水电预埋 → 吊顶与墙面 → 地毯 → 设备进场安装 → 灯光与相机调试。返工大多出在「先装修、后想设备」，尤其是灯位和网口。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 04 POWER ===================== -->
+<section id="power">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <div><h2>强弱电与走线：线怎么走、插孔留多少</h2>
+      <p>这一章是施工队最需要的部分，建议直接打印给水电工和弱电施工。</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:17px">强电 · 6 条硬规则</h3>
+        <div class="rules">
+          <div class="rule"><div><b>每间直播间一路独立空开</b><span>一间跳闸不影响其他间直播，空开在强电箱内标注房间名。</span></div></div>
+          <div class="rule"><div><b>强电箱单独预留 32A 空开给 UPS</b><span>为每间直播间后续加装 UPS 预留线路与安装空间；UPS 位置建议在设备间/机房或直播间门后角落。</span></div></div>
+          <div class="rule"><div><b>普通五孔插座底边距地 H=300mm</b><span>背景墙两侧各 1 组、灯位附近 2 组、机位/推流位 2 组；避免被桌板、灯架挡住。</span></div></div>
+          <div class="rule"><div><b>地插落在主播台与机位下方</b><span>地插盖板要与地毯/地板齐平，防止绊脚；位置在装修交底时用胶带放样确认。</span></div></div>
+          <div class="rule"><div><b>背景墙预留灯带电源线</b><span>装修时在背景墙内暗敷电源线，开关留在门外或门侧。</span></div></div>
+          <div class="rule"><div><b>照明、空调、设备分回路，所有设备同一接地</b><span>设备接同一个接地插排，避免不同电位差导致电流声。</span></div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:17px">弱电 · 6 条硬规则</h3>
+        <div class="rules">
+          <div class="rule"><div><b>每间至少 2 根六类网线，一用一备</b><span>AP、监控与直播间网口均按「两根网线，一用一备」预留，备用线留在线盒里。</span></div></div>
+          <div class="rule"><div><b>弱电箱集中，机柜放机房 / 设备间</b><span>直播间内只留终端点位，交换机、NVR、AC、光猫统一进机柜。</span></div></div>
+          <div class="rule"><div><b>强弱电分管、分槽，平行间距 ≥30cm</b><span>交叉处 90° 垂直通过；麦克风线用双层屏蔽平衡卡农线，与强电线分开走。</span></div></div>
+          <div class="rule"><div><b>AP 吸顶，PoE 供电</b><span>AP 吸顶安装，点位避开灯架与金属吊顶龙骨。</span></div></div>
+          <div class="rule"><div><b>监控覆盖门口、机柜与走廊</b><span>监控双网线预留；直播间内不装摄像头，保护主播隐私。</span></div></div>
+          <div class="rule"><div><b>门禁与消防联动</b><span>门禁机底边 H=1300–1400mm，断电常开，符合消防疏散要求。</span></div></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 10px;font-size:18px">点位标准表（按间配置，施工按此预留）</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th>点位</th><th class="r">小直播间 S</th><th class="r">大直播间 L</th><th>安装高度 / 位置</th><th>用途</th></tr></thead>
+        <tbody>
+          <tr><td><b>五孔插座</b></td><td class="r num"><b>6 组</b></td><td class="r num"><b>10 组</b></td><td>底边 H=300mm；背景墙 2、灯位 2、机位/推流 2（大间各 +1–2）</td><td>相机电池/适配器、灯具、主机、监看电视、声卡、路由</td></tr>
+          <tr><td><b>地插</b></td><td class="r num"><b>2 组</b></td><td class="r num"><b>3 组</b></td><td>主播台下方 1、机位下方 1（大间 + 产品台 1）</td><td>避免明线横穿画面</td></tr>
+          <tr><td><b>双口网口（六类）</b></td><td class="r num"><b>2 组 / 4 口</b></td><td class="r num"><b>3 组 / 6 口</b></td><td>墙面 H=300mm 或与地插同位；每组 2 根一用一备</td><td>推流主机、备用主机/AP/监看</td></tr>
+          <tr><td><b>背景墙灯带电源</b></td><td class="r num"><b>1 路</b></td><td class="r num"><b>1 路</b></td><td>背景墙内暗敷，开关在门侧</td><td>背景氛围光</td></tr>
+          <tr><td><b>独立空开</b></td><td class="r num"><b>1 路</b></td><td class="r num"><b>1–2 路</b></td><td>强电箱内标注房间名</td><td>单间故障不影响他间</td></tr>
+          <tr><td><b>UPS 预留回路</b></td><td class="r num"><b>1 路（32A）</b></td><td class="r num"><b>1 路（32A）</b></td><td>强电箱预留空开 + 到设备位线路 + 安装空间</td><td>断电时保住推流主机、交换机、声卡</td></tr>
+          <tr><td><b>空调温控 / 门禁</b></td><td class="r num">各 1</td><td class="r num">各 1</td><td>空调面板 H=1300mm；门禁机 H=1300–1400mm</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink3);margin:8px 0 0">注：表中数量为<b>建议标准值</b>，实际以项目强弱电点位图为准。单间设备负载估算 2–3kW（3 台灯 + 相机/主机/电视/声卡/网络），照明与空调另计。</p>
+
+    <figure class="fig mt">
+      <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" font-family="PingFang SC, Microsoft YaHei, sans-serif">
+        <defs>
+          <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#8aa2d8"/></marker>
+        </defs>
+        <!-- left: power -->
+        <rect x="20" y="24" width="480" height="250" rx="16" fill="#fbfcff" stroke="#e3e9f5"/>
+        <text x="40" y="52" font-size="14" font-weight="800" fill="#1b3a8f">强电走线（红）</text>
+        <rect x="60" y="78" width="120" height="60" rx="10" fill="#fdeceb" stroke="#e6b0ac"/>
+        <text x="120" y="102" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a5322c">强电箱</text>
+        <text x="120" y="120" text-anchor="middle" font-size="11" fill="#a5322c">独立空开 ×N</text>
+        <rect x="60" y="180" width="120" height="60" rx="10" fill="#fdeceb" stroke="#e6b0ac" stroke-dasharray="5 4"/>
+        <text x="120" y="204" text-anchor="middle" font-size="12.5" font-weight="700" fill="#a5322c">32A 空开</text>
+        <text x="120" y="222" text-anchor="middle" font-size="11" fill="#a5322c">UPS 预留</text>
+        <rect x="300" y="70" width="170" height="76" rx="10" fill="#fff" stroke="#d7e1fb"/>
+        <text x="385" y="96" text-anchor="middle" font-size="12.5" font-weight="700">直播间点位</text>
+        <text x="385" y="115" text-anchor="middle" font-size="11" fill="#33415f">五孔 H300 ×6 · 地插 ×2</text>
+        <text x="385" y="132" text-anchor="middle" font-size="11" fill="#33415f">灯带电源 ×1 · 顶面灯位</text>
+        <rect x="300" y="176" width="170" height="64" rx="10" fill="#fff" stroke="#d7e1fb"/>
+        <text x="385" y="200" text-anchor="middle" font-size="12.5" font-weight="700">UPS / 推流主机</text>
+        <text x="385" y="220" text-anchor="middle" font-size="11" fill="#33415f">断电保推流 · 交换机</text>
+        <path d="M180 108 H290" stroke="#d06a62" stroke-width="2.2" marker-end="url(#ar3)"/>
+        <path d="M180 210 H290" stroke="#d06a62" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ar3)"/>
+        <text x="235" y="100" text-anchor="middle" font-size="10.5" fill="#a5322c">BV 线暗敷</text>
+        <text x="235" y="202" text-anchor="middle" font-size="10.5" fill="#a5322c">预留线路</text>
+
+        <!-- right: low voltage -->
+        <rect x="540" y="24" width="480" height="250" rx="16" fill="#fbfcff" stroke="#e3e9f5"/>
+        <text x="560" y="52" font-size="14" font-weight="800" fill="#0b6f85">弱电走线（蓝）</text>
+        <rect x="580" y="70" width="120" height="64" rx="10" fill="#e6f7fb" stroke="#9ad8e6"/>
+        <text x="640" y="94" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b6f85">弱电箱 / 机柜</text>
+        <text x="640" y="112" text-anchor="middle" font-size="11" fill="#0b6f85">交换机 · NVR · AC</text>
+        <rect x="580" y="176" width="120" height="64" rx="10" fill="#e6f7fb" stroke="#9ad8e6" stroke-dasharray="5 4"/>
+        <text x="640" y="200" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0b6f85">AP / 监控</text>
+        <text x="640" y="218" text-anchor="middle" font-size="11" fill="#0b6f85">PoE · 双网线</text>
+        <rect x="820" y="70" width="170" height="64" rx="10" fill="#fff" stroke="#d7e1fb"/>
+        <text x="905" y="94" text-anchor="middle" font-size="12.5" font-weight="700">直播间双口网口</text>
+        <text x="905" y="112" text-anchor="middle" font-size="11" fill="#33415f">2 组 / 4 口 · 一用一备</text>
+        <rect x="820" y="176" width="170" height="64" rx="10" fill="#fff" stroke="#d7e1fb"/>
+        <text x="905" y="200" text-anchor="middle" font-size="12.5" font-weight="700">直播专网 / VLAN</text>
+        <text x="905" y="218" text-anchor="middle" font-size="11" fill="#33415f">QoS 保障上行 · 防火墙</text>
+        <path d="M700 102 H810" stroke="#2f9bb5" stroke-width="2.2" marker-end="url(#ar3)"/>
+        <path d="M700 208 H810" stroke="#2f9bb5" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ar3)"/>
+        <text x="755" y="94" text-anchor="middle" font-size="10.5" fill="#0b6f85">六类 ×2 / 组</text>
+        <text x="755" y="200" text-anchor="middle" font-size="10.5" fill="#0b6f85">六类 ×2</text>
+        <!-- separation note -->
+        <rect x="360" y="252" width="320" height="0" fill="none"/>
+        <text x="520" y="292" text-anchor="middle" font-size="11.5" fill="#6b7896">强弱电分管分槽 · 平行间距 ≥30cm · 交叉 90° · 所有设备同一接地</text>
+      </svg>
+      <figcaption>图 3 · 强弱电走线示意：强电进箱分路，弱电进柜分口；每间两条网线、一个独立空开、一路 32A UPS 预留</figcaption>
+    </figure>
+
+    <div class="callout c-blue mt">
+      <b>💡 走线经验：</b>
+      <span>① 网线、HDMI、电源线在吊顶内分槽走，直播间内墙面尽量「只留面板、不见线」；② 地插位置在装修图会签时用胶带在地面放样确认，避免地毯铺完才发现被主播台压住；③ 弱电箱要提前算好配线架端口数，AP、监控均为双网线。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 05 NETWORK ===================== -->
+<section id="net">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <div><h2>网络：上行带宽是直播的「氧气」</h2>
+      <p>画面卡顿 90% 不是相机的问题，是上行带宽和采集链路的问题。</p></div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:17px">带宽公式与配置</h3>
+        <div class="callout c-cyan" style="margin-bottom:14px"><b>核心公式</b><span>稳定上行 ≥ 推流码率 × 1.5（预留 50% 冗余）。直播伴侣里设 8000 kbps（8Mbps），上行至少要 12Mbps。</span></div>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>分辨率 / 帧率</th><th class="r">视频码率</th><th class="r">建议单间上行</th></tr></thead>
+            <tbody>
+              <tr><td>1080p @ 30fps（推荐）</td><td class="r num">4000–6000 kbps</td><td class="r num"><b>≥ 10–12 Mbps</b></td></tr>
+              <tr><td>720p @ 30fps（备用）</td><td class="r num">2000–3000 kbps</td><td class="r num">≥ 5 Mbps</td></tr>
+              <tr><td>竖屏 1080×1920</td><td class="r num">同上，按平台要求</td><td class="r num">同上</td></tr>
+              <tr><td>多间并发（按 10 间估算）</td><td class="r num">—</td><td class="r num"><b>≥ 150–200 Mbps 专线</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="font-size:12.5px;color:var(--ink3);margin:8px 0 0">并发估算为按单间 10–12Mbps × 间数 × 冗余的规划值，实际以运营商上行测速为准（测速：speedtest.cn）。</p>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 12px;font-size:17px">推流参数（OBS / 直播伴侣通用）</h3>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>参数</th><th>1080p@30fps</th><th>720p@30fps</th></tr></thead>
+            <tbody>
+              <tr><td>编码器</td><td>x264（CPU）/ 硬编</td><td>同左</td></tr>
+              <tr><td>码率控制</td><td>CBR 恒定码率</td><td>同左</td></tr>
+              <tr><td>视频码率</td><td class="num">4000–6000 kbps</td><td class="num">2000–3000 kbps</td></tr>
+              <tr><td>关键帧间隔</td><td>2 秒（60 帧）</td><td>同左</td></tr>
+              <tr><td>编码 Profile</td><td>Main，Level 4.1</td><td>同左</td></tr>
+              <tr><td>音频</td><td colspan="2">48kHz 采样率 · 192kbps · 立体声</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="rules mt" style="gap:8px">
+          <div class="rule"><div><b>有线优先，直播专网</b><span>推流主机必须接网线；直播间单独 VLAN，行为管理/防火墙做 QoS 保障上行，下载与直播分离。</span></div></div>
+          <div class="rule"><div><b>备用链路</b><span>关键场次准备 4G/5G 聚合路由或手机热点，主链路断开 10 秒内切走。</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 06 DEVICE ===================== -->
+<section id="device">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <div><h2>设备：一间标准间配什么</h2>
+      <p>「一套配好、其余照抄」——标准配置与参考造价，可直接作为立项与采购清单。</p></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3 style="margin:0 0 4px;font-size:17px">S · 小绿幕直播间 标准套</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink3)">参考造价约 64,400 元 / 套（含税）</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>类别</th><th>配置</th><th>说明</th></tr></thead>
+            <tbody>
+              <tr><td><b>摄像</b></td><td>索尼 A7M4 机身 + 24-70 镜头</td><td>M 档固定参数，HDMI 纯净输出</td></tr>
+              <tr><td><b>灯光</b></td><td>爱图仕 Halo 200x ×3（主/辅/顶）+ 柔光球/聚光筒</td><td>色温统一 5600K，CRI≥95</td></tr>
+              <tr><td><b>背景</b></td><td>嘉视影地拉绿幕布 ×2</td><td>免安装可移动，平整无反光</td></tr>
+              <tr><td><b>采集</b></td><td>美乐威 Capture HDMI 4K Plus</td><td>USB3.0+ 接口，4K 进 1080p 出</td></tr>
+              <tr><td><b>监看</b></td><td>小米 REDMI A Pro 55 英寸</td><td>回显 + 提词</td></tr>
+              <tr><td><b>收音</b></td><td>大疆 Mic Mini 2S 无线领夹麦</td><td>衣领正中，距嘴 10–20cm</td></tr>
+              <tr><td><b>辅材</b></td><td>HDMI 2.1 线、公牛插排、灯架</td><td>HDMI ≤5m，超 5m 用光纤</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="margin:0 0 4px;font-size:17px">L · 大直播间 / 选配项</h3>
+        <p style="margin:0 0 12px;font-size:13px;color:var(--ink3)">参考造价约 106,600 元（双机位）；含 LED 大屏及第二台电脑约 218,200 元</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>项目</th><th>配置</th><th class="r">含税金额</th></tr></thead>
+            <tbody>
+              <tr><td><b>双机位</b></td><td>索尼 A7M4 + 70-200 特写机位、爱图仕 Halo 600x 造型灯、补光灯组、主机</td><td class="r num">106,589.77</td></tr>
+              <tr><td><b>LED 大屏</b></td><td>大屏及配套（暂定包干）</td><td class="r num">100,000</td></tr>
+              <tr><td><b>第二台电脑</b></td><td>副推流 / 副机位</td><td class="r num">11,499</td></tr>
+              <tr><td><b>天花路轨 · 7 灯位</b></td><td>小直播间</td><td class="r num">14,722.95</td></tr>
+              <tr><td><b>天花路轨 · 10 灯位</b></td><td>大直播间</td><td class="r num">16,190.82</td></tr>
+              <tr><td><b>天花路轨 · 12 灯位</b></td><td>短视频拍摄间</td><td class="r num">17,169.40</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout c-amber mt" style="padding:10px 14px"><b>经验：</b><span>天花路轨容易被漏编，灯架只能落地摆，占地方又难统一光位。<b>新建直播间建议直接把路轨编入预算，一次做到位。</b></span></div>
+      </div>
+    </div>
+
+    <h3 style="margin:28px 0 10px;font-size:18px">灯光 · 相机 · 声音 关键参数</h3>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr><th style="width:110px">模块</th><th>标准值</th><th>要点</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3"><b>三灯布光</b></td><td>主光：侧前方 45°、高度 1.8–2.2m、俯角 30°、柔光箱、亮度 70%</td><td>保证面部立体、眼神光</td></tr>
+          <tr><td>辅光：主光反方向、与主光同高、亮度为主光的 30%–50%</td><td>消除面部阴影；主光:辅光 ≈ 2:1</td></tr>
+          <tr><td>轮廓光：主播后侧方、高度 2.5–3m、俯角 45°、带格栅、亮度为主光 1.5 倍</td><td>勾勒轮廓，禁止直射镜头；主光:轮廓 ≈ 1:1.5</td></tr>
+          <tr><td><b>灯具指标</b></td><td>CRI≥95、TLCI≥90、光通量 ≥3000lm、色温 2700–6500K 可调、无频闪、多灯同步</td><td>严禁顶光直射、底光打脸、混用色温</td></tr>
+          <tr><td><b>分场景色温</b></td><td>美妆 5600K · 食品 4500K · 服装 5000K · 3C 数码 5600K</td><td>同一房间所有灯必须同色温</td></tr>
+          <tr><td><b>相机参数</b></td><td>M 手动档；快门 1/60s（30fps）或 1/120s（60fps）；光圈 F4–F5.6；ISO 100–400，最高 ≤1600；白卡自定义白平衡；人脸/人眼追焦</td><td>曝光优先：先补光 → 再开光圈 → 最后升 ISO</td></tr>
+          <tr><td><b>景深与距离</b></td><td>主播距镜头 2m、距背景 ≥1.5m（绿幕 ≥2m）；50mm 镜头 F4；绿幕单独打匀光，明暗差 ≤10%</td><td>主播全程清晰、背景柔和虚化</td></tr>
+          <tr><td><b>声音</b></td><td>领夹麦心型指向、衣领正中距嘴 10–20cm；声卡 48kHz、信噪比 ≥80dB、支持 48V；电平峰值 −12～−6dB，严禁超 0dB</td><td>混响时间 0.3–0.5s；先物理降噪（地毯/窗帘/吸音板），再硬件，最后软件（≤ −20dB）</td></tr>
+          <tr><td><b>线材与接口</b></td><td>HDMI 2.0 及以上带屏蔽 ≤5m（超 5m 用光纤 HDMI）；采集卡插 USB3.0+；卡农线双层屏蔽；与强电间距 ≥30cm</td><td>所有设备同一接地插排</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout c-blue mt">
+      <b>冗余备份：</b>
+      <span>专业直播必须准备备用相机、备用麦克风、备用采集卡、备用线材，直播前测试备用设备，保证 <b>10 秒内可切换</b>。关键场次建议再配一台备用推流电脑。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 07 CHECK ===================== -->
+<section id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <div><h2>交付验收清单：装修 · 点位 · 开播前</h2>
+      <p>可直接打印，逐项打勾；三组都过，才算「一间可开播的标准间」。</p></div>
+    </div>
+    <div class="grid3">
+      <div>
+        <div class="chk-title">装修交付（10 项）</div>
+        <div class="check">
+          <label><i></i><span><b>隔墙</b>：双层石膏板 + 隔音岩棉到顶，隔壁说话不串音</span></label>
+          <label><i></i><span><b>地面</b>：块毯 B1 铺平无起鼓；机房防静电地板到位</span></label>
+          <label><i></i><span><b>吊顶</b>：完成面 2.8m；灯位 / 路轨吊点预留</span></label>
+          <label><i></i><span><b>灯具</b>：无频闪；主播上方无顶光直射</span></label>
+          <label><i></i><span><b>空调</b>：风口不直吹主播与话筒；运行噪音可接受</span></label>
+          <label><i></i><span><b>背景墙</b>：乳胶漆 + 收边条；灯带电源通电测试</span></label>
+          <label><i></i><span><b>门</b>：隔音门 + 密封条；门禁刷卡正常</span></label>
+          <label><i></i><span><b>消防</b>：喷淋 / 烟感无遮挡；材料阻燃等级证明齐全</span></label>
+          <label><i></i><span><b>遮光</b>：窗帘遮光，白天直播无自然光干扰</span></label>
+          <label><i></i><span><b>清洁</b>：无粉尘、无异味，地毯吸尘完成</span></label>
+        </div>
+      </div>
+      <div>
+        <div class="chk-title">强弱电与网络（8 项）</div>
+        <div class="check">
+          <label><i></i><span><b>独立空开</b>：每间一路，箱内标注房间名</span></label>
+          <label><i></i><span><b>UPS 预留</b>：强电箱 32A 空开 + 线路 + 安装位</span></label>
+          <label><i></i><span><b>五孔 / 地插</b>：数量、高度（H300）与图纸一致，通电正常</span></label>
+          <label><i></i><span><b>网口</b>：每间 2 组 / 4 口，一用一备，测线仪 8 芯全通</span></label>
+          <label><i></i><span><b>强弱电分离</b>：分管分槽，平行间距 ≥30cm</span></label>
+          <label><i></i><span><b>接地</b>：设备同一接地插排，无电流声</span></label>
+          <label><i></i><span><b>AP / 监控</b>：信号满格、画面在线；PoE 供电正常</span></label>
+          <label><i></i><span><b>带宽</b>：speedtest 实测上行 ≥ 码率 × 1.5</span></label>
+        </div>
+      </div>
+      <div>
+        <div class="chk-title">设备与开播前（10 项）</div>
+        <div class="check">
+          <label><i></i><span><b>相机</b>：M 档 · 1/60s · F4 · ISO100；HDMI 纯净输出</span></label>
+          <label><i></i><span><b>对焦</b>：人脸/人眼追焦，响应 ≤0.1s</span></label>
+          <label><i></i><span><b>白平衡</b>：白卡校准；全场灯同色温</span></label>
+          <label><i></i><span><b>曝光</b>：直方图峰值居中，不过曝不欠曝</span></label>
+          <label><i></i><span><b>灯光</b>：主 / 辅 / 轮廓三灯到位，无频闪、无眩光</span></label>
+          <label><i></i><span><b>声音</b>：无底噪、无电流声；峰值 −12～−6dB</span></label>
+          <label><i></i><span><b>推流</b>：1080p30 · 4–6Mbps · CBR · 关键帧 2s</span></label>
+          <label><i></i><span><b>模拟推流</b>：另一台设备看画面、听声音、切场景</span></label>
+          <label><i></i><span><b>冗余</b>：备用相机 / 麦 / 采集卡 / 线材在位，10 秒可切</span></label>
+          <label><i></i><span><b>台账</b>：设备已贴资产标签，地点与使用人已登记</span></label>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="wrap">
+    <p><b>版本：</b>v1.0 · 2026-12 ｜ <b>适用：</b>液奶内容业务单元直播间的设计、施工与验收参考，也可作为集团内新建、改扩建直播间的参照标准。</p>
+    <p>本页为通用建设标准，设备造价为含税参考口径，实际以立项预算与采购合同为准；面积与尺寸为建议值，实际以现场复尺与施工图为准。标准将随实践持续更新。</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('#nav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function onScroll(){
+    var y = window.scrollY + 120, idx = 0;
+    secs.forEach(function(s, i){ if (s && s.offsetTop <= y) idx = i; });
+    links.forEach(function(a, i){ a.classList.toggle('on', i === idx); });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+</script>
+</body>
+</html>
