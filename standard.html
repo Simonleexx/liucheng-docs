@@ -190,8 +190,13 @@
   .callout b{color:var(--ink);font-weight:600}
   .callout.warn{border-color:#f6e2c4;background:linear-gradient(180deg,#fffaf2,#fffdf9)}
   .callout.warn .callout-title{color:#b5701c}
+  .callout .pts{counter-reset:pt;list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .callout .pts li{counter-increment:pt;position:relative;padding-left:30px;font-size:12px;color:var(--ink2);line-height:1.75}
+  .callout .pts li:before{content:counter(pt);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:7px;
+    background:#fff3e5;border:1px solid #f6dcb8;color:#b5701c;font-size:10px;font-weight:700;display:grid;place-items:center}
+  .callout .pts b{color:var(--ink);font-weight:600}
   /* ---------- 天花路轨 ---------- */
-  .track-top{display:grid;grid-template-columns:1.02fr .98fr;gap:14px;align-items:stretch;margin:14px 0}
+  .track-top{display:grid;grid-template-columns:.88fr 1.12fr;gap:14px;align-items:stretch;margin:14px 0}
   .track-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;
     display:flex;flex-direction:column;justify-content:center;min-width:0}
   .track-fig svg{display:block;width:100%;height:auto}
@@ -395,7 +400,7 @@
     <div class="kpi"><div class="kpi-l">交付验收</div><div class="kpi-v">28 项</div>
       <div class="kpi-s">装修 10 项 · 强弱电 8 项 · 开播前 10 项</div></div>
     <div class="kpi"><div class="kpi-l">单间标准配置</div><div class="kpi-v">6.4 万</div>
-      <div class="kpi-s">含税参考 · 相机 / 三灯 / 电脑 / 绿幕 / 采集卡 / 监看 / 领夹麦</div></div>
+      <div class="kpi-s">含税参考 · 相机 / 灯光 / 电脑 / 绿幕 / 采集卡 / 监看 / 领夹麦</div></div>
   </div>
 
   <!-- ===================== 00 OVERVIEW ===================== -->
@@ -419,7 +424,7 @@
         <p class="ov-main">隔音、遮光、无频闪，一次装修做到位。</p>
         <ul>
           <li>直播间之间双面双层石膏板 + 隔音岩棉到顶</li>
-          <li>直播间、拍摄间不做吊顶，裸顶留好天花路轨条件</li>
+          <li>直播间、拍摄间不做吊顶，裸顶 + 墙面高位插座留好路轨条件</li>
           <li>空调风口避开主播与话筒；地面 B1 阻燃块毯</li>
         </ul>
         <span class="ov-go">查看装修标准 →</span>
@@ -428,7 +433,7 @@
         <div class="ov-top"><span class="ov-no">04</span><h3>强弱电</h3><span class="ov-tag">线怎么走 · 点位留多少</span></div>
         <p class="ov-main">每间独立空开，强弱电分槽，点位按标准预留。</p>
         <ul>
-          <li>小间：五孔 6 组 · 地插 2 组 · 双口网口 2 组 / 4 口</li>
+          <li>小间：五孔 6 组 · 高位插座 2 组 · 地插 2 组 · 双口网口 2 组 / 4 口</li>
           <li>每间独立空开；强电箱另预留 32A 空开给 UPS</li>
           <li>强弱电平行间距 ≥30cm，所有设备同一接地</li>
         </ul>
@@ -448,8 +453,8 @@
         <div class="ov-top"><span class="ov-no">06</span><h3>设备</h3><span class="ov-tag">一间配什么</span></div>
         <p class="ov-main">一套标准配置约 6.4 万元，一间配好、其余照抄。</p>
         <ul>
-          <li>相机 + 三灯 + 电脑 + 绿幕 + 采集卡 + 监看 + 领夹麦</li>
-          <li>三灯 CRI≥95、同色温；相机 M 档固定参数</li>
+          <li>相机 + 灯光 + 电脑 + 绿幕 + 采集卡 + 监看 + 领夹麦</li>
+          <li>灯具 CRI≥95、同色温；相机 M 档固定参数</li>
           <li>大直播间双机位约 10.7 万；LED 大屏选装，含配套第二台电脑约 21.8 万</li>
         </ul>
         <span class="ov-go">查看设备标准 →</span>
@@ -519,7 +524,7 @@
 
           <rect x="14" y="142" width="1012" height="82" rx="14" fill="#f7f9fd" stroke="#e3e9f5" stroke-dasharray="5 5"/>
           <text x="34" y="170" font-size="11" font-weight="700" fill="#3c5be8" letter-spacing=".06em">支撑层 · 装修阶段一次做到位</text>
-          <text x="34" y="196" font-size="11.5" fill="#3f4b60">灯光：三灯布光 · CRI≥95 · 同色温　｜　音频：领夹麦 + 声卡 · 峰值 −12～−6dB　｜　网络：有线专网 + 备用链路　｜　电力：独立空开 + UPS 预留</text>
+          <text x="34" y="196" font-size="11.5" fill="#3f4b60">灯光：主 / 辅 / 轮廓 + 背景光 · CRI≥95 · 同色温　｜　音频：领夹麦 + 声卡 · 峰值 −12～−6dB　｜　网络：有线专网 + 备用链路　｜　电力：独立空开 + UPS 预留</text>
           <path d="M84 142 V106" stroke="#b6c4e4" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar-d)"/>
           <path d="M605 142 V106" stroke="#b6c4e4" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar-d)"/>
           <path d="M787 142 V106" stroke="#b6c4e4" stroke-width="1.4" stroke-dasharray="4 4" marker-end="url(#ar-d)"/>
@@ -589,16 +594,18 @@
       </div>
       <div class="panel">
         <h3>一间小直播间的平面布置（4.0 × 5.0m 示意）</h3>
-        <svg viewBox="0 0 520 438" xmlns="http://www.w3.org/2000/svg" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
+        <svg viewBox="18 2 450 432" xmlns="http://www.w3.org/2000/svg" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
           <defs>
             <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#93a0b4"/></marker>
             <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#c9d5fb" stroke-width="2"/></pattern>
           </defs>
           <rect x="90" y="20" width="300" height="382" fill="#fbfcff" stroke="#4a6cf7" stroke-width="2.4"/>
-          <rect x="96" y="26" width="288" height="34" fill="url(#hatch)" stroke="#b6c6f7"/>
-          <text x="240" y="48" text-anchor="middle" font-size="12" font-weight="600" fill="#3154d6">背景墙 / 绿幕（宽 3.2–4.0m）</text>
+          <rect x="96" y="26" width="288" height="34" fill="#f2f5ff" stroke="#c9d5fb"/>
+          <rect x="146" y="26" width="188" height="34" fill="url(#hatch)" stroke="#aebff5"/>
+          <text x="121" y="48" text-anchor="middle" font-size="9" fill="#8b98ad">背景墙</text>
+          <text x="240" y="48" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3154d6">绿幕（宽 2.5m）</text>
           <line x1="240" y1="60" x2="240" y2="190" stroke="#93a0b4" stroke-width="1.3" stroke-dasharray="4 4" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
-          <text x="248" y="128" font-size="11" fill="#3f4b60">主播 ↔ 绿幕 ≥ 2m</text>
+          <text x="248" y="150" font-size="11" fill="#3f4b60">主播 ↔ 绿幕 ≥ 2m</text>
           <line x1="240" y1="190" x2="240" y2="322" stroke="#93a0b4" stroke-width="1.3" stroke-dasharray="4 4" marker-start="url(#ar2)" marker-end="url(#ar2)"/>
           <text x="248" y="258" font-size="11" fill="#3f4b60">主播 ↔ 镜头 2m</text>
           <circle cx="240" cy="190" r="18" fill="#4a6cf7"/>
@@ -606,14 +613,20 @@
           <rect x="222" y="318" width="36" height="26" rx="5" fill="#5fc4dd"/>
           <circle cx="240" cy="331" r="7" fill="#fff"/>
           <text x="240" y="360" text-anchor="middle" font-size="11" fill="#2c8ea3" font-weight="600">相机 + 三脚架</text>
-          <rect x="112" y="120" width="34" height="46" rx="6" fill="#fef4e8" stroke="#f0a95c"/>
-          <text x="129" y="140" text-anchor="middle" font-size="10" fill="#a8620c">主光</text>
-          <text x="129" y="154" text-anchor="middle" font-size="9" fill="#a8620c">45°</text>
-          <rect x="334" y="130" width="34" height="46" rx="6" fill="#fef4e8" stroke="#f0a95c"/>
-          <text x="351" y="150" text-anchor="middle" font-size="10" fill="#a8620c">辅光</text>
-          <text x="351" y="164" text-anchor="middle" font-size="9" fill="#a8620c">30–50%</text>
-          <rect x="286" y="64" width="34" height="24" rx="5" fill="#fef4e8" stroke="#f0a95c"/>
-          <text x="303" y="80" text-anchor="middle" font-size="9.5" fill="#a8620c">轮廓光</text>
+          <!-- 背景光 ×2 -->
+          <rect x="102" y="72" width="42" height="28" rx="5" fill="#e8f7fb" stroke="#5fc4dd"/>
+          <text x="123" y="90" text-anchor="middle" font-size="8.8" fill="#1f7f97">背景光1</text>
+          <rect x="336" y="72" width="42" height="28" rx="5" fill="#e8f7fb" stroke="#5fc4dd"/>
+          <text x="357" y="90" text-anchor="middle" font-size="8.8" fill="#1f7f97">背景光2</text>
+          <!-- 主光 / 辅光 / 轮廓光 -->
+          <rect x="100" y="130" width="36" height="46" rx="6" fill="#fef4e8" stroke="#f0a95c"/>
+          <text x="118" y="150" text-anchor="middle" font-size="10" fill="#a8620c">主光</text>
+          <text x="118" y="164" text-anchor="middle" font-size="9" fill="#a8620c">45°</text>
+          <rect x="344" y="140" width="40" height="46" rx="6" fill="#fef4e8" stroke="#f0a95c"/>
+          <text x="364" y="160" text-anchor="middle" font-size="10" fill="#a8620c">辅光</text>
+          <text x="364" y="174" text-anchor="middle" font-size="8.8" fill="#a8620c">30–50%</text>
+          <rect x="286" y="106" width="40" height="24" rx="5" fill="#fef4e8" stroke="#f0a95c"/>
+          <text x="306" y="122" text-anchor="middle" font-size="9.5" fill="#a8620c">轮廓光</text>
           <path d="M90 382 H150" stroke="#fbfcff" stroke-width="5"/>
           <path d="M90 382 A60 60 0 0 1 150 322" fill="none" stroke="#4a6cf7" stroke-width="1.1" stroke-dasharray="3 3"/>
           <text x="96" y="422" font-size="11" fill="#78859c">门（避开镜头轴线）</text>
@@ -627,14 +640,10 @@
           <rect x="386" y="280" width="8" height="16" fill="#e8f7fb" stroke="#5fc4dd"/>
           <text x="400" y="292" font-size="10" fill="#2c8ea3">双口网口</text>
           <text x="400" y="305" font-size="9.5" fill="#2c8ea3">一用一备</text>
-          <circle cx="180" cy="110" r="5" fill="none" stroke="#c2cffb" stroke-dasharray="2 2"/>
-          <circle cx="300" cy="110" r="5" fill="none" stroke="#c2cffb" stroke-dasharray="2 2"/>
-          <circle cx="180" cy="280" r="5" fill="none" stroke="#c2cffb" stroke-dasharray="2 2"/>
-          <circle cx="300" cy="280" r="5" fill="none" stroke="#c2cffb" stroke-dasharray="2 2"/>
           <text x="90" y="14" font-size="10.5" fill="#9aa6ba">4.0m</text>
           <text x="400" y="36" font-size="10.5" fill="#9aa6ba">5.0m</text>
         </svg>
-        <div class="figcap">图 2 · 俯视示意：背景墙—主播—相机三点一线，门与空调出风避开镜头轴线</div>
+        <div class="figcap">图 2 · 俯视示意：背景墙—主播—相机三点一线；绿幕宽 2.5m，两侧各一盏背景光打匀</div>
       </div>
     </div>
 
@@ -670,7 +679,7 @@
           </tr>
           <tr>
             <td>③ 顶面与灯具</td>
-            <td><b>直播间、拍摄间不做吊顶</b>：顶面留裸顶刷白，直接预留天花路轨安装条件；其余区域可做石膏板吊顶至 <b>2.8m</b>。筒灯 / 长条灯全部<b>无频闪</b>；主播上方<b>严禁顶光直射</b></td>
+            <td><b>直播间、拍摄间不做吊顶</b>：顶面留裸顶刷白，直接预留天花路轨安装条件；灯位附近墙面预留<b>高位插座（离地 2.2–2.5m）</b>供吊装灯具取电；其余区域可做石膏板吊顶至 <b>2.8m</b>。筒灯 / 长条灯全部<b>无频闪</b>；主播上方<b>严禁顶光直射</b></td>
             <td>画面频闪、眼袋法令纹重；后期加装路轨要拆吊顶返工</td>
           </tr>
           <tr>
@@ -680,7 +689,7 @@
           </tr>
           <tr>
             <td>⑤ 背景墙</td>
-            <td>实景墙做<b>纯色乳胶漆 + 金属收边条</b>（建议白 / 浅灰 / 品牌色），预留<b>灯带电源线</b>；绿幕间用<b>阻燃弹力无纺布 / 专业绿幕布</b>，平整、无褶皱、无反光</td>
+            <td>实景墙做<b>纯色乳胶漆 + 金属收边条</b>（建议白 / 浅灰 / 品牌色），预留<b>灯带电源线</b>；绿幕间用<b>阻燃弹力无纺布 / 专业绿幕布（宽 2.5m）</b>，平整、无褶皱、无反光</td>
             <td>背景死板没层次；绿幕反光溢色，抠像边缘发虚</td>
           </tr>
           <tr>
@@ -720,7 +729,7 @@
         <div class="rules">
           <div class="rule"><div><b>每间直播间一路独立空开</b><span class="d">一间跳闸不影响其他间直播，空开在强电箱内标注房间名。</span></div></div>
           <div class="rule"><div><b>强电箱单独预留 32A 空开给 UPS</b><span class="d">为每间直播间后续加装 UPS 预留线路与安装空间；UPS 位置建议在设备间 / 机房或直播间门后角落。</span></div></div>
-          <div class="rule"><div><b>普通五孔插座底边距地 H=300mm</b><span class="d">背景墙两侧各 1 组、灯位附近 2 组、机位 / 推流位 2 组；避免被桌板、灯架挡住。</span></div></div>
+          <div class="rule"><div><b>普通五孔 H=300mm，吊灯取电留高位插座</b><span class="d">普通五孔：背景墙两侧各 1 组、灯位附近 2 组、机位 / 推流位 2 组；另在灯位附近墙面留<b>高位插座（离地 2.2–2.5m）</b>，供吊装灯具就近取电，避免被桌板、灯架挡住。</span></div></div>
           <div class="rule"><div><b>地插落在主播台与机位下方</b><span class="d">地插盖板要与地毯 / 地板齐平，防止绊脚；位置在装修交底时用胶带放样确认。</span></div></div>
           <div class="rule"><div><b>背景墙预留灯带电源线</b><span class="d">装修时在背景墙内暗敷电源线，开关留在门外或门侧。</span></div></div>
           <div class="rule"><div><b>照明、空调、设备分回路，所有设备同一接地</b><span class="d">设备接同一个接地插排，避免不同电位差导致电流声。</span></div></div>
@@ -745,6 +754,7 @@
         <thead><tr><th style="width:16%">点位</th><th class="r" style="width:11%">小直播间 S</th><th class="r" style="width:11%">大直播间 L</th><th style="width:32%">安装高度 / 位置</th><th>用途</th></tr></thead>
         <tbody>
           <tr><td>五孔插座</td><td class="r num"><b>6 组</b></td><td class="r num"><b>10 组</b></td><td>底边 H=300mm；背景墙 2、灯位 2、机位 / 推流 2（大间各 +1–2）</td><td>相机电池 / 适配器、灯具、主机、监看电视、声卡、路由</td></tr>
+          <tr><td>高位插座（吊灯取电）</td><td class="r num"><b>2 组</b></td><td class="r num"><b>4 组</b></td><td>灯位附近墙面，离地 H=2.2–2.5m（靠近天花路轨）</td><td>吊装灯具就近取电，线缆沿顶走、不落地</td></tr>
           <tr><td>地插</td><td class="r num"><b>2 组</b></td><td class="r num"><b>3 组</b></td><td>主播台下方 1、机位下方 1（大间 + 产品台 1）</td><td>避免明线横穿画面</td></tr>
           <tr><td>双口网口（六类）</td><td class="r num"><b>2 组 / 4 口</b></td><td class="r num"><b>3 组 / 6 口</b></td><td>墙面 H=300mm 或与地插同位；每组 2 根一用一备</td><td>推流主机、备用主机 / AP / 监看</td></tr>
           <tr><td>背景墙灯带电源</td><td class="r num"><b>1 路</b></td><td class="r num"><b>1 路</b></td><td>背景墙内暗敷，开关在门侧</td><td>背景氛围光</td></tr>
@@ -754,7 +764,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">注：表中数量为<b>建议标准值</b>，实际以项目强弱电点位图为准。单间设备负载估算 2–3kW（3 台灯 + 相机 / 主机 / 电视 / 声卡 / 网络），照明与空调另计。</p>
+    <p class="note">注：表中数量为<b>建议标准值</b>，实际以项目强弱电点位图为准。单间设备负载估算 2–3kW（灯具 + 相机 / 主机 / 电视 / 声卡 / 网络），照明与空调另计。</p>
 
     <figure class="fig">
       <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
@@ -871,11 +881,13 @@
             </tbody>
           </table>
         </div>
-        <div class="rules mt">
-          <div class="rule"><div><b>有线优先，直播专网</b><span class="d">推流主机必须接网线；直播间单独 VLAN，行为管理 / 防火墙做 QoS 保障上行，下载与直播分离。</span></div></div>
-          <div class="rule"><div><b>备用链路</b><span class="d">关键场次准备 4G / 5G 聚合路由或手机热点，主链路断开 10 秒内切走。</span></div></div>
-        </div>
+        <p class="note">编码器优先选<b>硬编（NVENC / QSV）</b>，CPU 留给直播伴侣抠像与多平台推流。</p>
       </div>
+    </div>
+
+    <div class="rules grid2 mt">
+      <div class="rule"><div><b>有线优先，直播专网</b><span class="d">推流主机必须接网线；直播间单独 VLAN，行为管理 / 防火墙做 QoS 保障上行，下载与直播分离。</span></div></div>
+      <div class="rule"><div><b>备用链路</b><span class="d">关键场次准备 4G / 5G 聚合路由或手机热点，主链路断开 10 秒内切走。</span></div></div>
     </div>
   </section>
 
@@ -894,9 +906,9 @@
             <thead><tr><th style="width:13%">类别</th><th>配置</th><th style="width:31%">说明</th></tr></thead>
             <tbody>
               <tr><td>摄像</td><td>索尼 A7M4 机身 + 24-70 镜头</td><td>M 档固定参数，HDMI 纯净输出</td></tr>
-              <tr><td>灯光</td><td>爱图仕 Halo 200x ×3（主 / 辅 / 顶）+ 柔光球 / 聚光筒</td><td>色温统一 5600K，CRI≥95</td></tr>
-              <tr><td>背景</td><td>嘉视影地拉绿幕布 ×2</td><td>免安装可移动，平整无反光</td></tr>
-              <tr><td>电脑</td><td><b>推流主机</b>：酷睿 Ultra 7 / i7 HX 级处理器 · 32GB DDR5 内存 · RTX 5060 8G 独显 · 1TB NVMe SSD · 27 英寸显示器</td><td>直播伴侣 + 绿幕抠像吃内存，16GB 起步、建议 32GB；千兆网口有线推流</td></tr>
+              <tr><td>灯光</td><td>爱图仕 Halo 200x ×5（主 / 辅 / 顶 + 背景光 ×2）+ 柔光球 / 聚光筒</td><td>绿幕两侧各一盏背景光打匀；色温统一 5600K，CRI≥95</td></tr>
+              <tr><td>背景</td><td>嘉视影地拉绿幕布 ×2（宽 2.5m）</td><td>免安装可移动，平整无反光</td></tr>
+              <tr><td>电脑</td><td><b>推流主机</b>：酷睿 Ultra 7 / i7 HX 级处理器 · 32GB DDR5 内存 · RTX 5060 8G 独显 · 1TB NVMe SSD · 27 英寸显示器</td><td>直播伴侣 + 绿幕抠像吃内存，16GB 起步、建议 32GB；NVENC 硬编 + 千兆网口有线推流</td></tr>
               <tr><td>采集</td><td>美乐威 Capture HDMI 4K Plus</td><td>USB3.0+ 接口，4K 进 1080p 出</td></tr>
               <tr><td>监看</td><td>小米 REDMI A Pro 55 英寸</td><td>回显 + 提词</td></tr>
               <tr><td>收音</td><td>大疆 Mic Mini 2S 无线领夹麦</td><td>衣领正中，距嘴 10–20cm</td></tr>
@@ -933,11 +945,11 @@
 
     <div class="panel" style="margin-top:14px">
       <h3>天花路轨：把灯位一次装到位</h3>
-      <p>灯装在轨道上沿顶走，地面不立灯架、不拉明线。一般直播间 7 灯位够用；10 灯位、12 灯位是给大直播间和拍摄间预留的。</p>
+      <p>灯装在轨道上沿顶走，地面不立灯架、不拉明线。轨道按<b>三横两竖</b>搭：靠机位的前杆挂 3 灯（主 / 辅 / 轮廓），中杆是顶光，靠背景墙的后杆挂 2 灯——绿幕间打背景光，大屏或实景间当轮廓光。一般直播间 7 灯位够用；10 灯位、12 灯位是给大直播间和拍摄间预留的。</p>
 
       <div class="track-top">
         <figure class="track-fig">
-          <svg viewBox="0 0 560 388" xmlns="http://www.w3.org/2000/svg" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
+          <svg viewBox="0 0 340 356" xmlns="http://www.w3.org/2000/svg" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
             <defs>
               <radialGradient id="glow" cx="50%" cy="50%" r="50%">
                 <stop offset="0%" stop-color="#4a6cf7" stop-opacity=".18"/>
@@ -945,45 +957,63 @@
               </radialGradient>
             </defs>
             <!-- 房间 -->
-            <rect x="150" y="34" width="260" height="300" rx="6" fill="#fbfcff" stroke="#c9d5fb" stroke-width="1.6"/>
+            <rect x="40" y="24" width="260" height="300" rx="6" fill="#fbfcff" stroke="#c9d5fb" stroke-width="1.6"/>
             <!-- 背景墙 -->
-            <rect x="156" y="40" width="248" height="26" rx="4" fill="#eef2ff" stroke="#c9d5fb"/>
-            <text x="280" y="57" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">背景墙 / 绿幕</text>
-            <!-- 轨道 -->
-            <rect x="186" y="92" width="188" height="198" rx="26" fill="none" stroke="#e3eaff" stroke-width="10"/>
-            <rect x="186" y="92" width="188" height="198" rx="26" fill="none" stroke="#4a6cf7" stroke-width="2.6"/>
-            <ellipse cx="280" cy="196" rx="108" ry="108" fill="url(#glow)"/>
+            <rect x="46" y="30" width="248" height="26" rx="4" fill="#eef2ff" stroke="#c9d5fb"/>
+            <text x="170" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">背景墙 / 绿幕</text>
+            <!-- 光晕 -->
+            <ellipse cx="170" cy="182" rx="105" ry="105" fill="url(#glow)"/>
+            <!-- 轨道：三横两竖 -->
+            <g stroke="#e3eaff" stroke-width="10" stroke-linecap="round">
+              <line x1="72" y1="88" x2="268" y2="88"/>
+              <line x1="72" y1="172" x2="268" y2="172"/>
+              <line x1="72" y1="252" x2="268" y2="252"/>
+              <line x1="72" y1="88" x2="72" y2="252"/>
+              <line x1="268" y1="88" x2="268" y2="252"/>
+            </g>
+            <g stroke="#4a6cf7" stroke-width="2.6" stroke-linecap="round">
+              <line x1="72" y1="88" x2="268" y2="88"/>
+              <line x1="72" y1="172" x2="268" y2="172"/>
+              <line x1="72" y1="252" x2="268" y2="252"/>
+              <line x1="72" y1="88" x2="72" y2="252"/>
+              <line x1="268" y1="88" x2="268" y2="252"/>
+            </g>
             <!-- 主播 / 相机 -->
-            <circle cx="280" cy="196" r="22" fill="#4a6cf7"/>
-            <text x="280" y="200" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">主播</text>
-            <rect x="263" y="306" width="34" height="20" rx="4" fill="#5fc4dd"/>
-            <circle cx="280" cy="316" r="6" fill="#fff"/>
-            <text x="306" y="320" font-size="10" fill="#2c8ea3" font-weight="600">相机</text>
-            <!-- 灯位 -->
-            <circle cx="186" cy="240" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
-            <text x="172" y="244" text-anchor="end" font-size="10.5" font-weight="600" fill="#3154d6">① 主光</text>
-            <circle cx="374" cy="240" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
-            <text x="388" y="244" font-size="10.5" font-weight="600" fill="#3154d6">② 辅光</text>
-            <circle cx="232" cy="92" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
-            <text x="232" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">③ 轮廓光</text>
-            <circle cx="328" cy="92" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
-            <text x="328" y="80" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">④ 顶光</text>
-            <circle cx="218" cy="290" r="6.5" fill="#fff" stroke="#9db2ff" stroke-width="2.2"/>
-            <circle cx="342" cy="290" r="6.5" fill="#fff" stroke="#9db2ff" stroke-width="2.2"/>
-            <circle cx="186" cy="158" r="6.5" fill="#fff" stroke="#9db2ff" stroke-width="2.2"/>
-            <text x="280" y="272" text-anchor="middle" font-size="9.5" fill="#8b98ad">⑤⑥⑦ 备用灯位</text>
+            <circle cx="170" cy="196" r="21" fill="#4a6cf7"/>
+            <text x="170" y="200" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">主播</text>
+            <rect x="153" y="300" width="34" height="20" rx="4" fill="#5fc4dd"/>
+            <circle cx="170" cy="310" r="6" fill="#fff"/>
+            <text x="195" y="314" font-size="10" fill="#2c8ea3" font-weight="600">相机</text>
+            <!-- 后杆：背景光 / 轮廓光 -->
+            <circle cx="112" cy="88" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="112" y="74" text-anchor="middle" font-size="10" font-weight="600" fill="#3154d6">⑤ 背景光</text>
+            <circle cx="228" cy="88" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="228" y="74" text-anchor="middle" font-size="10" font-weight="600" fill="#3154d6">⑥ 背景光</text>
+            <text x="170" y="107" text-anchor="middle" font-size="8.3" fill="#8b98ad">绿幕用背景光；大屏 / 实景改轮廓光</text>
+            <!-- 中杆：顶光 -->
+            <circle cx="170" cy="172" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="158" y="162" text-anchor="end" font-size="10.5" font-weight="600" fill="#3154d6">④ 顶光</text>
+            <circle cx="228" cy="172" r="6" fill="#fff" stroke="#9db2ff" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>
+            <text x="228" y="162" text-anchor="middle" font-size="9" fill="#8b98ad">⑦ 备用</text>
+            <!-- 前杆：主光 / 辅光 / 轮廓光 -->
+            <circle cx="100" cy="252" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="100" y="240" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">① 主光</text>
+            <circle cx="170" cy="252" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="170" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">③ 轮廓光</text>
+            <circle cx="240" cy="252" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="240" y="240" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">② 辅光</text>
             <!-- 图例 -->
-            <circle cx="176" cy="368" r="5" fill="#fff" stroke="#4a6cf7" stroke-width="2.2"/>
-            <text x="188" y="372" font-size="10" fill="#78859c">灯位：沿轨道滑动、转向到位</text>
-            <rect x="360" y="364" width="18" height="7" rx="3.5" fill="#4a6cf7" opacity=".85"/>
-            <text x="384" y="372" font-size="10" fill="#78859c">轨道：沿顶走，地面不留灯架</text>
+            <circle cx="46" cy="340" r="5" fill="#fff" stroke="#4a6cf7" stroke-width="2.2"/>
+            <text x="58" y="344" font-size="9.5" fill="#78859c">灯位：沿轨滑动转向</text>
+            <rect x="172" y="336" width="16" height="7" rx="3.5" fill="#4a6cf7" opacity=".85"/>
+            <text x="194" y="344" font-size="9.5" fill="#78859c">轨道：三横两竖</text>
           </svg>
-          <div class="figcap">图 4 · 天花路轨俯视示意：7 灯位环形轨道，灯沿轨滑动到位</div>
+          <div class="figcap">图 4 · 天花路轨「三横两竖」俯视示意：前杆 3 灯 + 中杆顶光 + 后杆 2 灯（背景光 / 轮廓光）</div>
         </figure>
         <div class="track-slots">
           <div class="slot rec">
             <div class="slot-n"><b>7</b><em>灯位</em></div>
-            <div class="slot-tx"><b>标准直播间（小绿幕）</b><span>主 / 辅 / 轮廓 + 备用灯位，一个标准间够用</span></div>
+            <div class="slot-tx"><b>标准直播间（小绿幕）</b><span>前杆 3 灯 + 顶光 + 后杆 2 灯，一个标准间够用</span></div>
           </div>
           <div class="slot">
             <div class="slot-n"><b>10</b><em>灯位</em></div>
@@ -1006,29 +1036,34 @@
       </div>
 
       <div class="callout warn" style="margin:14px 0 0">
-        <div class="callout-title">装修阶段先谈定：直播间、拍摄间不做吊顶</div>
-        <p>这件事要在<b>场地装修前就跟装修方沟通确定</b>：直播间和拍摄间的顶面保持<b>裸顶</b>（顶面刷白 / 简单处理即可），强弱电管线沿顶走，把天花路轨的安装条件一次留好。这样后期装路轨直接挂在结构顶上，<b>不用拆吊顶、不用二次开孔</b>，也避免吊顶承重不够挂不住轨道；其他区域照常做吊顶即可。</p>
+        <div class="callout-title">装修交底先谈定：顶面留裸顶 + 墙面留高位插座</div>
+        <p>这两件事要在<b>场地装修前就跟装修方沟通确定</b>，一次留好，后期装天花路轨不用拆改：</p>
+        <ol class="pts">
+          <li><b>顶面不做吊顶</b>：直播间、拍摄间保持<b>裸顶</b>（顶面刷白 / 简单处理即可），其他区域照常做吊顶。路轨直接挂在结构顶上，<b>不用拆吊顶、不用二次开孔</b>，也避免吊顶承重不够挂不住轨道。</li>
+          <li><b>墙面预留离地高位插座</b>：在灯位附近、靠近轨道的墙面预留<b>高位五孔插座（离地约 2.2–2.5m）</b>，供吊装灯具就近取电；电源线沿顶面走，不落地、不拉明线，后期加灯或调灯位不用再从地面引线。</li>
+          <li><b>强弱电管线沿顶走</b>：电源线、网线、HDMI 一次沿顶面线槽敷设到位，直播间里「只见面板、不见线」。</li>
+        </ol>
       </div>
     </div>
 
-    <h3 class="sub-h">灯光 · 相机 · 声音 · 电脑 关键参数</h3>
+    <h3 class="sub-h">灯光 · 相机 · 声音 关键参数</h3>
     <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th style="width:12%">模块</th><th>标准值</th><th style="width:26%">要点</th></tr></thead>
         <tbody>
-          <tr><td rowspan="3">三灯布光</td><td>主光：侧前方 45°、高度 1.8–2.2m、俯角 30°、柔光箱、亮度 70%</td><td>保证面部立体、眼神光</td></tr>
+          <tr><td rowspan="4">布光</td><td>主光：侧前方 45°、高度 1.8–2.2m、俯角 30°、柔光箱、亮度 70%</td><td>保证面部立体、眼神光</td></tr>
           <tr><td>辅光：主光反方向、与主光同高、亮度为主光的 30%–50%</td><td>消除面部阴影；主光:辅光 ≈ 2:1</td></tr>
           <tr><td>轮廓光：主播后侧方、高度 2.5–3m、俯角 45°、带格栅、亮度为主光 1.5 倍</td><td>勾勒轮廓，禁止直射镜头；主光:轮廓 ≈ 1:1.5</td></tr>
+          <tr><td>背景光 ×2：绿幕两侧、距绿幕 1–1.5m，两盏分别打亮绿幕</td><td>绿幕均匀受光，明暗差 ≤10%</td></tr>
           <tr><td>灯具指标</td><td>CRI≥95、TLCI≥90、光通量 ≥3000lm、色温 2700–6500K 可调、无频闪、多灯同步</td><td>严禁顶光直射、底光打脸、混用色温</td></tr>
           <tr><td>分场景色温</td><td>美妆 5600K · 食品 4500K · 服装 5000K · 3C 数码 5600K</td><td>同一房间所有灯必须同色温</td></tr>
           <tr><td>相机参数</td><td>M 手动档；快门 1/60s（30fps）或 1/120s（60fps）；光圈 F4–F5.6；ISO 100–400，最高 ≤1600；白卡自定义白平衡；人脸 / 人眼追焦</td><td>曝光优先：先补光 → 再开光圈 → 最后升 ISO</td></tr>
-          <tr><td>景深与距离</td><td>主播距镜头 2m、距背景 ≥1.5m（绿幕 ≥2m）；50mm 镜头 F4；绿幕单独打匀光，明暗差 ≤10%</td><td>主播全程清晰、背景柔和虚化</td></tr>
-          <tr><td>声音</td><td>领夹麦心型指向、衣领正中距嘴 10–20cm；声卡 48kHz、信噪比 ≥80dB、支持 48V；电平峰值 −12～−6dB，严禁超 0dB</td><td>混响时间 0.3–0.5s；先物理降噪（地毯 / 窗帘 / 吸音板），再硬件，最后软件（≤ −20dB）</td></tr>
-          <tr><td>线材与接口</td><td>HDMI 2.0 及以上带屏蔽 ≤5m（超 5m 用光纤 HDMI）；采集卡插 USB3.0+；卡农线双层屏蔽；与强电间距 ≥30cm</td><td>所有设备同一接地插排</td></tr>
-          <tr><td>推流电脑</td><td>CPU 8 核 16 线程及以上（酷睿 Ultra 7 / i7 HX 级）；内存 <b>32GB DDR5</b>（16GB 仅够单平台）；显卡 RTX 4060 / 5060 级 8GB 独显（NVENC 硬编 + 实时抠像）；1TB NVMe SSD；千兆网口；≥4 个 USB 3.0；Windows 11 64 位；双屏输出（主屏 + 回显 / 提词）</td><td>直播伴侣 + 绿幕抠像常驻内存 8–12GB，多平台同时推流或 4K 采集直接上 32GB；主机必须接网线</td></tr>
+          <tr><td>景深与距离</td><td>主播距镜头 2m、距背景 ≥1.5m（绿幕 ≥2m）；50mm 镜头 F4</td><td>主播全程清晰、背景柔和虚化</td></tr>
+          <tr><td>声音</td><td>声卡 48kHz、信噪比 ≥80dB、支持 48V；电平峰值 −12～−6dB，严禁超 0dB</td><td>混响时间 0.3–0.5s；先物理降噪（地毯 / 窗帘 / 吸音板），再硬件，最后软件（≤ −20dB）</td></tr>
         </tbody>
       </table>
     </div>
+    <p class="note">推流电脑配置与要点见上方 S 标准套；线材、接口与采集卡要求见设备标准表与 04 强弱电。</p>
     <div class="callout">
       <div class="callout-title">冗余备份</div>
       <p>专业直播必须准备备用相机、备用麦克风、备用采集卡、备用线材，直播前测试备用设备，保证 <b>10 秒内可切换</b>。关键场次建议再配一台备用推流电脑。</p>
@@ -1062,7 +1097,7 @@
         <div class="check">
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>独立空开</b>：每间一路，箱内标注房间名</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>UPS 预留</b>：强电箱 32A 空开 + 线路 + 安装位</span></label>
-          <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>五孔 / 地插</b>：数量、高度（H300）与图纸一致，通电正常</span></label>
+          <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>五孔 / 高位 / 地插</b>：H300 与高位 H2.2m 位置、数量与图纸一致，通电正常</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>网口</b>：每间 2 组 / 4 口，一用一备，测线仪 8 芯全通</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>强弱电分离</b>：分管分槽，平行间距 ≥30cm</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>接地</b>：设备同一接地插排，无电流声</span></label>
@@ -1077,7 +1112,7 @@
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>对焦</b>：人脸 / 人眼追焦，响应 ≤0.1s</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>白平衡</b>：白卡校准；全场灯同色温</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>曝光</b>：直方图峰值居中，不过曝不欠曝</span></label>
-          <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>灯光</b>：主 / 辅 / 轮廓三灯到位，无频闪、无眩光</span></label>
+          <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>灯光</b>：主 / 辅 / 轮廓 + 背景光到位，无频闪、无眩光</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>声音</b>：无底噪、无电流声；峰值 −12～−6dB</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>推流</b>：1080p30 · 4–6Mbps · CBR · 关键帧 2s</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>模拟推流</b>：另一台设备看画面、听声音、切场景</span></label>
