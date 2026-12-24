@@ -195,6 +195,15 @@
   .callout .pts li:before{content:counter(pt);position:absolute;left:0;top:1px;width:20px;height:20px;border-radius:7px;
     background:#fff3e5;border:1px solid #f6dcb8;color:#b5701c;font-size:10px;font-weight:700;display:grid;place-items:center}
   .callout .pts b{color:var(--ink);font-weight:600}
+  .callout.formula{position:relative;overflow:hidden;padding:15px 17px 14px 20px;border-color:#c7d5ff;
+    background:linear-gradient(135deg,#e9efff 0%,#f3f7ff 52%,#eef6ff 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 10px 22px -18px rgba(74,108,247,.55)}
+  .callout.formula:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;
+    background:linear-gradient(180deg,#4a6cf7,#54bcd6)}
+  .callout.formula .callout-title{color:#3c5be8}
+  .callout.formula .f-eq{font-size:17px;font-weight:700;color:#14255c;letter-spacing:-.01em;line-height:1.45;margin:2px 0 6px}
+  .callout.formula .f-eq b{color:#3c5be8;font-weight:800}
+  .callout.formula p{font-size:11.5px;color:#5b6a86;line-height:1.7}
   /* ---------- 天花路轨 ---------- */
   .track-top{display:grid;grid-template-columns:.88fr 1.12fr;gap:14px;align-items:stretch;margin:14px 0}
   .track-fig{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;
@@ -455,7 +464,7 @@
         <ul>
           <li>相机 + 灯光 + 电脑 + 绿幕 + 采集卡 + 监看 + 领夹麦</li>
           <li>灯具 CRI≥95、同色温；相机 M 档固定参数</li>
-          <li>大直播间双机位约 10.7 万；LED 大屏选装，含配套第二台电脑约 21.8 万</li>
+          <li>大直播间双机位约 10.7 万；LED 大屏选装另计（暂估约 21.8 万，含配套电脑）</li>
         </ul>
         <span class="ov-go">查看设备标准 →</span>
       </a>
@@ -554,7 +563,7 @@
             <td>L · 大直播间<small><span class="tag cyan">主力场</span></small></td>
             <td><b>≈ 50㎡</b><small>约 8.0 × 6.2m</small></td>
             <td>大场直播、双机位（全景 + 特写）、LED 大屏</td>
-            <td class="r num"><b>约 10.7 万</b><small>LED 大屏选装，含大屏与配套第二台电脑约 21.8 万</small></td>
+            <td class="r num"><b>约 10.7 万</b><small>LED 大屏选装另计：大屏 + 配套电脑暂估约 21.8 万</small></td>
           </tr>
           <tr>
             <td>M · 短视频拍摄间</td>
@@ -849,9 +858,10 @@
     <div class="grid2">
       <div class="panel">
         <h3>带宽公式与配置</h3>
-        <div class="callout">
+        <div class="callout formula">
           <div class="callout-title">核心公式</div>
-          <p><b>稳定上行 ≥ 推流码率 × 1.5</b>（预留 50% 冗余）。直播伴侣里设 8000 kbps（8Mbps），上行至少要 12Mbps。</p>
+          <div class="f-eq">稳定上行 ≥ 推流码率 × <b>1.5</b></div>
+          <p>预留 50% 冗余。直播伴侣里设 8000 kbps（8Mbps），上行至少要 12Mbps。</p>
         </div>
         <div class="tbl-wrap">
           <table class="tbl">
@@ -919,7 +929,7 @@
       </div>
       <div class="panel">
         <h3>L · 大直播间 标准套（与小间的差异配置）</h3>
-        <p class="panel-sub">参考造价约 106,600 元 / 套（含税 · 双机位，不含 LED 大屏）</p>
+        <p class="panel-sub">参考造价约 106,600 元 / 套（含税 · 双机位；不含选装 LED 大屏及配套电脑）</p>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th style="width:14%">类别</th><th>配置（与小间的差异）</th><th style="width:30%">说明</th></tr></thead>
@@ -933,19 +943,19 @@
           </table>
         </div>
         <div class="opt-box">
-          <div class="opt-head"><span class="tag amber">选装</span><b>LED 大屏（含配套第二台电脑）</b><span class="opt-price">含大屏整套约 218,200 元 / 套</span></div>
+          <div class="opt-head"><span class="tag amber">选装</span><b>LED 大屏（含配套第二台电脑）</b><span class="opt-price">暂估价约 218,200 元 / 套</span></div>
           <div class="opt-specs">
             <span>LED 室内全彩 P2.5</span><span>约 4.0 × 2.0m · 1600 × 800px</span><span>亮度 800–1200cd/㎡</span>
             <span>刷新 ≥3840Hz</span><span>色温 5600K</span><span>视频处理器 + 独立播放电脑</span>
           </div>
-          <p class="opt-note">独立回路供电；大屏亮度与灯光匹配，避免屏比人还亮。第二台电脑只服务大屏，不承担推流；不选装时按上方标准套落地即可。</p>
+          <p class="opt-note">独立回路供电；大屏亮度与灯光匹配，避免屏比人还亮。第二台电脑只服务大屏，不承担推流。该价格为选装项暂估价，<b>不计入直播间设备造价</b>；不选装时按上方标准套落地即可。</p>
         </div>
       </div>
     </div>
 
     <div class="panel" style="margin-top:14px">
       <h3>天花路轨：把灯位一次装到位</h3>
-      <p>灯装在轨道上沿顶走，地面不立灯架、不拉明线。轨道按<b>三横两竖</b>搭：靠机位的前杆挂 3 灯（主 / 辅 / 轮廓），中杆是顶光，靠背景墙的后杆挂 2 灯——绿幕间打背景光，大屏或实景间当轮廓光。一般直播间 7 灯位够用；10 灯位、12 灯位是给大直播间和拍摄间预留的。</p>
+      <p>灯装在轨道上沿顶走，地面不立灯架、不拉明线。轨道按<b>三横两竖</b>搭：靠机位的前杆挂 3 灯（主 / 辅 / 底子光），中杆是顶光，靠背景墙的后杆挂 2 灯——绿幕间打背景光，大屏或实景间当轮廓光。一般直播间 7 灯位够用；10 灯位、12 灯位是给大直播间和拍摄间预留的。</p>
 
       <div class="track-top">
         <figure class="track-fig">
@@ -962,25 +972,25 @@
             <rect x="46" y="30" width="248" height="26" rx="4" fill="#eef2ff" stroke="#c9d5fb"/>
             <text x="170" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">背景墙 / 绿幕</text>
             <!-- 光晕 -->
-            <ellipse cx="170" cy="182" rx="105" ry="105" fill="url(#glow)"/>
+            <ellipse cx="170" cy="168" rx="105" ry="105" fill="url(#glow)"/>
             <!-- 轨道：三横两竖 -->
             <g stroke="#e3eaff" stroke-width="10" stroke-linecap="round">
               <line x1="72" y1="88" x2="268" y2="88"/>
-              <line x1="72" y1="172" x2="268" y2="172"/>
+              <line x1="72" y1="140" x2="268" y2="140"/>
               <line x1="72" y1="252" x2="268" y2="252"/>
               <line x1="72" y1="88" x2="72" y2="252"/>
               <line x1="268" y1="88" x2="268" y2="252"/>
             </g>
             <g stroke="#4a6cf7" stroke-width="2.6" stroke-linecap="round">
               <line x1="72" y1="88" x2="268" y2="88"/>
-              <line x1="72" y1="172" x2="268" y2="172"/>
+              <line x1="72" y1="140" x2="268" y2="140"/>
               <line x1="72" y1="252" x2="268" y2="252"/>
               <line x1="72" y1="88" x2="72" y2="252"/>
               <line x1="268" y1="88" x2="268" y2="252"/>
             </g>
             <!-- 主播 / 相机 -->
-            <circle cx="170" cy="196" r="21" fill="#4a6cf7"/>
-            <text x="170" y="200" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">主播</text>
+            <circle cx="170" cy="176" r="21" fill="#4a6cf7"/>
+            <text x="170" y="180" text-anchor="middle" font-size="11" fill="#fff" font-weight="600">主播</text>
             <rect x="153" y="300" width="34" height="20" rx="4" fill="#5fc4dd"/>
             <circle cx="170" cy="310" r="6" fill="#fff"/>
             <text x="195" y="314" font-size="10" fill="#2c8ea3" font-weight="600">相机</text>
@@ -991,15 +1001,15 @@
             <text x="228" y="74" text-anchor="middle" font-size="10" font-weight="600" fill="#3154d6">⑥ 背景光</text>
             <text x="170" y="107" text-anchor="middle" font-size="8.3" fill="#8b98ad">绿幕用背景光；大屏 / 实景改轮廓光</text>
             <!-- 中杆：顶光 -->
-            <circle cx="170" cy="172" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
-            <text x="158" y="162" text-anchor="end" font-size="10.5" font-weight="600" fill="#3154d6">④ 顶光</text>
-            <circle cx="228" cy="172" r="6" fill="#fff" stroke="#9db2ff" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>
-            <text x="228" y="162" text-anchor="middle" font-size="9" fill="#8b98ad">⑦ 备用</text>
+            <circle cx="170" cy="140" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
+            <text x="158" y="130" text-anchor="end" font-size="10.5" font-weight="600" fill="#3154d6">④ 顶光</text>
+            <circle cx="228" cy="140" r="6" fill="#fff" stroke="#9db2ff" stroke-width="2.2" stroke-dasharray="2.5 2.5"/>
+            <text x="228" y="130" text-anchor="middle" font-size="9" fill="#8b98ad">⑦ 备用</text>
             <!-- 前杆：主光 / 辅光 / 轮廓光 -->
             <circle cx="100" cy="252" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
             <text x="100" y="240" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">① 主光</text>
             <circle cx="170" cy="252" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
-            <text x="170" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">③ 轮廓光</text>
+            <text x="170" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">③ 底子光</text>
             <circle cx="240" cy="252" r="7" fill="#fff" stroke="#4a6cf7" stroke-width="2.4"/>
             <text x="240" y="240" text-anchor="middle" font-size="10.5" font-weight="600" fill="#3154d6">② 辅光</text>
             <!-- 图例 -->
