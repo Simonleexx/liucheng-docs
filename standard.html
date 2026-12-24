@@ -181,6 +181,7 @@
     background:#edf1ff;color:var(--brand);display:grid;place-items:center;font-size:10px;font-weight:700;margin-top:1px}
   .rule b{display:block;font-size:12px;color:var(--ink);font-weight:600;line-height:1.5}
   .rule span.d{display:block;font-size:11px;color:var(--muted);line-height:1.65;margin-top:1px}
+  .rule span.d b{display:inline;font-size:inherit;font-weight:600;color:var(--ink2)}
 
   /* ---------- 提示框 ---------- */
   .callout{border:1px solid #e5eaff;background:linear-gradient(180deg,#f8faff,#fbfcff);
@@ -440,11 +441,11 @@
       </a>
       <a class="ov-card" href="#power">
         <div class="ov-top"><span class="ov-no">04</span><h3>强弱电</h3><span class="ov-tag">线怎么走 · 点位留多少</span></div>
-        <p class="ov-main">每间独立空开，强弱电分槽，点位按标准预留。</p>
+        <p class="ov-main">用电容量按额定功率预留，每间独立空开，强弱电分槽。</p>
         <ul>
           <li>小间：五孔 6 组 · 高位插座 2 组 · 地插 2 组 · 双口网口 2 组 / 4 口</li>
-          <li>每间独立空开；强电箱另预留 32A 空开给 UPS</li>
-          <li>强弱电平行间距 ≥30cm，所有设备同一接地</li>
+          <li>额定功率：小间 ≥5kW、大间 15kW（含 LED 10kW）；每间独立空开</li>
+          <li>强弱电平行间距 ≥30cm，所有设备同一接地；另留 32A 给 UPS</li>
         </ul>
         <span class="ov-go">查看强弱电标准 →</span>
       </a>
@@ -464,7 +465,7 @@
         <ul>
           <li>相机 + 灯光 + 电脑 + 绿幕 + 采集卡 + 监看 + 领夹麦</li>
           <li>灯具 CRI≥95、同色温；相机 M 档固定参数</li>
-          <li>大直播间双机位约 10.7 万；LED 大屏选装另计（暂估约 21.8 万，含配套电脑）</li>
+          <li>大直播间双机位约 10.7 万；LED 大屏选装另计（暂估约 10 万，含配套电脑，房间功率 15kW）</li>
         </ul>
         <span class="ov-go">查看设备标准 →</span>
       </a>
@@ -563,7 +564,7 @@
             <td>L · 大直播间<small><span class="tag cyan">主力场</span></small></td>
             <td><b>≈ 50㎡</b><small>约 8.0 × 6.2m</small></td>
             <td>大场直播、双机位（全景 + 特写）、LED 大屏</td>
-            <td class="r num"><b>约 10.7 万</b><small>LED 大屏选装另计：大屏 + 配套电脑暂估约 21.8 万</small></td>
+            <td class="r num"><b>约 10.7 万</b><small>LED 大屏选装另计：大屏 + 配套电脑暂估约 10 万（房间功率 15kW）</small></td>
           </tr>
           <tr>
             <td>M · 短视频拍摄间</td>
@@ -713,8 +714,8 @@
           </tr>
           <tr>
             <td>⑧ 强弱电箱</td>
-            <td>新增强弱电箱；直播间<b>单独空开</b>；强电箱除其余空开外<b>单独预留 32A 空开</b>，为每间直播间后续加装 UPS 预留线路与安装空间</td>
-            <td>后期加 UPS 要砸墙重新布线；跳闸一片黑</td>
+            <td>新增强弱电箱；用电容量按额定功率预留（小间 <b>≥5kW</b>、大间 <b>15kW</b> 含 LED 大屏 10kW）；直播间<b>单独空开</b>；强电箱除其余空开外<b>单独预留 32A 空开</b>，为每间直播间后续加装 UPS 预留线路与安装空间</td>
+            <td>容量不够只能拉临时线；后期加 UPS 要砸墙重新布线；跳闸一片黑</td>
           </tr>
         </tbody>
       </table>
@@ -730,12 +731,13 @@
   <section id="power">
     <div class="sec-head"><span class="no">04</span><h2>强弱电与走线：线怎么走、插孔留多少</h2><div class="hrule"></div>
       <span class="h-note">施工队最需要的一章 · 建议直接打印交底</span></div>
-    <p class="lead">强电 6 条、弱电 6 条、一张按间点位表、一张走线示意。强弱电分开敷设、每间独立回路，所有设备同一接地 —— 这三件事做到了，直播时的电流声、跳闸、明线问题基本不会出现。</p>
+    <p class="lead">强电 7 条、弱电 6 条、一张按间点位表、一张走线示意。强弱电分开敷设、每间独立回路，所有设备同一接地 —— 这三件事做到了，直播时的电流声、跳闸、明线问题基本不会出现。</p>
 
     <div class="grid2">
       <div class="panel">
-        <h3>强电 · 6 条硬规则</h3>
+        <h3>强电 · 7 条硬规则</h3>
         <div class="rules">
+          <div class="rule"><div><b>用电容量提前报：小间 ≥5kW，大间 15kW</b><span class="d">小绿幕直播间额定功率 <b>≥5kW</b>；装 LED 大屏的房间额定功率 <b>15kW</b>（大屏约占 10kW）。装修前就跟装修方、物业报上去，进线与强电箱按此预留，后期再加很被动。</span></div></div>
           <div class="rule"><div><b>每间直播间一路独立空开</b><span class="d">一间跳闸不影响其他间直播，空开在强电箱内标注房间名。</span></div></div>
           <div class="rule"><div><b>强电箱单独预留 32A 空开给 UPS</b><span class="d">为每间直播间后续加装 UPS 预留线路与安装空间；UPS 位置建议在设备间 / 机房或直播间门后角落。</span></div></div>
           <div class="rule"><div><b>普通五孔 H=300mm，吊灯取电留高位插座</b><span class="d">普通五孔：背景墙两侧各 1 组、灯位附近 2 组、机位 / 推流位 2 组；另在灯位附近墙面留<b>高位插座（离地 2.2–2.5m）</b>，供吊装灯具就近取电，避免被桌板、灯架挡住。</span></div></div>
@@ -762,6 +764,7 @@
       <table class="tbl">
         <thead><tr><th style="width:16%">点位</th><th class="r" style="width:11%">小直播间 S</th><th class="r" style="width:11%">大直播间 L</th><th style="width:32%">安装高度 / 位置</th><th>用途</th></tr></thead>
         <tbody>
+          <tr><td><b>额定用电容量</b></td><td class="r num"><b>≥5kW</b></td><td class="r num"><b>15kW<small>含 LED 10kW</small></b></td><td>装修前向装修方 / 物业申报，按此预留进线与强电箱容量</td><td>灯具、主机、监看、大屏等同时用电的上限</td></tr>
           <tr><td>五孔插座</td><td class="r num"><b>6 组</b></td><td class="r num"><b>10 组</b></td><td>底边 H=300mm；背景墙 2、灯位 2、机位 / 推流 2（大间各 +1–2）</td><td>相机电池 / 适配器、灯具、主机、监看电视、声卡、路由</td></tr>
           <tr><td>高位插座（吊灯取电）</td><td class="r num"><b>2 组</b></td><td class="r num"><b>4 组</b></td><td>灯位附近墙面，离地 H=2.2–2.5m（靠近天花路轨）</td><td>吊装灯具就近取电，线缆沿顶走、不落地</td></tr>
           <tr><td>地插</td><td class="r num"><b>2 组</b></td><td class="r num"><b>3 组</b></td><td>主播台下方 1、机位下方 1（大间 + 产品台 1）</td><td>避免明线横穿画面</td></tr>
@@ -773,7 +776,7 @@
         </tbody>
       </table>
     </div>
-    <p class="note">注：表中数量为<b>建议标准值</b>，实际以项目强弱电点位图为准。单间设备负载估算 2–3kW（灯具 + 相机 / 主机 / 电视 / 声卡 / 网络），照明与空调另计。</p>
+    <p class="note">注：表中数量为<b>建议标准值</b>，实际以项目强弱电点位图为准。用电按<b>额定功率</b>预留：小绿幕直播间 ≥5kW；装 LED 大屏的大直播间 15kW（含大屏约 10kW）；照明、空调另计。</p>
 
     <figure class="fig">
       <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, PingFang SC, Microsoft YaHei, sans-serif">
@@ -929,7 +932,7 @@
       </div>
       <div class="panel">
         <h3>L · 大直播间 标准套（与小间的差异配置）</h3>
-        <p class="panel-sub">参考造价约 106,600 元 / 套（含税 · 双机位；不含选装 LED 大屏及配套电脑）</p>
+        <p class="panel-sub">参考造价约 106,600 元 / 套（含税 · 双机位；不含选装 LED 大屏及配套电脑，暂估约 10 万）</p>
         <div class="tbl-wrap">
           <table class="tbl">
             <thead><tr><th style="width:14%">类别</th><th>配置（与小间的差异）</th><th style="width:30%">说明</th></tr></thead>
@@ -943,12 +946,12 @@
           </table>
         </div>
         <div class="opt-box">
-          <div class="opt-head"><span class="tag amber">选装</span><b>LED 大屏（含配套第二台电脑）</b><span class="opt-price">暂估价约 218,200 元 / 套</span></div>
+          <div class="opt-head"><span class="tag amber">选装</span><b>LED 大屏（含配套第二台电脑）</b><span class="opt-price">暂估价约 10 万元 / 套</span></div>
           <div class="opt-specs">
-            <span>LED 室内全彩 P2.5</span><span>约 4.0 × 2.0m · 1600 × 800px</span><span>亮度 800–1200cd/㎡</span>
+            <span>LED 室内全彩 P1.8</span><span>3.0m 宽 × 3.5m 高（按模组取整）</span><span>亮度 800–1200cd/㎡</span>
             <span>刷新 ≥3840Hz</span><span>色温 5600K</span><span>视频处理器 + 独立播放电脑</span>
           </div>
-          <p class="opt-note">独立回路供电；大屏亮度与灯光匹配，避免屏比人还亮。第二台电脑只服务大屏，不承担推流。该价格为选装项暂估价，<b>不计入直播间设备造价</b>；不选装时按上方标准套落地即可。</p>
+          <p class="opt-note">独立回路供电，<b>房间额定功率需增至 15kW</b>（大屏约占 10kW）；大屏亮度与灯光匹配，避免屏比人还亮。第二台电脑只服务大屏，不承担推流。该价格为选装项暂估价，<b>不计入直播间设备造价</b>；不选装时按上方标准套落地即可。</p>
         </div>
       </div>
     </div>
@@ -1046,12 +1049,13 @@
       </div>
 
       <div class="callout warn" style="margin:14px 0 0">
-        <div class="callout-title">装修交底先谈定：顶面留裸顶 + 墙面留高位插座</div>
-        <p>这两件事要在<b>场地装修前就跟装修方沟通确定</b>，一次留好，后期装天花路轨不用拆改：</p>
+        <div class="callout-title">装修交底先谈定：顶面留裸顶 + 高位插座 + 用电容量</div>
+        <p>这几件事要在<b>场地装修前就跟装修方、物业沟通确定</b>，一次留好，后期不用拆改、不用增容：</p>
         <ol class="pts">
           <li><b>顶面不做吊顶</b>：直播间、拍摄间保持<b>裸顶</b>（顶面刷白 / 简单处理即可），其他区域照常做吊顶。路轨直接挂在结构顶上，<b>不用拆吊顶、不用二次开孔</b>，也避免吊顶承重不够挂不住轨道。</li>
           <li><b>墙面预留离地高位插座</b>：在灯位附近、靠近轨道的墙面预留<b>高位五孔插座（离地约 2.2–2.5m）</b>，供吊装灯具就近取电；电源线沿顶面走，不落地、不拉明线，后期加灯或调灯位不用再从地面引线。</li>
           <li><b>强弱电管线沿顶走</b>：电源线、网线、HDMI 一次沿顶面线槽敷设到位，直播间里「只见面板、不见线」。</li>
+          <li><b>用电容量一次报足</b>：小绿幕直播间额定功率 <b>≥5kW</b>；装 LED 大屏的房间 <b>15kW</b>（大屏约 10kW）。装修前就报给装修方和物业，进线、强电箱按此预留。</li>
         </ol>
       </div>
     </div>
@@ -1105,7 +1109,7 @@
       <div class="panel">
         <div class="chk-title">强弱电与网络<span>8 项</span></div>
         <div class="check">
-          <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>独立空开</b>：每间一路，箱内标注房间名</span></label>
+          <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>独立空开</b>：每间一路、箱内标注房间名；容量按额定功率（小 ≥5kW / 大 15kW）预留</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>UPS 预留</b>：强电箱 32A 空开 + 线路 + 安装位</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>五孔 / 高位 / 地插</b>：H300 与高位 H2.2m 位置、数量与图纸一致，通电正常</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>网口</b>：每间 2 组 / 4 口，一用一备，测线仪 8 芯全通</span></label>
