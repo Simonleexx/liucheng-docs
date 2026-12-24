@@ -190,6 +190,9 @@
   .callout b{color:var(--ink);font-weight:600}
   .callout.warn{border-color:#f6e2c4;background:linear-gradient(180deg,#fffaf2,#fffdf9)}
   .callout.warn .callout-title{color:#b5701c}
+  ul.adv{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:30px;row-gap:9px}
+  ul.adv li{position:relative;padding-left:14px;font-size:12px;line-height:1.75;color:var(--ink2)}
+  ul.adv li:before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--brand)}
 
   /* ---------- 图 ---------- */
   .fig{margin:16px 0 0;background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px 12px}
@@ -205,6 +208,17 @@
   .chk-title span{margin-left:auto;font-size:10px;font-weight:500;color:#9aa6ba;letter-spacing:0}
   .check{display:grid;gap:7px}
   .chk{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:var(--ink2);line-height:1.6;cursor:pointer}
+  .chk-grid{gap:16px}
+  .chk-grid .panel{padding:20px 22px 16px}
+  .chk-grid .chk-title{font-size:12.5px;margin:0 0 12px}
+  .chk-grid .chk-title span{font-size:11px}
+  .chk-grid .check{gap:0}
+  .chk-grid .chk{font-size:12.5px;line-height:1.7;gap:10px;padding:10px 0;border-top:1px solid #eef1f7}
+  .chk-grid .chk:first-child{border-top:0;padding-top:2px}
+  .chk-grid .chk .box{width:16px;height:16px;margin-top:2px}
+  .chk-grid .check.two{grid-template-columns:1fr 1fr;grid-auto-flow:column;grid-template-rows:repeat(5,auto);column-gap:40px}
+  .chk-grid .check.two .chk:nth-child(6){border-top:0;padding-top:2px}
+  .chk-grid .check.two .chk:nth-child(1){border-top:0;padding-top:2px}
   .chk input{position:absolute;opacity:0;pointer-events:none}
   .chk .box{flex:0 0 auto;width:15px;height:15px;border:1.5px solid #c8d2e6;border-radius:4px;background:#fff;
     margin-top:2px;position:relative;transition:.15s}
@@ -227,7 +241,10 @@
     .kpis{margin-top:-30px}
     section{padding:26px 24px 28px}
     .ov-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .grid3{grid-template-columns:1fr}
+    .chk-grid{grid-template-columns:1fr}
+    .chk-grid .check.two{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
+    .chk-grid .check.two .chk:nth-child(6){border-top:1px solid #eef1f7;padding-top:10px}
+    ul.adv{grid-template-columns:1fr}
   }
   @media(max-width:900px){
     .wrap{padding:0 18px 64px}
@@ -340,7 +357,7 @@
     <div class="kpi"><div class="kpi-l">交付验收</div><div class="kpi-v">28 项</div>
       <div class="kpi-s">装修 10 项 · 强弱电 8 项 · 开播前 10 项</div></div>
     <div class="kpi"><div class="kpi-l">单间标准配置</div><div class="kpi-v">6.4 万</div>
-      <div class="kpi-s">含税参考 · 相机 / 三灯 / 绿幕 / 采集卡 / 监看 / 领夹麦</div></div>
+      <div class="kpi-s">含税参考 · 相机 / 三灯 / 电脑 / 绿幕 / 采集卡 / 监看 / 领夹麦</div></div>
   </div>
 
   <!-- ===================== 00 OVERVIEW ===================== -->
@@ -393,9 +410,9 @@
         <div class="ov-top"><span class="ov-no">06</span><h3>设备</h3><span class="ov-tag">一间配什么</span></div>
         <p class="ov-main">一套标准配置约 6.4 万元，一间配好、其余照抄。</p>
         <ul>
-          <li>相机 + 三灯 + 绿幕 + 采集卡 + 监看 + 领夹麦</li>
+          <li>相机 + 三灯 + 电脑 + 绿幕 + 采集卡 + 监看 + 领夹麦</li>
           <li>三灯 CRI≥95、同色温；相机 M 档固定参数</li>
-          <li>大直播间加第二机位与 LED 大屏，约 21.8 万</li>
+          <li>大直播间双机位约 10.7 万；LED 大屏选装，含配套第二台电脑约 21.8 万</li>
         </ul>
         <span class="ov-go">查看设备标准 →</span>
       </a>
@@ -494,13 +511,13 @@
             <td>L · 大直播间<small><span class="tag cyan">主力场</span></small></td>
             <td><b>≈ 50㎡</b><small>约 8.0 × 6.2m</small></td>
             <td>大场直播、双机位（全景 + 特写）、LED 大屏</td>
-            <td class="r num"><b>约 10.7 万</b><small>含 LED 大屏与第二台电脑约 21.8 万</small></td>
+            <td class="r num"><b>约 10.7 万</b><small>LED 大屏选装，含大屏与配套第二台电脑约 21.8 万</small></td>
           </tr>
           <tr>
             <td>M · 短视频拍摄间</td>
             <td>20–30㎡ / 场景<small>可多个实景场景</small></td>
             <td>短视频素材、实景拍摄；天花路轨 12 灯位</td>
-            <td class="r num">路轨约 1.7 万 / 间<small>实景场景装修另计</small></td>
+            <td class="r num">实景场景装修另计<small>天花路轨 12 灯位</small></td>
           </tr>
           <tr>
             <td>T · 移动外带套件</td>
@@ -833,14 +850,15 @@
     <div class="grid2">
       <div class="panel">
         <h3>S · 小绿幕直播间 标准套</h3>
-        <p class="panel-sub">参考造价约 64,400 元 / 套（含税）</p>
+        <p class="panel-sub">参考造价约 64,400 元 / 套（含税，含推流电脑）</p>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th style="width:15%">类别</th><th>配置</th><th style="width:30%">说明</th></tr></thead>
+            <thead><tr><th style="width:13%">类别</th><th>配置</th><th style="width:31%">说明</th></tr></thead>
             <tbody>
               <tr><td>摄像</td><td>索尼 A7M4 机身 + 24-70 镜头</td><td>M 档固定参数，HDMI 纯净输出</td></tr>
               <tr><td>灯光</td><td>爱图仕 Halo 200x ×3（主 / 辅 / 顶）+ 柔光球 / 聚光筒</td><td>色温统一 5600K，CRI≥95</td></tr>
               <tr><td>背景</td><td>嘉视影地拉绿幕布 ×2</td><td>免安装可移动，平整无反光</td></tr>
+              <tr><td>电脑</td><td><b>推流主机</b>：酷睿 Ultra 7 / i7 HX 级处理器 · 32GB DDR5 内存 · RTX 5060 8G 独显 · 1TB NVMe SSD · 27 英寸显示器</td><td>直播伴侣 + 绿幕抠像吃内存，16GB 起步、建议 32GB；千兆网口有线推流</td></tr>
               <tr><td>采集</td><td>美乐威 Capture HDMI 4K Plus</td><td>USB3.0+ 接口，4K 进 1080p 出</td></tr>
               <tr><td>监看</td><td>小米 REDMI A Pro 55 英寸</td><td>回显 + 提词</td></tr>
               <tr><td>收音</td><td>大疆 Mic Mini 2S 无线领夹麦</td><td>衣领正中，距嘴 10–20cm</td></tr>
@@ -850,29 +868,50 @@
         </div>
       </div>
       <div class="panel">
-        <h3>L · 大直播间 / 选配项</h3>
-        <p class="panel-sub">参考造价约 106,600 元（双机位）；含 LED 大屏及第二台电脑约 218,200 元</p>
+        <h3>L · 大直播间 标准套（与小间的差异配置）</h3>
+        <p class="panel-sub">参考造价约 106,600 元 / 套（含税 · 双机位，不含 LED 大屏）<br>LED 大屏为选装：含大屏及配套第二台电脑约 218,200 元 / 套</p>
         <div class="tbl-wrap">
           <table class="tbl">
-            <thead><tr><th style="width:27%">项目</th><th>配置</th><th class="r" style="width:20%">含税金额</th></tr></thead>
+            <thead><tr><th style="width:15%">类别</th><th>配置（与小间的差异）</th><th style="width:31%">说明</th></tr></thead>
             <tbody>
-              <tr><td>双机位</td><td>索尼 A7M4 + 70-200 特写机位、爱图仕 Halo 600x 造型灯、补光灯组、主机</td><td class="r num">106,589.77</td></tr>
-              <tr><td>LED 大屏</td><td>大屏及配套（暂定包干）</td><td class="r num">100,000</td></tr>
-              <tr><td>第二台电脑</td><td>副推流 / 副机位</td><td class="r num">11,499</td></tr>
-              <tr><td>天花路轨 · 7 灯位</td><td>小直播间</td><td class="r num">14,722.95</td></tr>
-              <tr><td>天花路轨 · 10 灯位</td><td>大直播间</td><td class="r num">16,190.82</td></tr>
-              <tr><td>天花路轨 · 12 灯位</td><td>短视频拍摄间</td><td class="r num">17,169.40</td></tr>
+              <tr><td>摄像</td><td>主位：索尼 A7M4 + 24-70；特写位：索尼 A7M4 + 70-200（第二机位）</td><td>双机位分工：全景 + 特写，M 档固定参数</td></tr>
+              <tr><td>导播</td><td><b>导播台</b>：≥2 路 HDMI 输入、支持画中画 / 分屏 / 转场，配导播监看</td><td>双机位必需：由导播台切画面，推流主机只负责编码推流</td></tr>
+              <tr><td>灯光</td><td>三灯布光（主 / 辅 / 轮廓）+ 爱图仕 Halo 600x 造型灯 + 补光灯组</td><td>场地更大、灯位更高，造型灯升级 600x，色温统一 5600K</td></tr>
+              <tr><td>电脑</td><td>推流主机同小间标准；<b>第二台电脑为 LED 大屏配套</b>（播放素材、切画面），配置同推流主机标准</td><td>第二台电脑只服务大屏，不承担推流</td></tr>
+              <tr><td>大屏<small><span class="tag amber">选装</span></small></td><td>LED 室内全彩 P2.5：约 4.0 × 2.0m（1600 × 800px）、亮度 800–1200cd/㎡、刷新 ≥3840Hz、色温 5600K，配视频处理器 + 独立播放电脑</td><td>独立回路供电；亮度与灯光匹配，避免屏比人还亮</td></tr>
+              <tr><td>其余</td><td>背景、采集、监看、收音、辅材同 S 小间标准套</td><td>沿用标准套，不重复配置</td></tr>
             </tbody>
           </table>
-        </div>
-        <div class="callout warn" style="margin-top:12px">
-          <div class="callout-title">经验</div>
-          <p>天花路轨容易被漏编，灯架只能落地摆，占地方又难统一光位。<b>新建直播间建议直接把路轨编入预算，一次做到位。</b></p>
         </div>
       </div>
     </div>
 
-    <h3 class="sub-h">灯光 · 相机 · 声音 关键参数</h3>
+    <div class="panel" style="margin-top:14px">
+      <h3>天花路轨：把灯位一次装到位</h3>
+      <p>一般直播间用 7 灯位就够；10 灯位、12 灯位是给大直播间和拍摄间准备的。灯装在轨道上沿顶走，不影响地面走线。</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th style="width:22%">灯位</th><th style="width:26%">适用</th><th>说明</th></tr></thead>
+          <tbody>
+            <tr><td><b>7 灯位</b></td><td>标准直播间（小绿幕）</td><td>主 / 辅 / 轮廓 + 备用灯位，一个标准间够用</td></tr>
+            <tr><td><b>10 灯位</b></td><td>大直播间</td><td>双机位 + 造型灯 / 补光灯组，灯位需求更大</td></tr>
+            <tr><td><b>12 灯位</b></td><td>短视频拍摄间</td><td>实景多场景切换，灯位排布更密</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin:12px 0 0">
+        <div class="callout-title">装了天花路轨的好处</div>
+        <ul class="adv">
+          <li><b>灯位调得动</b>：灯沿轨道滑动、转向，换机位或换场景不用重新摆灯，全场光位一次定好。</li>
+          <li><b>空间省出来</b>：落地灯架占地方又容易被踢倒；挂顶后地面干净，画面里也看不到灯架。</li>
+          <li><b>线缆不落地</b>：电源线、信号线沿轨道和吊顶走，不绊人、不挡道。</li>
+          <li><b>光位够得高</b>：轮廓光、顶光能到 2.5–3m 高度，落地灯架做不到。</li>
+          <li><b>一次编入预算</b>：路轨容易被漏编，后期补装要动吊顶；新建直播间直接编进去，一次做到位。</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">灯光 · 相机 · 声音 · 电脑 关键参数</h3>
     <div class="tbl-wrap">
       <table class="tbl">
         <thead><tr><th style="width:12%">模块</th><th>标准值</th><th style="width:26%">要点</th></tr></thead>
@@ -886,6 +925,7 @@
           <tr><td>景深与距离</td><td>主播距镜头 2m、距背景 ≥1.5m（绿幕 ≥2m）；50mm 镜头 F4；绿幕单独打匀光，明暗差 ≤10%</td><td>主播全程清晰、背景柔和虚化</td></tr>
           <tr><td>声音</td><td>领夹麦心型指向、衣领正中距嘴 10–20cm；声卡 48kHz、信噪比 ≥80dB、支持 48V；电平峰值 −12～−6dB，严禁超 0dB</td><td>混响时间 0.3–0.5s；先物理降噪（地毯 / 窗帘 / 吸音板），再硬件，最后软件（≤ −20dB）</td></tr>
           <tr><td>线材与接口</td><td>HDMI 2.0 及以上带屏蔽 ≤5m（超 5m 用光纤 HDMI）；采集卡插 USB3.0+；卡农线双层屏蔽；与强电间距 ≥30cm</td><td>所有设备同一接地插排</td></tr>
+          <tr><td>推流电脑</td><td>CPU 8 核 16 线程及以上（酷睿 Ultra 7 / i7 HX 级）；内存 <b>32GB DDR5</b>（16GB 仅够单平台）；显卡 RTX 4060 / 5060 级 8GB 独显（NVENC 硬编 + 实时抠像）；1TB NVMe SSD；千兆网口；≥4 个 USB 3.0；Windows 11 64 位；双屏输出（主屏 + 回显 / 提词）</td><td>直播伴侣 + 绿幕抠像常驻内存 8–12GB，多平台同时推流或 4K 采集直接上 32GB；主机必须接网线</td></tr>
         </tbody>
       </table>
     </div>
@@ -901,7 +941,7 @@
       <span class="h-note">可直接打印，逐项打勾</span></div>
     <p class="lead">三组都过，才算「一间可开播的标准间」。点击方框即可勾选，<span class="chk-cnt" id="chkCnt">已勾选 0 / 28</span></p>
 
-    <div class="grid3">
+    <div class="grid2 chk-grid">
       <div class="panel">
         <div class="chk-title">装修交付<span>10 项</span></div>
         <div class="check">
@@ -930,9 +970,9 @@
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>带宽</b>：speedtest 实测上行 ≥ 码率 × 1.5</span></label>
         </div>
       </div>
-      <div class="panel">
+      <div class="panel" style="grid-column:1 / -1">
         <div class="chk-title">设备与开播前<span>10 项</span></div>
-        <div class="check">
+        <div class="check two">
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>相机</b>：M 档 · 1/60s · F4 · ISO100；HDMI 纯净输出</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>对焦</b>：人脸 / 人眼追焦，响应 ≤0.1s</span></label>
           <label class="chk"><input type="checkbox"><span class="box"></span><span class="txt"><b>白平衡</b>：白卡校准；全场灯同色温</span></label>
